@@ -4,10 +4,9 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   plugins: [react()],
   server: {
-    port: 3000,
+    port: 5173,
+    strictPort: true,
     open: false,
-    // Proxy API requests to the Express backend during development.
-    // This avoids CORS preflight issues and keeps API_URL clean.
     proxy: {
       '/api': {
         target: 'http://localhost:5000',

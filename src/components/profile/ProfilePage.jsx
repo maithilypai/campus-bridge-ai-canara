@@ -375,7 +375,7 @@ export default function ProfilePage() {
                 <input
                   type="text"
                   required
-                  placeholder="e.g. VTU Question Paper Summarizer"
+                  placeholder="e.g. Autonomous Question Paper Summarizer"
                   value={newProject.title}
                   onChange={(e) => setNewProject({ ...newProject, title: e.target.value })}
                   className="w-full px-3 py-2 text-xs rounded-xl bg-purple-50/50 border border-purple-200 focus:outline-none focus:border-purple-600"

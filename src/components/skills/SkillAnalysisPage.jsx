@@ -53,7 +53,7 @@ export default function SkillAnalysisPage() {
       answer: 0
     },
     {
-      q: "In VTU DAA, what is the worst-case time complexity of Merge Sort?",
+      q: "In Autonomous DAA, what is the worst-case time complexity of Merge Sort?",
       options: ["O(n log n)", "O(n²)", "O(log n)", "O(n)"],
       answer: 0
     }
@@ -107,7 +107,7 @@ export default function SkillAnalysisPage() {
               <span>Take Quick Self-Assessment</span>
             </button>
             <span className="text-[11px] text-purple-300 self-center">
-              Benchmarked against VTU AIML Curriculum Guidelines
+              Benchmarked against Canara Autonomous AIML Curriculum Guidelines
             </span>
           </div>
         </div>
@@ -227,7 +227,7 @@ export default function SkillAnalysisPage() {
           </h3>
         </div>
         <p className="text-xs text-slate-500">
-          Recommended focus areas to complement VTU classroom learning
+          Recommended focus areas to complement autonomous classroom learning
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">

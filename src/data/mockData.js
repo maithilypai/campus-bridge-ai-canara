@@ -471,14 +471,13 @@ export const vtuSemesterPresets = {
     { id: 7, name: "Universal Human Values (21UHV49)", credits: 1, grade: "A+" }
   ],
   "5th Sem AIML": [
-    { id: 1, name: "Artificial Intelligence (21AI51)", credits: 3, grade: "A+" },
-    { id: 2, name: "Database Management Systems (21CS52)", credits: 3, grade: "A+" },
-    { id: 3, name: "Computer Networks (21CS53)", credits: 3, grade: "A" },
-    { id: 4, name: "Machine Learning (21AI54)", credits: 4, grade: "O" },
-    { id: 5, name: "Research Methodology & IPR (21RMI56)", credits: 2, grade: "A+" },
-    { id: 6, name: "DBMS Laboratory with Mini Project (21CSL55)", credits: 1.5, grade: "O" },
-    { id: 7, name: "Machine Learning Lab (21AIL57)", credits: 1.5, grade: "O" },
-    { id: 8, name: "Environmental Studies (21CIV59)", credits: 1, grade: "O" }
+    { id: 1, name: "Software Engineering & Project Management (BCS501)", credits: 3, grade: "A+" },
+    { id: 2, name: "Computer Networks (BCS502)", credits: 4, grade: "A+" },
+    { id: 3, name: "Exploratory Data Analysis (BAI515E)", credits: 3, grade: "A" },
+    { id: 4, name: "Research Methodology and Intellectual Property Rights (BRMK557)", credits: 3, grade: "O" },
+    { id: 5, name: "Computer Networks Laboratory (BCSL503)", credits: 1.5, grade: "O" },
+    { id: 6, name: "Exploratory Data Analysis Lab (BAIL504)", credits: 1.5, grade: "O" },
+    { id: 7, name: "Environmental Studies & Professional Ethics (BES508)", credits: 1, grade: "A+" }
   ],
   "6th Sem AIML": [
     { id: 1, name: "Automata Theory & Compiler Design (21AI61)", credits: 3, grade: "A+" },

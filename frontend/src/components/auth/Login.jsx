@@ -24,7 +24,7 @@ export default function Login() {
   const [isLoading, setIsLoading] = useState(false);
   const [showForgotModal, setShowForgotModal] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
 
@@ -34,14 +34,11 @@ export default function Login() {
     }
 
     setIsLoading(true);
-    // Brief simulated latency for smooth UX
-    setTimeout(() => {
-      const res = login(identifier, password);
-      setIsLoading(false);
-      if (!res.success) {
-        setError(res.error);
-      }
-    }, 400);
+    const res = await login(identifier.trim(), password);
+    setIsLoading(false);
+    if (!res.success) {
+      setError(res.error);
+    }
   };
 
   return (
@@ -69,7 +66,7 @@ export default function Login() {
         {/* Identifier Field: Email or USN */}
         <div>
           <label className="block text-xs font-bold text-slate-700 mb-1.5">
-            College Email or VTU USN
+            College Email or USN
           </label>
           <div className="relative">
             <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-purple-400">
@@ -187,13 +184,13 @@ export default function Login() {
 
             <div className="space-y-2 text-xs text-slate-600 leading-relaxed">
               <p>
-                <strong>Frontend Demonstration Phase:</strong>
+                <strong>Password Recovery:</strong>
               </p>
               <p>
-                Automated email delivery and SMS password resets are not connected at this prototype stage.
+                Automated email-based password reset will be available in a future update.
               </p>
               <p className="p-3 rounded-xl bg-purple-50 text-purple-900 border border-purple-200">
-                You can either log in using the exact credentials you used during registration, or click <strong>"Create an Account"</strong> to register a new student demo profile.
+                Please log in using the exact credentials you registered with. If you've forgotten your password, create a new account with a different USN or contact your college administrator.
               </p>
             </div>
 

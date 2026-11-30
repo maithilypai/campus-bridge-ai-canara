@@ -233,7 +233,7 @@ export default function AdminResourceModal({ isOpen, onClose, resourceToEdit, on
             >
               <option value="notes">PDF Notes / Primer</option>
               <option value="syllabus">Autonomous Syllabus</option>
-              <option value="question-papers">College Question Papers</option>
+              <option value="question-papers">Question Bank / Exam Papers</option>
               <option value="lab-manuals">Lab Manuals & Specs</option>
             </select>
           </div>

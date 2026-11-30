@@ -9,6 +9,7 @@ import {
   Building2,
   ChevronRight,
   LogOut,
+  Code2,
   X
 } from 'lucide-react';
 
@@ -28,13 +29,13 @@ export default function Sidebar({ mobileOpen, setMobileOpen }) {
       label: 'Notes & Resources',
       icon: BookOpen,
       badge: '4 Years',
-      desc: 'VTU Syllabus, PYQs & Labs'
+      desc: 'Autonomous Syllabus, PYQs & Labs'
     },
     {
       id: 'calculator',
       label: 'SGPA / CGPA Calculator',
       icon: Calculator,
-      badge: 'VTU Scheme',
+      badge: 'Autonomous',
       desc: 'Grade & Credit Analytics'
     },
     {
@@ -43,6 +44,13 @@ export default function Sidebar({ mobileOpen, setMobileOpen }) {
       icon: BrainCircuit,
       badge: 'Self-Check',
       desc: 'Readiness & Roadmaps'
+    },
+    {
+      id: 'dsa',
+      label: 'DSA Practice – LeetCode',
+      icon: Code2,
+      badge: '150 Qs',
+      desc: 'Curated Interview Questions'
     },
     {
       id: 'profile',
@@ -81,12 +89,13 @@ export default function Sidebar({ mobileOpen, setMobileOpen }) {
         <div className="p-5 border-b border-[#2d1b50]/80">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3 cursor-pointer" onClick={() => handleNavClick('dashboard')}>
-              {/* Logo with Gear and Graduation Cap */}
-              <div className="relative w-11 h-11 flex-shrink-0 rounded-xl bg-gradient-to-tr from-purple-700 via-indigo-600 to-fuchsia-500 p-0.5 shadow-purple-glow">
-                <div className="w-full h-full bg-[#160c29] rounded-[10px] flex items-center justify-center overflow-hidden relative">
-                  <img src="/logo.svg" alt="Campus Bridge AI Logo" className="w-9 h-9 object-contain" />
-                </div>
-              </div>
+              {/* Canara Educational Institutions Official Logo — white tinted for dark sidebar */}
+              <img
+                src="/canaralogo.png"
+                alt="Canara Educational Institutions"
+                className="w-14 h-14 object-contain flex-shrink-0"
+                style={{ filter: 'brightness(0) invert(1)' }}
+              />
 
               <div>
                 <div className="flex items-center space-x-1.5">
@@ -99,6 +108,9 @@ export default function Sidebar({ mobileOpen, setMobileOpen }) {
                 </div>
                 <p className="text-[11px] text-purple-300/80 font-medium tracking-wide">
                   Academic & Skill Platform
+                </p>
+                <p className="text-[9px] font-bold tracking-widest text-purple-400/90 uppercase mt-0.5">
+                  Canara Engineering College – Autonomous
                 </p>
               </div>
             </div>
@@ -200,8 +212,15 @@ export default function Sidebar({ mobileOpen, setMobileOpen }) {
             </div>
 
             <div className="min-w-0 flex-1">
-              <div className="text-xs font-bold text-white truncate group-hover:text-purple-300 transition-colors">
-                {currentUser?.name}
+              <div className="flex items-center space-x-1.5">
+                <span className="text-xs font-bold text-white truncate group-hover:text-purple-300 transition-colors">
+                  {currentUser?.name}
+                </span>
+                {currentUser?.role === 'admin' && (
+                  <span className="px-1.5 py-0.5 rounded bg-amber-500 text-white text-[9px] font-black uppercase tracking-wider">
+                    ADMIN
+                  </span>
+                )}
               </div>
               <div className="text-[11px] text-purple-300 font-mono">
                 {currentUser?.usn}

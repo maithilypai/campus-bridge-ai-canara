@@ -28,39 +28,81 @@ import {
   Calendar,
   Code2,
   HelpCircle,
-  ShieldCheck
+  ShieldCheck,
+  RotateCcw,
+  AlertCircle
 } from 'lucide-react';
 
 export default function ResourcesPage() {
   const { bookmarks, currentUser, showToast } = useApp();
   const isAdmin = String(currentUser?.role || '').toLowerCase().trim() === 'admin';
 
-  // Active view: 'subjects' (4-year course subjects) or 'uploads' (real PDF documents uploaded)
+  // Derive initial academic year and semester from the logged-in student's profile
+  const initialYear = useMemo(() => {
+    if (currentUser?.semester) {
+      return Math.ceil(Number(currentUser.semester) / 2);
+    }
+    if (currentUser?.year) {
+      const match = String(currentUser.year).match(/[1-4]/);
+      if (match) return Number(match[0]);
+    }
+    return 3; // Default to 3rd year for AIML student if not yet loaded
+  }, [currentUser]);
+
+  const initialSemester = useMemo(() => {
+    return currentUser?.semester ? Number(currentUser.semester) : 5;
+  }, [currentUser]);
+
+  // Active view: 'subjects' (course curriculum with uploaded PDFs) or 'uploads' (flat list of uploaded PDFs)
   const [activeView, setActiveView] = useState('subjects');
 
   // Filters
-  const [selectedYear, setSelectedYear] = useState('all'); // 'all', 1, 2, 3, 4
+  const [selectedYear, setSelectedYear] = useState(initialYear);
+  const [selectedSemester, setSelectedSemester] = useState(initialSemester);
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [showBookmarksOnly, setShowBookmarksOnly] = useState(false);
 
+  // Sync filters whenever currentUser profile loads/updates
+  useEffect(() => {
+    if (currentUser) {
+      if (currentUser.semester) {
+        setSelectedSemester(Number(currentUser.semester));
+        setSelectedYear(Math.ceil(Number(currentUser.semester) / 2));
+      } else if (currentUser.year) {
+        const match = String(currentUser.year).match(/[1-4]/);
+        if (match) setSelectedYear(Number(match[0]));
+      }
+    }
+  }, [currentUser]);
+
   // Backend uploaded resources state
   const [uploadedResources, setUploadedResources] = useState([]);
   const [isLoadingUploads, setIsLoadingUploads] = useState(false);
+  const [fetchError, setFetchError] = useState(null);
 
   // Admin Modal state
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [resourceToEdit, setResourceToEdit] = useState(null);
 
-  // Fetch live resources from backend
+  // Fetch live published resources from backend API
   const loadUploadedResources = useCallback(async () => {
     setIsLoadingUploads(true);
-    const { data, error } = await fetchResources();
+    setFetchError(null);
+
+    const query = {};
+    if (selectedYear !== 'all') query.year = selectedYear;
+    if (selectedSemester !== 'all') query.semester = selectedSemester;
+
+    const { data, error } = await fetchResources(query);
     setIsLoadingUploads(false);
+
     if (!error && data?.data?.resources) {
       setUploadedResources(data.data.resources);
+    } else if (error) {
+      setFetchError(error);
     }
-  }, []);
+  }, [selectedYear, selectedSemester]);
 
   useEffect(() => {
     loadUploadedResources();
@@ -74,6 +116,30 @@ export default function ResourcesPage() {
     { id: 4, label: '4th Year AIML' }
   ];
 
+  // Available semesters based on selected year
+  const availableSemesters = useMemo(() => {
+    if (selectedYear === 'all') {
+      return [
+        { id: 'all', label: 'All Semesters' },
+        { id: 1, label: 'Sem 1' },
+        { id: 2, label: 'Sem 2' },
+        { id: 3, label: 'Sem 3' },
+        { id: 4, label: 'Sem 4' },
+        { id: 5, label: 'Sem 5' },
+        { id: 6, label: 'Sem 6' },
+        { id: 7, label: 'Sem 7' },
+        { id: 8, label: 'Sem 8' },
+      ];
+    }
+    const semA = selectedYear * 2 - 1;
+    const semB = selectedYear * 2;
+    return [
+      { id: 'all', label: `All Year ${selectedYear} Semesters` },
+      { id: semA, label: `Semester ${semA}` },
+      { id: semB, label: `Semester ${semB}` },
+    ];
+  }, [selectedYear]);
+
   const categories = [
     'all',
     'Core Theory',
@@ -81,10 +147,13 @@ export default function ResourcesPage() {
     'Professional Elective'
   ];
 
-  // Filter Curriculum Subjects
+  // Filter Curriculum Subjects:
+  // Dynamically matches the student's year, semester, category, and search query.
+  // When viewing Semester 5, shows the 4 official autonomous subjects: BCS501, BCS502, BAI515E, BRMK557.
   const filteredSubjects = useMemo(() => {
     return academicResources.filter((res) => {
       if (selectedYear !== 'all' && res.year !== selectedYear) return false;
+      if (selectedSemester !== 'all' && res.semester !== selectedSemester) return false;
       if (selectedCategory !== 'all' && res.category !== selectedCategory) return false;
       if (showBookmarksOnly && !bookmarks.includes(res.id)) return false;
 
@@ -98,16 +167,19 @@ export default function ResourcesPage() {
       }
       return true;
     });
-  }, [selectedYear, selectedCategory, searchQuery, showBookmarksOnly, bookmarks]);
+  }, [selectedYear, selectedSemester, selectedCategory, searchQuery, showBookmarksOnly, bookmarks]);
 
-  // Filter Live Uploaded PDF Resources
+  // Filter Live Uploaded PDF Resources for flat list view
   const filteredUploads = useMemo(() => {
     return uploadedResources.filter((res) => {
-      // Year filter (matches e.g. "1st Year" or semester)
       if (selectedYear !== 'all') {
         const yearMatch = res.academicYear?.includes(String(selectedYear));
         const semMatch = res.semester === selectedYear * 2 || res.semester === selectedYear * 2 - 1;
         if (!yearMatch && !semMatch) return false;
+      }
+
+      if (selectedSemester !== 'all') {
+        if (Number(res.semester) !== Number(selectedSemester)) return false;
       }
 
       if (searchQuery.trim()) {
@@ -121,7 +193,7 @@ export default function ResourcesPage() {
 
       return true;
     });
-  }, [uploadedResources, selectedYear, searchQuery]);
+  }, [uploadedResources, selectedYear, selectedSemester, searchQuery]);
 
   // Admin delete handler
   const handleDeleteResource = async (id, title) => {
@@ -147,6 +219,14 @@ export default function ResourcesPage() {
     showToast('Downloading PDF', `Downloading ${title}`, 'purple');
   };
 
+  const resetToStudentProfile = () => {
+    setSelectedYear(initialYear);
+    setSelectedSemester(initialSemester);
+    setSelectedCategory('all');
+    setSearchQuery('');
+    setShowBookmarksOnly(false);
+  };
+
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
       {/* Top Banner */}
@@ -161,7 +241,8 @@ export default function ResourcesPage() {
               Academic Notes & Resources
             </h2>
             <p className="text-xs sm:text-sm text-purple-200/90 leading-relaxed">
-              Curated 4-year AIML course materials aligned with Canara Engineering College Autonomous Curriculum (Autonomous Scheme).
+              Curated AIML course materials aligned with Canara Engineering College Autonomous Curriculum.
+              {currentUser?.semester ? ` Showing Semester ${currentUser.semester} subjects by default.` : ''}
             </p>
           </div>
 
@@ -225,6 +306,26 @@ export default function ResourcesPage() {
         </div>
       )}
 
+      {/* Error Banner with Retry */}
+      {fetchError && (
+        <div className="rounded-2xl bg-amber-50 border border-amber-200 p-4 text-amber-900 flex items-center justify-between gap-3">
+          <div className="flex items-center space-x-3">
+            <AlertCircle className="w-5 h-5 text-amber-600 flex-shrink-0" />
+            <div className="text-xs">
+              <p className="font-bold">Notice regarding live resource connection</p>
+              <p className="text-amber-700 mt-0.5">{fetchError}</p>
+            </div>
+          </div>
+          <button
+            onClick={loadUploadedResources}
+            className="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs flex items-center space-x-1 transition-colors flex-shrink-0"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+            <span>Retry</span>
+          </button>
+        </div>
+      )}
+
       {/* Main Filter and Controls Card */}
       <div className="rounded-3xl bg-white p-5 shadow-soft border border-purple-100/80 space-y-4">
         {/* View Switcher: Curriculum Subjects vs Uploaded PDFs */}
@@ -239,7 +340,7 @@ export default function ResourcesPage() {
               }`}
             >
               <BookOpen className="w-3.5 h-3.5" />
-              <span>Course Curriculum</span>
+              <span>Course Subjects ({filteredSubjects.length})</span>
             </button>
             <button
               onClick={() => setActiveView('uploads')}
@@ -250,24 +351,41 @@ export default function ResourcesPage() {
               }`}
             >
               <FileText className="w-3.5 h-3.5" />
-              <span>Uploaded PDF Repository ({uploadedResources.length})</span>
+              <span>All Uploaded PDFs ({uploadedResources.length})</span>
             </button>
           </div>
 
-          {isAdmin && (
-            <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-              <span>Administrator Portal Active</span>
-            </div>
-          )}
+          <div className="flex items-center space-x-2">
+            <button
+              onClick={resetToStudentProfile}
+              className="px-3 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 text-xs font-bold transition-colors flex items-center space-x-1"
+              title="Reset view to your active enrolled semester"
+            >
+              <RotateCcw className="w-3 h-3" />
+              <span>My Semester ({currentUser?.semester ? `Sem ${currentUser.semester}` : 'Sem 5'})</span>
+            </button>
+            {isAdmin && (
+              <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold">
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                <span>Admin Active</span>
+              </div>
+            )}
+          </div>
         </div>
 
-        {/* Year Tabs */}
+        {/* Academic Year Tabs */}
         <div className="flex items-center space-x-2 overflow-x-auto pb-1 border-b border-purple-50">
           {years.map((y) => (
             <button
               key={y.id}
-              onClick={() => setSelectedYear(y.id)}
+              onClick={() => {
+                setSelectedYear(y.id);
+                if (y.id !== 'all') {
+                  setSelectedSemester(y.id * 2 - 1);
+                } else {
+                  setSelectedSemester('all');
+                }
+              }}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex-shrink-0 ${
                 selectedYear === y.id
                   ? 'bg-purple-600 text-white shadow-md shadow-purple-600/20'
@@ -293,13 +411,33 @@ export default function ResourcesPage() {
           )}
         </div>
 
+        {/* Semester Sub-Filter Pills */}
+        <div className="flex items-center space-x-2 overflow-x-auto pb-1">
+          <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider flex-shrink-0 mr-1">
+            Semester:
+          </span>
+          {availableSemesters.map((s) => (
+            <button
+              key={s.id}
+              onClick={() => setSelectedSemester(s.id)}
+              className={`px-3 py-1 rounded-lg text-xs font-bold transition-all flex-shrink-0 ${
+                selectedSemester === s.id
+                  ? 'bg-purple-700 text-white shadow-xs'
+                  : 'bg-slate-100 text-slate-600 hover:bg-purple-100 hover:text-purple-800'
+              }`}
+            >
+              {s.label}
+            </button>
+          ))}
+        </div>
+
         {/* Search & Category Filter Row */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center pt-1">
           <div className="md:col-span-8 relative">
             <Search className="w-4 h-4 text-purple-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
-              placeholder="Search by subject name, code (e.g., 22POP12), or title..."
+              placeholder="Search by subject name, code (e.g. BCS501, BCS502), or topic..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-purple-50/50 border border-purple-200/70 text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500 focus:bg-white transition-all"
@@ -314,51 +452,56 @@ export default function ResourcesPage() {
             )}
           </div>
 
-          {activeView === 'subjects' && (
-            <div className="md:col-span-4 flex items-center space-x-2">
-              <Filter className="w-4 h-4 text-slate-400 flex-shrink-0" />
-              <select
-                value={selectedCategory}
-                onChange={(e) => setSelectedCategory(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-xl bg-purple-50/50 border border-purple-200/70 text-xs sm:text-sm text-slate-700 focus:outline-none focus:border-purple-500 focus:bg-white"
-              >
-                <option value="all">All Subject Categories</option>
-                <option value="Core Theory">Core Theory</option>
-                <option value="Math / Allied">Math / Allied</option>
-                <option value="Professional Elective">Professional Elective</option>
-              </select>
-            </div>
-          )}
+          <div className="md:col-span-4 flex items-center space-x-2">
+            <Filter className="w-4 h-4 text-slate-400 flex-shrink-0" />
+            <select
+              value={selectedCategory}
+              onChange={(e) => setSelectedCategory(e.target.value)}
+              className="w-full px-3 py-2.5 rounded-xl bg-purple-50/50 border border-purple-200/70 text-xs sm:text-sm text-slate-700 focus:outline-none focus:border-purple-500 focus:bg-white"
+            >
+              <option value="all">All Subject Categories</option>
+              <option value="Core Theory">Core Theory</option>
+              <option value="Math / Allied">Math / Allied</option>
+              <option value="Professional Elective">Professional Elective</option>
+            </select>
+          </div>
         </div>
       </div>
 
       {/* ────────────────────────────────────────────────────────────────────── */}
-      {/* VIEW 1: Course Curriculum Subjects */}
+      {/* VIEW 1: Course Curriculum Subjects with Embedded Uploaded PDFs */}
       {/* ────────────────────────────────────────────────────────────────────── */}
       {activeView === 'subjects' && (
         <div className="space-y-4">
           <div className="flex items-center justify-between px-1">
             <span className="text-xs font-bold text-slate-600">
-              Showing <span className="text-purple-700">{filteredSubjects.length}</span> autonomous course modules
+              Showing <span className="text-purple-700">{filteredSubjects.length}</span> autonomous subjects
+              {selectedSemester !== 'all' ? ` (Semester ${selectedSemester})` : ''}
             </span>
             <span className="text-[11px] text-slate-500">
-              Includes Syllabus, Notes, College Question Papers & Labs
+              Canara Engineering College Autonomous Scheme
             </span>
           </div>
 
-          {filteredSubjects.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {isLoadingUploads ? (
+            <div className="py-20 flex flex-col items-center justify-center space-y-3">
+              <div className="w-10 h-10 border-4 border-purple-200 border-t-purple-600 rounded-full animate-spin" />
+              <p className="text-xs text-slate-500">Loading published course resources...</p>
+            </div>
+          ) : filteredSubjects.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
               {filteredSubjects.map((resource) => (
                 <SubjectCard
                   key={resource.id}
                   resource={resource}
+                  uploadedResources={uploadedResources}
                   isAdmin={isAdmin}
                   onUploadForSubject={(sub) => {
                     setResourceToEdit({
                       subjectName: sub.subjectName,
                       subjectCode: sub.subjectCode,
                       academicYear: sub.yearLabel || `${sub.year}st Year`,
-                      semester: sub.semester || 1,
+                      semester: sub.semester || 5,
                     });
                     setIsModalOpen(true);
                   }}
@@ -370,20 +513,15 @@ export default function ResourcesPage() {
               <div className="w-16 h-16 rounded-3xl bg-purple-100 text-purple-700 flex items-center justify-center mx-auto mb-4">
                 <FolderOpen className="w-8 h-8" />
               </div>
-              <h3 className="text-lg font-bold text-slate-900">No Academic Resources Found</h3>
+              <h3 className="text-lg font-bold text-slate-900">No Subjects Found</h3>
               <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
-                No subjects matching your criteria. Try resetting filters.
+                No subjects matching your criteria for the selected semester. Try resetting to your active semester.
               </p>
               <button
-                onClick={() => {
-                  setSelectedYear('all');
-                  setSelectedCategory('all');
-                  setSearchQuery('');
-                  setShowBookmarksOnly(false);
-                }}
+                onClick={resetToStudentProfile}
                 className="mt-4 px-4 py-2 rounded-xl bg-purple-600 text-white font-bold text-xs hover:bg-purple-700 transition-colors"
               >
-                Reset Filters
+                Reset to My Semester
               </button>
             </div>
           )}
@@ -391,7 +529,7 @@ export default function ResourcesPage() {
       )}
 
       {/* ────────────────────────────────────────────────────────────────────── */}
-      {/* VIEW 2: Uploaded PDF Repository */}
+      {/* VIEW 2: Uploaded PDF Repository (Flat List) */}
       {/* ────────────────────────────────────────────────────────────────────── */}
       {activeView === 'uploads' && (
         <div className="space-y-4">
@@ -415,7 +553,7 @@ export default function ResourcesPage() {
                 const categoryBadge = {
                   notes: { label: 'PDF Notes', color: 'bg-purple-100 text-purple-800 border-purple-200' },
                   syllabus: { label: 'Autonomous Syllabus', color: 'bg-indigo-100 text-indigo-800 border-indigo-200' },
-                  'question-papers': { label: 'College Question Paper', color: 'bg-fuchsia-100 text-fuchsia-800 border-fuchsia-200' },
+                  'question-papers': { label: 'Question Bank', color: 'bg-fuchsia-100 text-fuchsia-800 border-fuchsia-200' },
                   'lab-manuals': { label: 'Lab Manual', color: 'bg-violet-100 text-violet-800 border-violet-200' },
                 }[item.category] || { label: item.category, color: 'bg-slate-100 text-slate-800 border-slate-200' };
 
@@ -514,25 +652,13 @@ export default function ResourcesPage() {
                 <FolderOpen className="w-8 h-8" />
               </div>
               <h3 className="text-base font-bold text-slate-900">
-                No Academic PDFs Uploaded Yet
+                No Academic PDFs Found
               </h3>
               <p className="text-xs text-slate-500 max-w-sm mx-auto leading-relaxed">
                 {isAdmin
-                  ? 'As an administrator, you can upload official autonomous syllabus PDFs, notes, question papers, and lab manuals using the upload button above.'
-                  : 'Faculty and academic administrators have not yet published PDF files matching your current filters. Please check back soon or browse the Course Curriculum tab.'}
+                  ? 'As an administrator, you can upload official autonomous syllabus PDFs, notes, and question papers using the upload button above.'
+                  : 'No PDF files matching your current filters. Please check back soon or switch to Course Subjects.'}
               </p>
-              {isAdmin && (
-                <button
-                  onClick={() => {
-                    setResourceToEdit(null);
-                    setIsModalOpen(true);
-                  }}
-                  className="mt-2 px-4 py-2 rounded-xl bg-purple-600 text-white font-bold text-xs hover:bg-purple-700 transition-colors inline-flex items-center space-x-1.5"
-                >
-                  <Plus className="w-4 h-4" />
-                  <span>Upload First PDF</span>
-                </button>
-              )}
             </div>
           )}
         </div>
@@ -547,7 +673,7 @@ export default function ResourcesPage() {
             subjectName: sub.subjectName,
             subjectCode: sub.subjectCode,
             academicYear: sub.yearLabel || `${sub.year}st Year`,
-            semester: sub.semester || 1,
+            semester: sub.semester || 5,
           });
           setIsModalOpen(true);
         }}

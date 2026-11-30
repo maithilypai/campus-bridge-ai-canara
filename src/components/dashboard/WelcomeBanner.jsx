@@ -66,7 +66,7 @@ export default function WelcomeBanner() {
             </div>
 
             <div className="p-3 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15">
-              <span className="text-[10px] text-purple-200/80 uppercase font-semibold tracking-wider block">VTU USN</span>
+              <span className="text-[10px] text-purple-200/80 uppercase font-semibold tracking-wider block">College USN</span>
               <span className="text-xs sm:text-sm font-bold font-mono text-purple-200 mt-0.5 block truncate" title={usn}>
                 {usn}
               </span>
@@ -210,7 +210,7 @@ export default function WelcomeBanner() {
               <div className="pt-2 border-t border-white/10 flex items-center justify-between text-xs text-purple-200">
                 <span className="flex items-center space-x-1.5">
                   <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-                  <span>VTU Syllabus Aligned</span>
+                  <span>Autonomous Syllabus Aligned</span>
                 </span>
                 <span className="font-semibold text-white bg-purple-500/30 px-2 py-0.5 rounded-full border border-purple-400/40">
                   Canara AIML Portal

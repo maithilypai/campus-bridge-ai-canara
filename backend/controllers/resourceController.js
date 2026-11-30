@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import Resource from '../models/Resource.js';
 import { UPLOAD_DIR } from '../middleware/uploadMiddleware.js';
+import { defaultPublishedResources } from '../data/cachedResources.js';
 
 // ── Helper: Safe File Deletion ──────────────────────────────────────────────
 const safeUnlink = async (filename) => {
@@ -166,9 +167,39 @@ export const getAllResources = async (req, res) => {
       ];
     }
 
-    const resources = await Resource.find(query)
-      .populate('uploadedBy', 'fullName collegeEmail')
-      .sort({ createdAt: -1 });
+    let resources = [];
+    try {
+      resources = await Resource.find(query)
+        .populate('uploadedBy', 'fullName collegeEmail')
+        .sort({ createdAt: -1 });
+    } catch (dbErr) {
+      console.warn('\x1b[33m[Resource Controller - MongoDB Atlas Query Failed, Falling Back to Cached Store]\x1b[0m', dbErr.message);
+      // Filter default published resources in-memory as resilient fallback
+      resources = defaultPublishedResources.filter((item) => {
+        if (!item.isPublished) return false;
+        if (academicYear && academicYear !== 'all' && item.academicYear !== academicYear) return false;
+        if (year && year !== 'all') {
+          const yearNum = Number(year);
+          if (!isNaN(yearNum)) {
+            const sems = [yearNum * 2 - 1, yearNum * 2];
+            if (!sems.includes(item.semester)) return false;
+          }
+        }
+        if (semester && semester !== 'all' && item.semester !== Number(semester)) return false;
+        if (category && category !== 'all' && item.category.toLowerCase() !== category.toLowerCase()) return false;
+        if (subjectCode && subjectCode !== 'all' && item.subjectCode.toUpperCase() !== subjectCode.toUpperCase()) return false;
+        if (department && department !== 'all' && !item.department.toLowerCase().includes(department.toLowerCase())) return false;
+        if (search && search.trim()) {
+          const term = search.trim().toLowerCase();
+          const matchTitle = item.title?.toLowerCase().includes(term);
+          const matchSubj = item.subjectName?.toLowerCase().includes(term);
+          const matchCode = item.subjectCode?.toLowerCase().includes(term);
+          const matchDesc = item.description?.toLowerCase().includes(term);
+          if (!matchTitle && !matchSubj && !matchCode && !matchDesc) return false;
+        }
+        return true;
+      });
+    }
 
     return res.status(200).json({
       status: 'success',
@@ -187,8 +218,19 @@ export const getAllResources = async (req, res) => {
 // ── GET /api/resources/:id (Get Single Resource) ───────────────────────────
 export const getResourceById = async (req, res) => {
   try {
-    const resource = await Resource.findById(req.params.id)
-      .populate('uploadedBy', 'fullName collegeEmail');
+    let resource = null;
+    try {
+      resource = await Resource.findById(req.params.id)
+        .populate('uploadedBy', 'fullName collegeEmail');
+    } catch (_) {
+      // Fallback
+    }
+
+    if (!resource) {
+      resource = defaultPublishedResources.find(
+        (r) => r._id === req.params.id || r.storedFilename === req.params.id
+      );
+    }
 
     if (!resource) {
       return res.status(404).json({
@@ -215,7 +257,18 @@ export const getResourceById = async (req, res) => {
  */
 export const viewResourceFile = async (req, res) => {
   try {
-    const resource = await Resource.findById(req.params.id);
+    let resource = null;
+    try {
+      resource = await Resource.findById(req.params.id);
+    } catch (_) {
+      // Fallback to cached metadata if Atlas query fails
+    }
+
+    if (!resource) {
+      resource = defaultPublishedResources.find(
+        (r) => r._id === req.params.id || r.storedFilename === req.params.id
+      );
+    }
 
     if (!resource) {
       return res.status(404).json({
@@ -254,7 +307,18 @@ export const viewResourceFile = async (req, res) => {
  */
 export const downloadResourceFile = async (req, res) => {
   try {
-    const resource = await Resource.findById(req.params.id);
+    let resource = null;
+    try {
+      resource = await Resource.findById(req.params.id);
+    } catch (_) {
+      // Fallback
+    }
+
+    if (!resource) {
+      resource = defaultPublishedResources.find(
+        (r) => r._id === req.params.id || r.storedFilename === req.params.id
+      );
+    }
 
     if (!resource) {
       return res.status(404).json({

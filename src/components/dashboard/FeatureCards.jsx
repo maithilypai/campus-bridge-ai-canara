@@ -20,10 +20,10 @@ export default function FeatureCards() {
       icon: BookOpen,
       iconBg: 'bg-purple-600 text-white shadow-purple-600/30',
       gradientBorder: 'hover:border-purple-300',
-      description: 'Access official VTU syllabus, module study guides, question paper pattern references, and lab problem statements.',
+      description: 'Access official Autonomous syllabus, module study guides, question paper pattern references, and lab problem statements.',
       highlights: [
         'Module 1 to 5 Syllabus Outlines',
-        'VTU Examination Specimen Papers',
+        'College Examination Specimen Papers',
         'Lab Problem Specifications'
       ],
       actionText: 'Browse 4-Year Resources',
@@ -32,8 +32,8 @@ export default function FeatureCards() {
     {
       id: 'calculator',
       title: 'SGPA / CGPA Calculator',
-      subtitle: 'VTU Grading Formula',
-      badge: '2021 / 2022 Scheme',
+      subtitle: 'Autonomous Grading Formula',
+      badge: 'Autonomous Scheme',
       badgeColor: 'bg-indigo-100 text-indigo-800 border-indigo-200',
       icon: Calculator,
       iconBg: 'bg-indigo-600 text-white shadow-indigo-600/30',
@@ -41,7 +41,7 @@ export default function FeatureCards() {
       description: 'Calculate semester SGPA and cumulative CGPA instantly with pre-loaded AIML course credits, letter grade conversions, and distinction metrics.',
       highlights: [
         '1-Click AIML Semester Preloads',
-        'VTU % Converter: (CGPA - 0.75) × 10',
+        'Autonomous % Converter: (CGPA - 0.75) × 10',
         'Academic Standing & Profile Save'
       ],
       actionText: 'Launch Calculator',

@@ -66,7 +66,7 @@ export default function Login() {
         {/* Identifier Field: Email or USN */}
         <div>
           <label className="block text-xs font-bold text-slate-700 mb-1.5">
-            College Email or VTU USN
+            College Email or USN
           </label>
           <div className="relative">
             <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-purple-400">

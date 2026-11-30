@@ -7,26 +7,6 @@ export default {
   theme: {
     extend: {
       colors: {
-        'primary-purple': '#7c3aed',
-        'dark-purple': '#1e1236',
-        lavender: {
-          DEFAULT: '#f5f2fe',
-          50: '#fcfaff',
-          100: '#f6f1fd',
-          200: '#ebe0fa',
-          300: '#dccef6',
-          400: '#c3a7ee',
-          500: '#a880e4',
-          600: '#8e5ad6',
-          700: '#7640bf',
-          800: '#61349f',
-          900: '#4f2c7f',
-        },
-        background: '#faf8ff',
-        primary: {
-          purple: '#7c3aed',
-          dark: '#1e1236',
-        },
         brand: {
           50: '#faf7ff',
           100: '#f3e8ff',
@@ -40,6 +20,18 @@ export default {
           900: '#581c87',
           950: '#3b0764',
         },
+        lavender: {
+          50: '#fcfaff',
+          100: '#f6f1fd',
+          200: '#ebe0fa',
+          300: '#dccef6',
+          400: '#c3a7ee',
+          500: '#a880e4',
+          600: '#8e5ad6',
+          700: '#7640bf',
+          800: '#61349f',
+          900: '#4f2c7f',
+        },
         sidebar: {
           dark: '#140c24',
           card: '#1e1236',
@@ -49,7 +41,7 @@ export default {
         }
       },
       fontFamily: {
-        sans: ['Plus Jakarta Sans', 'Inter', 'Arial', 'sans-serif'],
+        sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
       },
       boxShadow: {
         'soft': '0 4px 20px -2px rgba(124, 58, 237, 0.08), 0 2px 6px -1px rgba(0, 0, 0, 0.04)',

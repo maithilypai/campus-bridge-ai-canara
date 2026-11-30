@@ -1,5 +1,14 @@
 import jwt from 'jsonwebtoken';
+import mongoose from 'mongoose';
 import Student from '../models/Student.js';
+
+// ── DB readiness check ────────────────────────────────────────────────────
+/**
+ * Returns true when Mongoose has a live connection to MongoDB.
+ * Used to fail auth requests fast (503) rather than letting them hang
+ * for 30+ seconds when Atlas is unreachable (IP whitelist, network, etc.).
+ */
+const dbReady = () => mongoose.connection.readyState === 1;
 
 // ── Helpers ───────────────────────────────────────────────────────────────
 
@@ -57,6 +66,14 @@ const authResponse = (res, statusCode, student) => {
  */
 export const registerStudent = async (req, res) => {
   try {
+    // ── 0. Database readiness ─────────────────────────────────────────────
+    if (!dbReady()) {
+      return res.status(503).json({
+        status: 'error',
+        message: 'Database is temporarily unavailable. Please ensure your IP is whitelisted in MongoDB Atlas and try again in a few moments.',
+      });
+    }
+
     const {
       fullName,
       USN,
@@ -181,6 +198,14 @@ export const registerStudent = async (req, res) => {
  */
 export const loginStudent = async (req, res) => {
   try {
+    // ── 0. Database readiness ─────────────────────────────────────────────
+    if (!dbReady()) {
+      return res.status(503).json({
+        status: 'error',
+        message: 'Database is temporarily unavailable. Please ensure your IP is whitelisted in MongoDB Atlas and try again in a few moments.',
+      });
+    }
+
     const { identifier, password } = req.body;
 
     // ── 1. Presence check ─────────────────────────────────────────────────
@@ -236,6 +261,14 @@ export const loginStudent = async (req, res) => {
  */
 export const getMe = async (req, res) => {
   try {
+    // ── 0. Database readiness ─────────────────────────────────────────────
+    if (!dbReady()) {
+      return res.status(503).json({
+        status: 'error',
+        message: 'Database is temporarily unavailable. Please try again in a few moments.',
+      });
+    }
+
     // req.student is populated by the protect middleware
     const student = await Student.findById(req.student.id);
 

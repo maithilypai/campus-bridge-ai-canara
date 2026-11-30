@@ -84,7 +84,7 @@ export default function EditProfileModal({ isOpen, onClose }) {
 
           <div>
             <label className="block text-xs font-bold text-slate-700 mb-1">
-              VTU USN
+              College USN
             </label>
             <input
               type="text"

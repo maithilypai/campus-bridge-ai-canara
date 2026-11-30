@@ -34,11 +34,13 @@ export default function AuthPage() {
       {/* Top Header Bar */}
       <header className="relative z-10 max-w-7xl w-full mx-auto flex items-center justify-between pb-6">
         <div className="flex items-center space-x-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-purple-600 to-indigo-500 p-0.5 shadow-purple-glow">
-            <div className="w-full h-full bg-[#160c29] rounded-[10px] flex items-center justify-center overflow-hidden">
-              <img src="/logo.svg" alt="Campus Bridge AI Logo" className="w-8 h-8 object-contain" />
-            </div>
-          </div>
+          {/* Canara Educational Institutions Official Logo — white for dark background */}
+          <img
+            src="/canaralogo.png"
+            alt="Canara Educational Institutions"
+            className="w-14 h-14 object-contain flex-shrink-0"
+            style={{ filter: 'brightness(0) invert(1)' }}
+          />
           <div>
             <div className="flex items-center space-x-1.5">
               <span className="font-extrabold text-base tracking-tight text-white">
@@ -50,6 +52,9 @@ export default function AuthPage() {
             </div>
             <p className="text-[10px] text-purple-300/80 font-medium tracking-wide">
               Canara Engineering College • Mangaluru
+            </p>
+            <p className="text-[9px] font-bold tracking-widest text-purple-400/90 uppercase mt-0.5">
+              Autonomous Institution
             </p>
           </div>
         </div>
@@ -74,7 +79,7 @@ export default function AuthPage() {
               One platform for your <span className="bg-gradient-to-r from-purple-300 via-fuchsia-300 to-indigo-200 bg-clip-text text-transparent">academics & skills</span>.
             </h1>
             <p className="text-sm sm:text-base text-purple-200/80 max-w-lg mx-auto lg:mx-0 leading-relaxed">
-              Designed specifically for Canara Engineering College undergraduates to manage VTU coursework, analyze SGPA/CGPA, and track career readiness.
+              Designed specifically for Canara Engineering College undergraduates to manage autonomous coursework, analyze SGPA/CGPA, and track career readiness.
             </p>
           </div>
 
@@ -82,7 +87,7 @@ export default function AuthPage() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
             <div className="p-3.5 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 text-left">
               <BookOpen className="w-5 h-5 text-purple-300 mb-2" />
-              <h4 className="text-xs font-bold text-white">VTU Notes & PYQs</h4>
+              <h4 className="text-xs font-bold text-white">Autonomous Notes & PYQs</h4>
               <p className="text-[11px] text-purple-300/70 mt-0.5">4-Year AIML Curriculum</p>
             </div>
 
@@ -133,12 +138,12 @@ export default function AuthPage() {
         </div>
       </main>
 
-      {/* Security Disclaimer Footer */}
+      {/* Security Footer */}
       <footer className="relative z-10 max-w-4xl w-full mx-auto pt-6 text-center text-[11px] text-purple-300/70">
         <div className="flex items-center justify-center space-x-1.5">
           <Lock className="w-3.5 h-3.5 text-purple-400" />
           <span>
-            <strong>Frontend Demonstration Mode:</strong> Student profiles are securely stored in your browser's local storage for evaluation. Backend integration and encrypted authentication will be connected in the next phase.
+            <strong>Secure Authentication:</strong> Passwords are encrypted with bcrypt. Session tokens are stored in sessionStorage and never sent in plain text.
           </span>
         </div>
       </footer>

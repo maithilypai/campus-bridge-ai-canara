@@ -20,7 +20,7 @@ export default function Navbar({ setMobileOpen }) {
   const titles = {
     dashboard: { title: 'Student Dashboard', subtitle: 'Academic records, progress & quick tools' },
     resources: { title: 'Notes & Academic Resources', subtitle: 'Autonomous AIML Curriculum Syllabus & Question Papers' },
-    calculator: { title: 'SGPA & CGPA Calculator', subtitle: 'VTU 2021/2022 Grading Scheme & Performance Analyzer' },
+    calculator: { title: 'SGPA & CGPA Calculator', subtitle: 'Autonomous Grading Scheme & Performance Analyzer' },
     skills: { title: 'AI Skill Analysis & Self-Check', subtitle: 'Competency Mapping & Personalized Roadmap' },
     profile: { title: 'Student Academic Profile', subtitle: 'Verified Profile, Semesters & Course Projects' }
   };
@@ -56,7 +56,7 @@ export default function Navbar({ setMobileOpen }) {
               {currentInfo.title}
             </h2>
             <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-purple-100 text-purple-800 border border-purple-200">
-              VTU 2022 Scheme
+              Autonomous Scheme
             </span>
           </div>
           <p className="text-xs text-slate-500 hidden sm:block mt-0.5">
@@ -84,7 +84,7 @@ export default function Navbar({ setMobileOpen }) {
           <button
             onClick={() => setShowNotices(!showNotices)}
             className="relative p-2 rounded-xl text-slate-600 hover:text-purple-700 hover:bg-purple-50 transition-colors"
-            title="VTU & College Circulars"
+            title="College & Academic Circulars"
           >
             <Bell className="w-5 h-5" />
             <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-purple-600 rounded-full ring-2 ring-white" />

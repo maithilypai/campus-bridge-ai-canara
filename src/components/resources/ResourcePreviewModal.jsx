@@ -104,7 +104,7 @@ export default function ResourcePreviewModal({ uploadedResources = [], isAdmin =
             }`}
           >
             <HelpCircle className="w-4 h-4" />
-            <span>College Question Papers ({uploadedPapers.length})</span>
+            <span>Question Bank & Papers ({uploadedPapers.length})</span>
           </button>
 
           <button
@@ -257,7 +257,7 @@ export default function ResourcePreviewModal({ uploadedResources = [], isAdmin =
         {activeTab === 'pyqs' && (
           <div className="space-y-4">
             <div className="p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-200/70 text-xs text-indigo-900">
-              Canara Engineering College Autonomous Semester Examination Question Papers.
+              Canara Engineering College Autonomous Question Banks & Semester Examination Question Papers.
             </div>
 
             {uploadedPapers.length > 0 ? (
@@ -274,7 +274,7 @@ export default function ResourcePreviewModal({ uploadedResources = [], isAdmin =
                       <div>
                         <h4 className="text-sm font-bold text-slate-900">{paper.title}</h4>
                         <p className="text-[11px] text-slate-500 mt-0.5">
-                          Autonomous Exam Paper • {(paper.fileSize / 1024 / 1024).toFixed(2)} MB
+                          Autonomous Question Bank • {(paper.fileSize / 1024 / 1024).toFixed(2)} MB
                         </p>
                       </div>
                     </div>
@@ -301,7 +301,7 @@ export default function ResourcePreviewModal({ uploadedResources = [], isAdmin =
             ) : (
               <div className="py-10 text-center space-y-2 rounded-2xl bg-indigo-50/30 border border-dashed border-indigo-200">
                 <FolderOpen className="w-8 h-8 text-indigo-400 mx-auto" />
-                <h4 className="text-xs font-bold text-slate-700">No College Question Papers Uploaded Yet</h4>
+                <h4 className="text-xs font-bold text-slate-700">No Question Banks Uploaded Yet</h4>
                 <p className="text-[11px] text-slate-400 max-w-sm mx-auto">
                   Official autonomous semester question papers for this course will appear here once published by the academic department.
                 </p>

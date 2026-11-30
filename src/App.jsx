@@ -8,6 +8,7 @@ import DashboardPage from './components/dashboard/DashboardPage';
 import ResourcesPage from './components/resources/ResourcesPage';
 import CalculatorPage from './components/calculator/CalculatorPage';
 import SkillAnalysisPage from './components/skills/SkillAnalysisPage';
+import DSAPracticePage from './components/dsa/DSAPracticePage';
 import ProfilePage from './components/profile/ProfilePage';
 import { Heart, Building2 } from 'lucide-react';
 
@@ -53,6 +54,7 @@ function AppContent() {
           {activeTab === 'resources' && <ResourcesPage />}
           {activeTab === 'calculator' && <CalculatorPage />}
           {activeTab === 'skills' && <SkillAnalysisPage />}
+          {activeTab === 'dsa' && <DSAPracticePage />}
           {activeTab === 'profile' && <ProfilePage />}
         </main>
 

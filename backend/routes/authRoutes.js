@@ -1,5 +1,6 @@
 import express from 'express';
 import jwt from 'jsonwebtoken';
+import mongoose from 'mongoose';
 import Student from '../models/Student.js';
 import {
   registerStudent,
@@ -59,6 +60,13 @@ export const protect = async (req, res, next) => {
     }
 
     // ── 3. Confirm student still exists in DB & load role ───────────────
+    if (mongoose.connection.readyState !== 1) {
+      return res.status(503).json({
+        status: 'error',
+        message: 'Database is temporarily unavailable. Please try again in a few moments.',
+      });
+    }
+
     const student = await Student.findById(decoded.id).select('_id role');
 
     if (!student) {

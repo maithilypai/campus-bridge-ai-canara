@@ -42,7 +42,7 @@ export default function SignUp() {
     if (error) setError('');
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
 
@@ -53,7 +53,7 @@ export default function SignUp() {
     }
 
     if (!formData.usn.trim()) {
-      setError('Please enter your VTU USN (e.g. 4CB23AI015).');
+      setError('Please enter your College USN (e.g. 4CB23AI015).');
       return;
     }
 
@@ -67,8 +67,8 @@ export default function SignUp() {
       return;
     }
 
-    if (formData.password.length < 6) {
-      setError('Password should be at least 6 characters long.');
+    if (formData.password.length < 8) {
+      setError('Password should be at least 8 characters long.');
       return;
     }
 
@@ -78,13 +78,11 @@ export default function SignUp() {
     }
 
     setIsLoading(true);
-    setTimeout(() => {
-      const res = signup(formData);
-      setIsLoading(false);
-      if (!res.success) {
-        setError(res.error);
-      }
-    }, 400);
+    const res = await signup(formData);
+    setIsLoading(false);
+    if (!res.success) {
+      setError(res.error);
+    }
   };
 
   return (
@@ -134,7 +132,7 @@ export default function SignUp() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label className="block text-xs font-bold text-slate-700 mb-1">
-              VTU USN <span className="text-rose-500">*</span>
+              College USN <span className="text-rose-500">*</span>
             </label>
             <div className="relative">
               <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-purple-400">
@@ -261,7 +259,7 @@ export default function SignUp() {
                 type={showPassword ? 'text' : 'password'}
                 required
                 name="password"
-                placeholder="Min 6 characters"
+                placeholder="Min 8 characters"
                 value={formData.password}
                 onChange={handleChange}
                 className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-purple-50/50 border border-purple-200/80 text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-600 focus:bg-white transition-all"

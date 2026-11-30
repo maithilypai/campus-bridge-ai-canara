@@ -53,7 +53,7 @@ export default function SignUp() {
     }
 
     if (!formData.usn.trim()) {
-      setError('Please enter your VTU USN (e.g. 4CB23AI015).');
+      setError('Please enter your College USN (e.g. 4CB23AI015).');
       return;
     }
 
@@ -132,7 +132,7 @@ export default function SignUp() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label className="block text-xs font-bold text-slate-700 mb-1">
-              VTU USN <span className="text-rose-500">*</span>
+              College USN <span className="text-rose-500">*</span>
             </label>
             <div className="relative">
               <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-purple-400">

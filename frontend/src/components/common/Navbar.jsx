@@ -19,8 +19,8 @@ export default function Navbar({ setMobileOpen }) {
 
   const titles = {
     dashboard: { title: 'Student Dashboard', subtitle: 'Academic records, progress & quick tools' },
-    resources: { title: 'Notes & Academic Resources', subtitle: 'VTU AIML Curriculum Syllabus & Question Papers' },
-    calculator: { title: 'SGPA & CGPA Calculator', subtitle: 'VTU 2021/2022 Grading Scheme & Performance Analyzer' },
+    resources: { title: 'Notes & Academic Resources', subtitle: 'Autonomous AIML Curriculum Syllabus & Question Papers' },
+    calculator: { title: 'SGPA & CGPA Calculator', subtitle: 'Autonomous Grading Scheme & Performance Analyzer' },
     skills: { title: 'AI Skill Analysis & Self-Check', subtitle: 'Competency Mapping & Personalized Roadmap' },
     profile: { title: 'Student Academic Profile', subtitle: 'Verified Profile, Semesters & Course Projects' }
   };
@@ -56,7 +56,7 @@ export default function Navbar({ setMobileOpen }) {
               {currentInfo.title}
             </h2>
             <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-purple-100 text-purple-800 border border-purple-200">
-              VTU 2022 Scheme
+              Autonomous Scheme
             </span>
           </div>
           <p className="text-xs text-slate-500 hidden sm:block mt-0.5">
@@ -84,7 +84,7 @@ export default function Navbar({ setMobileOpen }) {
           <button
             onClick={() => setShowNotices(!showNotices)}
             className="relative p-2 rounded-xl text-slate-600 hover:text-purple-700 hover:bg-purple-50 transition-colors"
-            title="VTU & College Circulars"
+            title="College & Academic Circulars"
           >
             <Bell className="w-5 h-5" />
             <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-purple-600 rounded-full ring-2 ring-white" />
@@ -139,6 +139,14 @@ export default function Navbar({ setMobileOpen }) {
           <span className="font-semibold text-purple-900">{currentUser?.shortDept || 'AIML'}</span>
           <span className="text-purple-400">|</span>
           <span className="text-purple-700 font-mono text-[11px]">{currentUser?.usn}</span>
+          {currentUser?.role === 'admin' && (
+            <>
+              <span className="text-purple-400">|</span>
+              <span className="px-2 py-0.5 rounded-md bg-amber-500 text-white font-extrabold text-[10px] tracking-wider uppercase shadow-sm">
+                ADMIN
+              </span>
+            </>
+          )}
         </div>
 
         {/* Profile Pill with Dropdown */}
@@ -161,7 +169,14 @@ export default function Navbar({ setMobileOpen }) {
           {showUserMenu && (
             <div className="absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-xl border border-purple-100 p-2 z-50 animate-in fade-in">
               <div className="p-2.5 border-b border-purple-50">
-                <p className="text-xs font-bold text-slate-900 truncate">{currentUser?.name}</p>
+                <div className="flex items-center justify-between">
+                  <p className="text-xs font-bold text-slate-900 truncate">{currentUser?.name}</p>
+                  {currentUser?.role === 'admin' && (
+                    <span className="px-1.5 py-0.5 rounded bg-amber-500 text-white text-[9px] font-black uppercase tracking-wider">
+                      ADMIN
+                    </span>
+                  )}
+                </div>
                 <p className="text-[11px] text-purple-700 font-mono">{currentUser?.usn}</p>
                 <p className="text-[10px] text-slate-500">{currentUser?.department}</p>
               </div>

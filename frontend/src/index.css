@@ -2,23 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
-/* CSS box-sizing reset */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-/* Basic body styling */
-body {
-  margin: 0;
-  padding: 0;
-  min-height: 100vh;
-  font-family: 'Plus Jakarta Sans', 'Inter', Arial, sans-serif;
-  background-color: #faf8ff;
-  color: #1e1236;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@layer base {
+  body {
+    @apply bg-[#faf8ff] text-slate-800 font-sans;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
 }
 
 /* Custom scrollbars */
@@ -38,4 +26,17 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
   background: #8b5cf6;
+}
+
+/* Glass & soft gradients */
+.glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(221, 214, 254, 0.6);
+}
+
+.gradient-purple-text {
+  background: linear-gradient(135deg, #6b21a8 0%, #9333ea 50%, #4338ca 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }

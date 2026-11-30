@@ -8,12 +8,25 @@ import DashboardPage from './components/dashboard/DashboardPage';
 import ResourcesPage from './components/resources/ResourcesPage';
 import CalculatorPage from './components/calculator/CalculatorPage';
 import SkillAnalysisPage from './components/skills/SkillAnalysisPage';
+import DSAPracticePage from './components/dsa/DSAPracticePage';
 import ProfilePage from './components/profile/ProfilePage';
 import { Heart, Building2 } from 'lucide-react';
 
 function AppContent() {
-  const { currentUser, activeTab } = useApp();
+  const { currentUser, activeTab, authLoading } = useApp();
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  // Show a minimal loading screen while restoring session from JWT
+  if (authLoading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-[#160c29] via-[#21113c] to-[#3b176f] flex items-center justify-center">
+        <div className="flex flex-col items-center space-y-4">
+          <div className="w-12 h-12 border-4 border-purple-400/30 border-t-purple-400 rounded-full animate-spin" />
+          <p className="text-purple-300 text-sm font-medium">Restoring your session…</p>
+        </div>
+      </div>
+    );
+  }
 
   // If not logged in, show Auth Page first (Login / Sign Up)
   if (!currentUser) {
@@ -41,6 +54,7 @@ function AppContent() {
           {activeTab === 'resources' && <ResourcesPage />}
           {activeTab === 'calculator' && <CalculatorPage />}
           {activeTab === 'skills' && <SkillAnalysisPage />}
+          {activeTab === 'dsa' && <DSAPracticePage />}
           {activeTab === 'profile' && <ProfilePage />}
         </main>
 

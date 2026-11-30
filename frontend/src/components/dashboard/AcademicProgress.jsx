@@ -34,13 +34,13 @@ export default function AcademicProgress() {
                 </h3>
               </div>
               <p className="text-xs text-slate-500 mt-0.5">
-                Semester-wise performance under VTU 2021/2022 Scheme
+                Semester-wise performance under Canara Autonomous Scheme
               </p>
             </div>
 
             {hasSemesters && currentUser?.cgpa && (
               <div className="text-right">
-                <span className="text-[11px] font-semibold text-purple-600 block">VTU Classification</span>
+                <span className="text-[11px] font-semibold text-purple-600 block">Autonomous Classification</span>
                 <span className={`text-xs font-extrabold px-2.5 py-1 rounded-full border ${
                   currentUser.cgpa >= 7.75
                     ? 'text-emerald-700 bg-emerald-50 border-emerald-200'
@@ -87,7 +87,7 @@ export default function AcademicProgress() {
 
               <div className="mt-4 pt-4 border-t border-purple-50 flex flex-wrap items-center justify-between text-xs text-slate-600 gap-2">
                 <span className="text-[11px] text-slate-500">
-                  Computed via VTU formula from your saved semester records.
+                  Computed via Autonomous formula from your saved semester records.
                 </span>
                 <button
                   onClick={() => setActiveTab('calculator')}
@@ -133,7 +133,7 @@ export default function AcademicProgress() {
               Degree Credits
             </span>
             <span className="text-xs font-bold text-purple-700 bg-purple-50 px-2 py-0.5 rounded-full border border-purple-200">
-              VTU B.E AIML
+              Autonomous B.E AIML
             </span>
           </div>
 
@@ -161,11 +161,11 @@ export default function AcademicProgress() {
           </p>
         </div>
 
-        {/* VTU Academic Calendar Notice Card */}
+        {/* College Academic Calendar Notice Card */}
         <div className="rounded-3xl bg-gradient-to-br from-lavender-100 via-purple-50 to-white p-6 shadow-soft border border-purple-200/80">
           <div className="flex items-center space-x-2 text-purple-900 font-bold text-xs uppercase tracking-wider">
             <Calendar className="w-4 h-4 text-purple-700" />
-            <span>VTU Academic Schedule</span>
+            <span>College Academic Schedule</span>
           </div>
 
           <div className="mt-3 flex items-center justify-between">

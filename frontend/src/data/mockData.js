@@ -1,5 +1,5 @@
-// Academic Data for CAMPUS BRIDGE AI - Canara Engineering College (VTU)
-// VTU 2021/2022 Scheme AIML Curriculum Outline
+// Academic Data for CAMPUS BRIDGE AI - Canara Engineering College (Autonomous)
+// Canara Engineering College Autonomous Curriculum Outline
 
 export const academicResources = [
   // 1ST YEAR AIML
@@ -12,7 +12,7 @@ export const academicResources = [
     subjectCode: "22MATS11",
     credits: 4,
     category: "Math / Allied",
-    description: "Calculus, Differential Equations, Linear Algebra, and Eigenvalue problems prescribed under VTU 2022 Scheme for computer science and AI foundation.",
+    description: "Calculus, Differential Equations, Linear Algebra, and Eigenvalue problems prescribed under Autonomous Scheme for computer science and AI foundation.",
     syllabus: [
       { module: "Module 1", title: "Calculus & Polar Curves", hours: 8, weightage: 20 },
       { module: "Module 2", title: "Series Expansion & Multivariable Calculus", hours: 8, weightage: 20 },
@@ -21,15 +21,15 @@ export const academicResources = [
       { module: "Module 5", title: "Eigenvalues, Eigenvectors & Diagonalization", hours: 7, weightage: 20 }
     ],
     notes: [
-      { id: "n1", title: "Module 1 & 2 Formula & Theorem Reference", source: "VTU 2022 Scheme Syllabus Guide", pages: 28, type: "Curriculum Reference" },
-      { id: "n2", title: "Module 4 & 5 Linear Algebra & Matrix Guide", source: "VTU Mathematics Curriculum", pages: 42, type: "Curriculum Reference" }
+      { id: "n1", title: "Module 1 & 2 Formula & Theorem Reference", source: "Autonomous Scheme Syllabus Guide", pages: 28, type: "Curriculum Reference" },
+      { id: "n2", title: "Module 4 & 5 Linear Algebra & Matrix Guide", source: "Autonomous Mathematics Curriculum", pages: 42, type: "Curriculum Reference" }
     ],
     pyqs: [
-      { year: "2024 Exam", exam: "VTU Examination Specimen Paper", solved: true, format: "Reference Format" },
-      { year: "2023 Exam", exam: "VTU Examination Paper Outline", solved: true, format: "Reference Format" }
+      { year: "2024 Exam", exam: "College Examination Question PapersPaper", solved: true, format: "Reference Format" },
+      { year: "2023 Exam", exam: "College Examination Question Papers Outline", solved: true, format: "Reference Format" }
     ],
     labs: [
-      { title: "Mathematical Computing Computational Exercises", format: "SciPy/Python Guidelines", status: "VTU Lab Outline" }
+      { title: "Mathematical Computing Computational Exercises", format: "SciPy/Python Guidelines", status: "Autonomous Lab Outline" }
     ]
   },
   {
@@ -41,7 +41,7 @@ export const academicResources = [
     subjectCode: "22POP12",
     credits: 3,
     category: "Core Theory",
-    description: "Structured programming fundamentals, conditional statements, loops, arrays, strings, functions, pointers, and file operations under VTU syllabus.",
+    description: "Structured programming fundamentals, conditional statements, loops, arrays, strings, functions, pointers, and file operations under autonomous curriculum.",
     syllabus: [
       { module: "Module 1", title: "Introduction to Computing & Flowcharts", hours: 8, weightage: 20 },
       { module: "Module 2", title: "Control Structures: Branching & Looping", hours: 8, weightage: 20 },
@@ -50,15 +50,15 @@ export const academicResources = [
       { module: "Module 5", title: "Pointers, Structures & Basic File Handling", hours: 8, weightage: 20 }
     ],
     notes: [
-      { id: "n3", title: "Modules 1-5 Structured Programming Primer", source: "VTU Curriculum Guide", pages: 64, type: "Curriculum Reference" },
-      { id: "n4", title: "Pointers & Memory Allocation Reference", source: "VTU Curriculum Guide", pages: 22, type: "Curriculum Reference" }
+      { id: "n3", title: "Modules 1-5 Structured Programming Primer", source: "Canara Engineering College Autonomous Course Guide", pages: 64, type: "Curriculum Reference" },
+      { id: "n4", title: "Pointers & Memory Allocation Reference", source: "Canara Engineering College Autonomous Course Guide", pages: 22, type: "Curriculum Reference" }
     ],
     pyqs: [
-      { year: "2024 Exam", exam: "VTU Regular Examination Paper", solved: true, format: "Reference Format" },
-      { year: "2023 Exam", exam: "VTU Model Examination Paper", solved: true, format: "Reference Format" }
+      { year: "2024 Exam", exam: "College Examination Question Papers", solved: true, format: "Reference Format" },
+      { year: "2023 Exam", exam: "College Examination Question Papers", solved: true, format: "Reference Format" }
     ],
     labs: [
-      { title: "VTU 22POPL17 Programming in C Lab Problem Statements", format: "14 Prescribed Exercises", status: "VTU Syllabus" }
+      { title: "Programming in C Autonomous Lab Problem Statements", format: "14 Prescribed Exercises", status: "Autonomous Syllabus" }
     ]
   },
   {
@@ -79,13 +79,13 @@ export const academicResources = [
       { module: "Module 5", title: "Nanomaterials in Modern Electronics", hours: 8, weightage: 20 }
     ],
     notes: [
-      { id: "n5", title: "Quantum Physics & Laser Communication Handout", source: "VTU Physics Curriculum", pages: 52, type: "Curriculum Reference" }
+      { id: "n5", title: "Quantum Physics & Laser Communication Handout", source: "Autonomous Physics Curriculum", pages: 52, type: "Curriculum Reference" }
     ],
     pyqs: [
-      { year: "2023 Exam", exam: "VTU Examination Specimen Paper", solved: true, format: "Reference Format" }
+      { year: "2023 Exam", exam: "College Examination Question PapersPaper", solved: true, format: "Reference Format" }
     ],
     labs: [
-      { title: "Applied Physics Experimental Guidelines & Plots", format: "VTU Lab Outline", status: "VTU Syllabus" }
+      { title: "Applied Physics Experimental Guidelines & Plots", format: "Autonomous Lab Outline", status: "Autonomous Syllabus" }
     ]
   },
 
@@ -99,7 +99,7 @@ export const academicResources = [
     subjectCode: "21CS32",
     credits: 4,
     category: "Core Theory",
-    description: "Linear and non-linear data structures: Stacks, Queues, Linked Lists, Binary Trees, AVL Trees, Graphs, and Hash Tables under VTU 2021 Scheme.",
+    description: "Linear and non-linear data structures: Stacks, Queues, Linked Lists, Binary Trees, AVL Trees, Graphs, and Hash Tables under Autonomous Scheme.",
     syllabus: [
       { module: "Module 1", title: "Arrays, Structures, Dynamic Memory & Stacks", hours: 10, weightage: 20 },
       { module: "Module 2", title: "Queues: Circular, Priority & Double-Ended", hours: 8, weightage: 20 },
@@ -108,15 +108,15 @@ export const academicResources = [
       { module: "Module 5", title: "Graphs, Hashing & File Organization", hours: 10, weightage: 20 }
     ],
     notes: [
-      { id: "n6", title: "Modules 1-5 DSA Concepts Reference", source: "VTU CS/AIML Curriculum Outline", pages: 98, type: "Curriculum Reference" },
-      { id: "n7", title: "Tree & Graph Traversals Summary", source: "VTU Curriculum Reference", pages: 30, type: "Curriculum Reference" }
+      { id: "n6", title: "Modules 1-5 DSA Concepts Reference", source: "Canara Engineering College Autonomous Course Guide", pages: 98, type: "Curriculum Reference" },
+      { id: "n7", title: "Tree & Graph Traversals Summary", source: "Canara Engineering College Autonomous Course Guide", pages: 30, type: "Curriculum Reference" }
     ],
     pyqs: [
-      { year: "2024 Exam", exam: "VTU 21CS32 Semester Examination Paper", solved: true, format: "Reference Format" },
-      { year: "2023 Exam", exam: "VTU 21CS32 Model Examination Paper", solved: true, format: "Reference Format" }
+      { year: "2024 Exam", exam: "College Examination Question Papers", solved: true, format: "Reference Format" },
+      { year: "2023 Exam", exam: "College Examination Question Papers", solved: true, format: "Reference Format" }
     ],
     labs: [
-      { title: "VTU 21CSL35 Data Structures Laboratory Problem Specifications", format: "12 Prescribed Programs", status: "VTU Syllabus" }
+      { title: "Data Structures Autonomous Laboratory Problem Specifications", format: "12 Prescribed Programs", status: "Autonomous Syllabus" }
     ]
   },
   {
@@ -137,13 +137,13 @@ export const academicResources = [
       { module: "Module 5", title: "Generics, Java Collections & Lambda Expressions", hours: 8, weightage: 20 }
     ],
     notes: [
-      { id: "n8", title: "Java OOP Curriculum Reference Notes", source: "VTU 2021 Scheme Outline", pages: 74, type: "Curriculum Reference" }
+      { id: "n8", title: "Java OOP Curriculum Reference Notes", source: "Autonomous Scheme Outline", pages: 74, type: "Curriculum Reference" }
     ],
     pyqs: [
-      { year: "2024 Exam", exam: "VTU 21CS35 Examination Paper", solved: true, format: "Reference Format" }
+      { year: "2024 Exam", exam: "College Examination Question Papers", solved: true, format: "Reference Format" }
     ],
     labs: [
-      { title: "Java OOP Practical Exercises & Problem Statements", format: "VTU Lab Outline", status: "VTU Syllabus" }
+      { title: "Java OOP Practical Exercises & Problem Statements", format: "Autonomous Lab Outline", status: "Autonomous Syllabus" }
     ]
   },
   {
@@ -164,13 +164,13 @@ export const academicResources = [
       { module: "Module 5", title: "Branch & Bound & Introduction to NP-Completeness", hours: 8, weightage: 20 }
     ],
     notes: [
-      { id: "n9", title: "DAA Complete Algorithm Design Reference", source: "VTU Syllabus Guide", pages: 110, type: "Curriculum Reference" }
+      { id: "n9", title: "DAA Complete Algorithm Design Reference", source: "Autonomous Syllabus Guide", pages: 110, type: "Curriculum Reference" }
     ],
     pyqs: [
-      { year: "2024 Exam", exam: "VTU 21CS42 Examination Paper", solved: true, format: "Reference Format" }
+      { year: "2024 Exam", exam: "College Examination Question Papers", solved: true, format: "Reference Format" }
     ],
     labs: [
-      { title: "VTU 21CSL46 DAA Lab Exercises & Algorithms Specification", format: "VTU Lab Guidelines", status: "VTU Syllabus" }
+      { title: "DAA Autonomous Lab Exercises & Algorithms Specification", format: "Autonomous Lab Guidelines", status: "Autonomous Syllabus" }
     ]
   },
   {
@@ -191,13 +191,13 @@ export const academicResources = [
       { module: "Module 5", title: "Secondary Storage & File System Implementation", hours: 8, weightage: 20 }
     ],
     notes: [
-      { id: "n10", title: "Operating Systems Core Concepts Reference", source: "VTU Syllabus Reference", pages: 85, type: "Curriculum Reference" }
+      { id: "n10", title: "Operating Systems Core Concepts Reference", source: "Autonomous Syllabus Guide", pages: 85, type: "Curriculum Reference" }
     ],
     pyqs: [
-      { year: "2024 Exam", exam: "VTU 21CS43 Examination Paper", solved: true, format: "Reference Format" }
+      { year: "2024 Exam", exam: "College Examination Question Papers", solved: true, format: "Reference Format" }
     ],
     labs: [
-      { title: "POSIX Threads & Process Scheduling Exercises", format: "VTU Lab Outline", status: "VTU Syllabus" }
+      { title: "POSIX Threads & Process Scheduling Exercises", format: "Autonomous Lab Outline", status: "Autonomous Syllabus" }
     ]
   },
 
@@ -207,27 +207,26 @@ export const academicResources = [
     year: 3,
     yearLabel: "3rd Year AIML",
     semester: 5,
-    subjectName: "Artificial Intelligence",
-    subjectCode: "21AI51",
+    subjectName: "Software Engineering & Project Management",
+    subjectCode: "BCS501",
     credits: 3,
     category: "Core Theory",
-    description: "State-space search (A*, IDA*, minimax), knowledge representation, first-order logic, planning, probabilistic reasoning, and Bayesian networks.",
+    description: "Software engineering processes, prescriptive process models, requirements engineering, use case modeling, agile development with Extreme Programming (XP), and software quality testing.",
     syllabus: [
-      { module: "Module 1", title: "AI Problem Formulation & State Space Search", hours: 8, weightage: 20 },
-      { module: "Module 2", title: "Heuristic Search: A*, Greedy Best First, Minimax", hours: 8, weightage: 20 },
-      { module: "Module 3", title: "Knowledge Representation & First-Order Predicate Logic", hours: 8, weightage: 20 },
-      { module: "Module 4", title: "Classical Planning & Constraint Satisfaction", hours: 8, weightage: 20 },
-      { module: "Module 5", title: "Probabilistic Reasoning & Bayesian Belief Networks", hours: 8, weightage: 20 }
+      { module: "Module 1", title: "Software & Software Engineering, Generic & Prescriptive Process Models", hours: 8, weightage: 20 },
+      { module: "Module 2", title: "Understanding Requirements, Requirements Modeling & Analysis Classes", hours: 8, weightage: 20 },
+      { module: "Module 3", title: "Agile Development, Agility Principles, Extreme Programming (XP)", hours: 8, weightage: 20 },
+      { module: "Module 4", title: "Project Management, Estimation, Scheduling & Risk Analysis", hours: 8, weightage: 20 },
+      { module: "Module 5", title: "Software Quality, Verification, System Testing & Debugging", hours: 8, weightage: 20 }
     ],
     notes: [
-      { id: "n11", title: "Russell & Norvig AI Syllabus Topics Guide", source: "VTU AIML Curriculum Reference", pages: 92, type: "Curriculum Reference" }
+      { id: "n-sepm1", title: "Software Engineering & Project Management Course Reference", source: "Canara Engineering College Autonomous Course Guide", pages: 65, type: "Curriculum Reference" }
     ],
     pyqs: [
-      { year: "2024 Exam", exam: "VTU 21AI51 Examination Paper", solved: true, format: "Reference Format" },
-      { year: "2023 Exam", exam: "VTU 21AI51 Model Question Paper", solved: true, format: "Reference Format" }
+      { year: "2024 Exam", exam: "College Examination Question Papers", solved: true, format: "Reference Format" }
     ],
     labs: [
-      { title: "AI Heuristic Search Exercises (A*, Minimax)", format: "Python Problem Statements", status: "VTU Syllabus" }
+      { title: "UML Design & Project Management Case Studies", format: "Software Specification", status: "Autonomous Syllabus" }
     ]
   },
   {
@@ -235,26 +234,26 @@ export const academicResources = [
     year: 3,
     yearLabel: "3rd Year AIML",
     semester: 5,
-    subjectName: "Database Management Systems",
-    subjectCode: "21CS52",
-    credits: 3,
+    subjectName: "Computer Networks",
+    subjectCode: "BCS502",
+    credits: 4,
     category: "Core Theory",
-    description: "Entity-Relationship model, relational algebra, SQL DDL/DML, functional dependencies, normalization (1NF to BCNF), and ACID transactions.",
+    description: "Data communications fundamentals, networks, TCP/IP protocol suite, OSI reference model, transmission media, data link layer, block coding, error detection, and network layer datagram routing.",
     syllabus: [
-      { module: "Module 1", title: "DBMS Architecture & ER Modeling", hours: 8, weightage: 20 },
-      { module: "Module 2", title: "Relational Data Model & Relational Algebra", hours: 8, weightage: 20 },
-      { module: "Module 3", title: "SQL: Complex Queries, Triggers & Views", hours: 8, weightage: 20 },
-      { module: "Module 4", title: "Database Design Theory & Normalization (1NF to BCNF)", hours: 8, weightage: 20 },
-      { module: "Module 5", title: "Transaction Processing, Concurrency & Recovery", hours: 8, weightage: 20 }
+      { module: "Module 1", title: "Introduction to Data Communications, TCP/IP Suite, OSI Model & Physical Media", hours: 10, weightage: 20 },
+      { module: "Module 2", title: "Data Link Layer, Block Coding, Error Detection & Correction, Hamming Distance", hours: 10, weightage: 20 },
+      { module: "Module 3", title: "Network Layer: Delivery, Forwarding, IP Addressing & Routing Protocols", hours: 10, weightage: 20 },
+      { module: "Module 4", title: "Transport Layer: UDP, TCP, Congestion Control & Flow Management", hours: 8, weightage: 20 },
+      { module: "Module 5", title: "Application Layer Protocols (DNS, HTTP) & Network Security Basics", hours: 8, weightage: 20 }
     ],
     notes: [
-      { id: "n13", title: "Relational Databases & SQL Reference", source: "VTU Syllabus Guide", pages: 88, type: "Curriculum Reference" }
+      { id: "n-cn1", title: "Computer Networks Protocol Layering & Network Architecture Guide", source: "Canara Engineering College Autonomous Course Guide", pages: 84, type: "Curriculum Reference" }
     ],
     pyqs: [
-      { year: "2024 Exam", exam: "VTU 21CS52 Examination Paper", solved: true, format: "Reference Format" }
+      { year: "2024 Exam", exam: "College Examination Question Papers", solved: true, format: "Reference Format" }
     ],
     labs: [
-      { title: "VTU 21CSL55 Database Lab Exercises & Schema Guidelines", format: "SQL Specification", status: "VTU Syllabus" }
+      { title: "Socket Programming & Wireshark Packet Analysis Guidelines", format: "Network Lab Guidelines", status: "Autonomous Syllabus" }
     ]
   },
   {
@@ -262,31 +261,57 @@ export const academicResources = [
     year: 3,
     yearLabel: "3rd Year AIML",
     semester: 5,
-    subjectName: "Machine Learning",
-    subjectCode: "21AI54",
-    credits: 4,
-    category: "Core Theory",
-    description: "Supervised and unsupervised learning, decision trees, neural backpropagation, Bayesian learning, SVMs, k-means clustering, PCA, and ensemble learning.",
+    subjectName: "Exploratory Data Analysis",
+    subjectCode: "BAI515E",
+    credits: 3,
+    category: "Professional Elective",
+    description: "Numpy array manipulations, indexing, slicing, Pandas data wrangling, missing data treatment, Matplotlib & Seaborn visualizations, univariate/bivariate data distributions, and predictive feature engineering.",
     syllabus: [
-      { module: "Module 1", title: "Concept Learning & Decision Tree Learning", hours: 10, weightage: 20 },
-      { module: "Module 2", title: "Artificial Neural Networks & Backpropagation", hours: 10, weightage: 20 },
-      { module: "Module 3", title: "Bayesian Learning, Naive Bayes & EM Algorithm", hours: 10, weightage: 20 },
-      { module: "Module 4", title: "Support Vector Machines & Instance-Based Learning", hours: 10, weightage: 20 },
-      { module: "Module 5", title: "Clustering (k-Means), PCA & Ensemble Boosting", hours: 10, weightage: 20 }
+      { module: "Module 1", title: "Numpy Computation, Array Slicing, Reshaping, Concatenation & Splitting", hours: 8, weightage: 20 },
+      { module: "Module 2", title: "Data Wrangling with Pandas: Series, DataFrame, Missing Data & Hierarchical Indexing", hours: 8, weightage: 20 },
+      { module: "Module 3", title: "Data Visualization with Matplotlib & Seaborn: Univariate, Bivariate & Outlier Analysis", hours: 8, weightage: 20 },
+      { module: "Module 4", title: "Statistical Distributions, Correlation, Covariance & Hypothesis Testing", hours: 8, weightage: 20 },
+      { module: "Module 5", title: "Predictive Exploratory Modeling, Feature Transformation Pipelines & Diagnostics", hours: 8, weightage: 20 }
     ],
     notes: [
-      { id: "n14", title: "Machine Learning Concepts & Formula Guide", source: "VTU AIML Curriculum Reference", pages: 112, type: "Curriculum Reference" }
+      { id: "n-eda1", title: "Python Data Science Handbook Course Reference (Essential Tools for Data)", source: "Canara Engineering College Autonomous Course Guide", pages: 591, type: "Curriculum Reference" }
     ],
     pyqs: [
-      { year: "2024 Exam", exam: "VTU 21AI54 Examination Paper", solved: true, format: "Reference Format" },
-      { year: "2023 Exam", exam: "VTU 21AI54 Model Question Paper", solved: true, format: "Reference Format" }
+      { year: "2024 Exam", exam: "College Examination Question Papers", solved: true, format: "Reference Format" }
     ],
     labs: [
-      { title: "VTU 21AIL57 Machine Learning Lab Experiment List", format: "Scikit-Learn Problem Specifications", status: "VTU Syllabus" }
+      { title: "Jupyter Notebooks Exploratory Data Analysis & Visualization Exercises", format: "Python Problem Statements", status: "Autonomous Syllabus" }
     ]
   },
   {
     id: "res-304",
+    year: 3,
+    yearLabel: "3rd Year AIML",
+    semester: 5,
+    subjectName: "Research Methodology and Intellectual Property Rights",
+    subjectCode: "BRMK557",
+    credits: 3,
+    category: "Core Theory",
+    description: "Engineering research principles, research ethics, authorship standards, research problem formulation, literature survey, intellectual property rights, patent prosecution, copyrights, and GI protection.",
+    syllabus: [
+      { module: "Module 1", title: "Introduction to Engineering Research: Objectives, Motivation, Ethics & Authorship", hours: 8, weightage: 20 },
+      { module: "Module 2", title: "Research Problem Formulation, Hypothesis Design & Literature Review", hours: 8, weightage: 20 },
+      { module: "Module 3", title: "Technical Writing, Citation Metrics (h-index, Impact Factor) & Publication Integrity", hours: 8, weightage: 20 },
+      { module: "Module 4", title: "Intellectual Property Rights: Patents, Claims Drafting, Copyrights & Trademarks", hours: 8, weightage: 20 },
+      { module: "Module 5", title: "Geographical Indications, Famous Case Laws (Turmeric/Neem) & DPIIT Ecosystem", hours: 8, weightage: 20 }
+    ],
+    notes: [
+      { id: "n-rm1", title: "Research Methodology & Intellectual Property Rights Syllabus Notes", source: "Canara Engineering College Autonomous Course Guide", pages: 55, type: "Curriculum Reference" }
+    ],
+    pyqs: [
+      { year: "2024 Exam", exam: "College Examination Question Papers", solved: true, format: "Reference Format" }
+    ],
+    labs: [
+      { title: "Patent Search & Prior Art Analysis Practical Exercises", format: "Research Guidelines", status: "Autonomous Syllabus" }
+    ]
+  },
+  {
+    id: "res-305",
     year: 3,
     yearLabel: "3rd Year AIML",
     semester: 6,
@@ -303,17 +328,17 @@ export const academicResources = [
       { module: "Module 5", title: "Autoencoders & Deep Generative Models Introduction", hours: 10, weightage: 20 }
     ],
     notes: [
-      { id: "n16", title: "Deep Learning Foundations & Architectures Reference", source: "VTU AIML Curriculum Guide", pages: 125, type: "Curriculum Reference" }
+      { id: "n16", title: "Deep Learning Foundations & Architectures Reference", source: "Canara Engineering College Autonomous Course Guide", pages: 125, type: "Curriculum Reference" }
     ],
     pyqs: [
-      { year: "2024 Exam", exam: "VTU 21AI62 Model Examination Paper", solved: true, format: "Reference Format" }
+      { year: "2024 Exam", exam: "College Examination Question Papers", solved: true, format: "Reference Format" }
     ],
     labs: [
-      { title: "Deep Learning Experiments (CNN, RNN Implementations)", format: "PyTorch/TensorFlow Guidelines", status: "VTU Syllabus" }
+      { title: "Deep Learning Experiments (CNN, RNN Implementations)", format: "PyTorch/TensorFlow Guidelines", status: "Autonomous Syllabus" }
     ]
   },
   {
-    id: "res-305",
+    id: "res-306",
     year: 3,
     yearLabel: "3rd Year AIML",
     semester: 6,
@@ -330,13 +355,13 @@ export const academicResources = [
       { module: "Module 5", title: "Transformers, BERT Architecture & Sentiment Analysis", hours: 8, weightage: 20 }
     ],
     notes: [
-      { id: "n18", title: "NLP Module 1-5 Curriculum Topics Guide", source: "VTU AIML Curriculum Guide", pages: 84, type: "Curriculum Reference" }
+      { id: "n18", title: "NLP Module 1-5 Curriculum Topics Guide", source: "Canara Engineering College Autonomous Course Guide", pages: 84, type: "Curriculum Reference" }
     ],
     pyqs: [
-      { year: "2024 Exam", exam: "VTU 21AI63 Examination Paper", solved: true, format: "Reference Format" }
+      { year: "2024 Exam", exam: "College Examination Question Papers", solved: true, format: "Reference Format" }
     ],
     labs: [
-      { title: "NLP Text Classification & Tokenization Lab Guidelines", format: "NLTK/Transformers Problem List", status: "VTU Syllabus" }
+      { title: "NLP Text Classification & Tokenization Lab Guidelines", format: "NLTK/Transformers Problem List", status: "Autonomous Syllabus" }
     ]
   },
 
@@ -359,13 +384,13 @@ export const academicResources = [
       { module: "Module 5", title: "Robotic Vision, Visual Odometry & SLAM Intro", hours: 10, weightage: 20 }
     ],
     notes: [
-      { id: "n19", title: "Computer Vision Curriculum Summary Guide", source: "VTU AIML Curriculum Reference", pages: 118, type: "Curriculum Reference" }
+      { id: "n19", title: "Computer Vision Curriculum Summary Guide", source: "Canara Engineering College Autonomous Course Guide", pages: 118, type: "Curriculum Reference" }
     ],
     pyqs: [
-      { year: "2024 Exam", exam: "VTU 21AI71 Examination Paper", solved: true, format: "Reference Format" }
+      { year: "2024 Exam", exam: "College Examination Question Papers", solved: true, format: "Reference Format" }
     ],
     labs: [
-      { title: "OpenCV Computer Vision Problem Statements", format: "Python Vision Exercises", status: "VTU Syllabus" }
+      { title: "OpenCV Computer Vision Problem Statements", format: "Python Vision Exercises", status: "Autonomous Syllabus" }
     ]
   },
   {
@@ -386,13 +411,13 @@ export const academicResources = [
       { module: "Module 5", title: "MLOps: CI/CD Pipelines & Model Serving", hours: 8, weightage: 20 }
     ],
     notes: [
-      { id: "n20", title: "Spark & MLOps Architecture Reference", source: "VTU Curriculum Guide", pages: 76, type: "Curriculum Reference" }
+      { id: "n20", title: "Spark & MLOps Architecture Reference", source: "Canara Engineering College Autonomous Course Guide", pages: 76, type: "Curriculum Reference" }
     ],
     pyqs: [
-      { year: "2024 Exam", exam: "VTU 21AI72 Examination Paper", solved: true, format: "Reference Format" }
+      { year: "2024 Exam", exam: "College Examination Question Papers", solved: true, format: "Reference Format" }
     ],
     labs: [
-      { title: "PySpark & Containerization Lab Problem Statements", format: "Distributed Systems Exercises", status: "VTU Syllabus" }
+      { title: "PySpark & Containerization Lab Problem Statements", format: "Distributed Systems Exercises", status: "Autonomous Syllabus" }
     ]
   },
   {
@@ -413,18 +438,18 @@ export const academicResources = [
       { module: "Module 5", title: "Retrieval Augmented Generation (RAG) & Vector DBs", hours: 8, weightage: 20 }
     ],
     notes: [
-      { id: "n21", title: "Generative AI & LLM Curriculum Guide", source: "VTU Emerging Tech Reference", pages: 104, type: "Curriculum Reference" }
+      { id: "n21", title: "Generative AI & LLM Curriculum Guide", source: "Autonomous Emerging Tech Reference", pages: 104, type: "Curriculum Reference" }
     ],
     pyqs: [
-      { year: "2024 Exam", exam: "VTU 21AI742 Emerging Tech Specimen Paper", solved: true, format: "Reference Format" }
+      { year: "2024 Exam", exam: "College Examination Question Papers", solved: true, format: "Reference Format" }
     ],
     labs: [
-      { title: "Building RAG Pipeline Hands-on Exercise Specifications", format: "Python/Vector DB Outline", status: "VTU Syllabus" }
+      { title: "Building RAG Pipeline Hands-on Exercise Specifications", format: "Python/Vector DB Outline", status: "Autonomous Syllabus" }
     ]
   }
 ];
 
-// Presets for the SGPA calculator (VTU Official Curriculum Credit Breakdown)
+// Presets for the SGPA calculator (Autonomous Curriculum Credit Breakdown)
 export const vtuSemesterPresets = {
   "3rd Sem AIML": [
     { id: 1, name: "Transform Calculus, Fourier Series & Numerical Tech (21MATCS31)", credits: 3, grade: "A+" },
@@ -446,14 +471,13 @@ export const vtuSemesterPresets = {
     { id: 7, name: "Universal Human Values (21UHV49)", credits: 1, grade: "A+" }
   ],
   "5th Sem AIML": [
-    { id: 1, name: "Artificial Intelligence (21AI51)", credits: 3, grade: "A+" },
-    { id: 2, name: "Database Management Systems (21CS52)", credits: 3, grade: "A+" },
-    { id: 3, name: "Computer Networks (21CS53)", credits: 3, grade: "A" },
-    { id: 4, name: "Machine Learning (21AI54)", credits: 4, grade: "O" },
-    { id: 5, name: "Research Methodology & IPR (21RMI56)", credits: 2, grade: "A+" },
-    { id: 6, name: "DBMS Laboratory with Mini Project (21CSL55)", credits: 1.5, grade: "O" },
-    { id: 7, name: "Machine Learning Lab (21AIL57)", credits: 1.5, grade: "O" },
-    { id: 8, name: "Environmental Studies (21CIV59)", credits: 1, grade: "O" }
+    { id: 1, name: "Software Engineering & Project Management (BCS501)", credits: 3, grade: "A+" },
+    { id: 2, name: "Computer Networks (BCS502)", credits: 4, grade: "A+" },
+    { id: 3, name: "Exploratory Data Analysis (BAI515E)", credits: 3, grade: "A" },
+    { id: 4, name: "Research Methodology and Intellectual Property Rights (BRMK557)", credits: 3, grade: "O" },
+    { id: 5, name: "Computer Networks Laboratory (BCSL503)", credits: 1.5, grade: "O" },
+    { id: 6, name: "Exploratory Data Analysis Lab (BAIL504)", credits: 1.5, grade: "O" },
+    { id: 7, name: "Environmental Studies & Professional Ethics (BES508)", credits: 1, grade: "A+" }
   ],
   "6th Sem AIML": [
     { id: 1, name: "Automata Theory & Compiler Design (21AI61)", credits: 3, grade: "A+" },
@@ -507,7 +531,7 @@ export const initialSkills = [
     color: "from-fuchsia-500 to-purple-600"
   },
   {
-    name: "Data Structures & VTU DAA",
+    name: "Data Structures & Autonomous DAA",
     category: "CS Core",
     level: 70,
     benchmark: 75,
@@ -603,11 +627,11 @@ export const personalizedRoadmap = [
 export const recommendedResources = [
   {
     id: "rec1",
-    title: "Deep Learning (VTU Recommended Course)",
+    title: "Deep Learning (Autonomous Recommended Course)",
     instructor: "IIT Madras / NPTEL SWAYAM",
     type: "Academic Video Course",
     url: "https://nptel.ac.in",
-    tag: "VTU Aligned",
+    tag: "Autonomous Aligned",
     duration: "12 Weeks"
   },
   {
@@ -625,7 +649,7 @@ export const recommendedResources = [
     instructor: "NPTEL SWAYAM Platform",
     type: "Curriculum Course",
     url: "https://swayam.gov.in",
-    tag: "VTU Accredited",
+    tag: "Autonomous Accredited",
     duration: "8 Weeks"
   },
   {
@@ -642,10 +666,10 @@ export const recommendedResources = [
 export const quickNotices = [
   {
     id: "n-1",
-    title: "VTU Examination Notification",
+    title: "College Examination Notification",
     date: "Current Semester",
     urgent: true,
-    desc: "Refer to official VTU notification for examination registration deadlines and schedule."
+    desc: "Refer to official Canara Engineering College Autonomous Examination notification for registration deadlines and schedule."
   },
   {
     id: "n-2",
@@ -657,7 +681,7 @@ export const quickNotices = [
   {
     id: "n-3",
     title: "NPTEL SWAYAM Credit Transfer Circular",
-    date: "VTU Guideline",
+    date: "Autonomous Guideline",
     urgent: false,
     desc: "Submit completed NPTEL certificates to your department coordinator for elective credit mapping."
   }

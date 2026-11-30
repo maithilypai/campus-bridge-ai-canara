@@ -17,11 +17,11 @@ export default function QuickAccess() {
 
   const quickLinks = [
     {
-      title: 'VTU Academic Calendar',
-      desc: 'Official 2024-25 VTU notification',
+      title: 'College Academic Calendar',
+      desc: 'Official 2024-25 College notification',
       icon: Calendar,
       color: 'text-purple-600 bg-purple-100',
-      action: () => showToast("Academic Calendar", "Downloading VTU 2024-2025 Even Sem Calendar (PDF)", "purple")
+      action: () => showToast("Academic Calendar", "Downloading 2024-2025 Even Sem Calendar (PDF)", "purple")
     },
     {
       title: 'AIML 6th Sem Time Table',
@@ -31,7 +31,7 @@ export default function QuickAccess() {
       action: () => showToast("Class Time Table", "Opening 6th Sem AIML Classroom Schedule", "purple")
     },
     {
-      title: 'VTU % Formula Guide',
+      title: 'Autonomous % Formula Guide',
       desc: 'Percentage = (CGPA - 0.75) × 10',
       icon: Percent,
       color: 'text-fuchsia-600 bg-fuchsia-100',
@@ -39,7 +39,7 @@ export default function QuickAccess() {
     },
     {
       title: 'Canara Digital Library',
-      desc: 'IEEE Xplore & VTU Consortium',
+      desc: 'IEEE Xplore & Academic Consortium',
       icon: BookMarked,
       color: 'text-violet-600 bg-violet-100',
       action: () => showToast("Library Portal", "Redirecting to Canara Engineering College Library E-Resources", "info")
@@ -52,7 +52,7 @@ export default function QuickAccess() {
       action: () => showToast("Faculty Contacts", "CEC AIML Department: 14 Faculty Members Listed", "info")
     },
     {
-      title: 'VTU Question Bank',
+      title: 'Autonomous Question Bank',
       desc: 'Comprehensive 5-Year Solved Papers',
       icon: HelpCircle,
       color: 'text-amber-600 bg-amber-100',
@@ -71,7 +71,7 @@ export default function QuickAccess() {
             </span>
           </h3>
           <p className="text-xs text-slate-500 mt-0.5">
-            Essential Canara Engineering College & VTU links
+            Essential Canara Engineering College academic links
           </p>
         </div>
       </div>
