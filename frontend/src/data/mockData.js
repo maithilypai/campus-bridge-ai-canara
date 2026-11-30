@@ -1,18 +1,27 @@
 // Academic Data for CAMPUS BRIDGE AI - Canara Engineering College (Autonomous)
-// Canara Engineering College Autonomous Curriculum Outline
+// Department of Artificial Intelligence & Machine Learning (AIML)
+// Autonomous Scheme Curriculum & Subject Catalogue
 
+import { AIML_ACADEMIC_LIBRARY, SUBJECT_FOLDER_CATEGORIES } from './academicCurriculum';
+
+export { AIML_ACADEMIC_LIBRARY, SUBJECT_FOLDER_CATEGORIES };
+
+// Flattened academic resources list for backwards-compatibility with existing views & cards
 export const academicResources = [
-  // 1ST YEAR AIML
+  // ── 1ST YEAR – C CYCLE ───────────────────────────────────────────────────
   {
-    id: "res-101",
+    id: "res-c101",
     year: 1,
     yearLabel: "1st Year AIML",
+    divisionId: "c-cycle",
+    cycleOrSem: "C Cycle",
     semester: 1,
-    subjectName: "Mathematics-I for CSE & AIML Stream",
-    subjectCode: "22MATS11",
+    subjectName: "Calculus & Linear Algebra",
+    subjectCode: "BMCAS101",
     credits: 4,
-    category: "Math / Allied",
-    description: "Calculus, Differential Equations, Linear Algebra, and Eigenvalue problems prescribed under Autonomous Scheme for computer science and AI foundation.",
+    category: "Basic Science Course (BSC)",
+    status: "Verified",
+    description: "Calculus, differential equations, matrix algebra, and eigenvalue problems under Autonomous Scheme for AI foundation.",
     syllabus: [
       { module: "Module 1", title: "Calculus & Polar Curves", hours: 8, weightage: 20 },
       { module: "Module 2", title: "Series Expansion & Multivariable Calculus", hours: 8, weightage: 20 },
@@ -20,474 +29,1180 @@ export const academicResources = [
       { module: "Module 4", title: "Linear Algebra & Rank of Matrix", hours: 9, weightage: 20 },
       { module: "Module 5", title: "Eigenvalues, Eigenvectors & Diagonalization", hours: 7, weightage: 20 }
     ],
-    notes: [
-      { id: "n1", title: "Module 1 & 2 Formula & Theorem Reference", source: "Autonomous Scheme Syllabus Guide", pages: 28, type: "Curriculum Reference" },
-      { id: "n2", title: "Module 4 & 5 Linear Algebra & Matrix Guide", source: "Autonomous Mathematics Curriculum", pages: 42, type: "Curriculum Reference" }
-    ],
-    pyqs: [
-      { year: "2024 Exam", exam: "College Examination Question PapersPaper", solved: true, format: "Reference Format" },
-      { year: "2023 Exam", exam: "College Examination Question Papers Outline", solved: true, format: "Reference Format" }
-    ],
-    labs: [
-      { title: "Mathematical Computing Computational Exercises", format: "SciPy/Python Guidelines", status: "Autonomous Lab Outline" }
-    ]
+    notes: [],
+    pyqs: [],
+    labs: []
   },
   {
-    id: "res-102",
+    id: "res-c102",
     year: 1,
     yearLabel: "1st Year AIML",
+    divisionId: "c-cycle",
+    cycleOrSem: "C Cycle",
     semester: 1,
-    subjectName: "Principles of Programming using C",
-    subjectCode: "22POP12",
-    credits: 3,
-    category: "Core Theory",
-    description: "Structured programming fundamentals, conditional statements, loops, arrays, strings, functions, pointers, and file operations under autonomous curriculum.",
+    subjectName: "Applied Chemistry for Smart System",
+    subjectCode: "BCCAS102",
+    credits: 4,
+    category: "Basic Science Course (BSC)",
+    status: "Verified",
+    description: "Chemical sensors, battery technology, smart materials, nanomaterials, and smart systems engineering.",
     syllabus: [
-      { module: "Module 1", title: "Introduction to Computing & Flowcharts", hours: 8, weightage: 20 },
-      { module: "Module 2", title: "Control Structures: Branching & Looping", hours: 8, weightage: 20 },
-      { module: "Module 3", title: "Arrays & String Handling", hours: 8, weightage: 20 },
-      { module: "Module 4", title: "Modular Programming with Functions & Recursion", hours: 8, weightage: 20 },
-      { module: "Module 5", title: "Pointers, Structures & Basic File Handling", hours: 8, weightage: 20 }
+      { module: "Module 1", title: "Sensors & Smart Materials", hours: 8, weightage: 20 },
+      { module: "Module 2", title: "Energy Storage Systems & Batteries", hours: 8, weightage: 20 },
+      { module: "Module 3", title: "Nanomaterials & Synthesis", hours: 8, weightage: 20 },
+      { module: "Module 4", title: "Polymer Composites & Display Devices", hours: 8, weightage: 20 },
+      { module: "Module 5", title: "Corrosion Science & Green Chemistry", hours: 8, weightage: 20 }
     ],
-    notes: [
-      { id: "n3", title: "Modules 1-5 Structured Programming Primer", source: "Canara Engineering College Autonomous Course Guide", pages: 64, type: "Curriculum Reference" },
-      { id: "n4", title: "Pointers & Memory Allocation Reference", source: "Canara Engineering College Autonomous Course Guide", pages: 22, type: "Curriculum Reference" }
-    ],
-    pyqs: [
-      { year: "2024 Exam", exam: "College Examination Question Papers", solved: true, format: "Reference Format" },
-      { year: "2023 Exam", exam: "College Examination Question Papers", solved: true, format: "Reference Format" }
-    ],
-    labs: [
-      { title: "Programming in C Autonomous Lab Problem Statements", format: "14 Prescribed Exercises", status: "Autonomous Syllabus" }
-    ]
+    notes: [],
+    pyqs: [],
+    labs: []
   },
   {
-    id: "res-103",
+    id: "res-c103",
     year: 1,
     yearLabel: "1st Year AIML",
-    semester: 2,
-    subjectName: "Applied Physics for CSE & AIML",
-    subjectCode: "22PHYS12",
-    credits: 4,
-    category: "Math / Allied",
-    description: "Quantum mechanics fundamentals, lasers, optical fibers, semiconductors, and electronic materials for modern computing.",
+    divisionId: "c-cycle",
+    cycleOrSem: "C Cycle",
+    semester: 1,
+    subjectName: "Introduction to AI & Applications",
+    subjectCode: "BAIET103",
+    credits: 3,
+    category: "Engineering Science Course (ESC)",
+    status: "Verified",
+    description: "Foundations of intelligent agents, problem-solving, search algorithms, knowledge representation, and modern AI applications.",
     syllabus: [
-      { module: "Module 1", title: "Quantum Mechanics & Wave Functions", hours: 8, weightage: 20 },
-      { module: "Module 2", title: "Lasers & Fiber Optics Communication", hours: 8, weightage: 20 },
-      { module: "Module 3", title: "Semiconductor Physics & Dielectrics", hours: 8, weightage: 20 },
-      { module: "Module 4", title: "Superconductivity & Quantum Dots", hours: 8, weightage: 20 },
-      { module: "Module 5", title: "Nanomaterials in Modern Electronics", hours: 8, weightage: 20 }
+      { module: "Module 1", title: "Introduction to Artificial Intelligence & Agents", hours: 8, weightage: 20 },
+      { module: "Module 2", title: "Uninformed & Heuristic Search Strategies", hours: 8, weightage: 20 },
+      { module: "Module 3", title: "Knowledge Representation & Reasoning", hours: 8, weightage: 20 },
+      { module: "Module 4", title: "Machine Learning Concepts & Applications", hours: 8, weightage: 20 },
+      { module: "Module 5", title: "Ethics, Societal Impact & Future of AI", hours: 8, weightage: 20 }
     ],
-    notes: [
-      { id: "n5", title: "Quantum Physics & Laser Communication Handout", source: "Autonomous Physics Curriculum", pages: 52, type: "Curriculum Reference" }
+    notes: [],
+    pyqs: [],
+    labs: []
+  },
+  {
+    id: "res-c104",
+    year: 1,
+    yearLabel: "1st Year AIML",
+    divisionId: "c-cycle",
+    cycleOrSem: "C Cycle",
+    semester: 1,
+    subjectName: "Introduction to Mechanical Engineering",
+    subjectCode: "BMEES144",
+    credits: 3,
+    category: "Engineering Science Course (ESC)",
+    status: "Verified",
+    description: "Thermal systems, energy conversion, manufacturing processes, robotics, and automation fundamentals.",
+    syllabus: [
+      { module: "Module 1", title: "Energy Sources & Power Generation", hours: 8, weightage: 20 },
+      { module: "Module 2", title: "Prime Movers, Turbines & Internal Combustion", hours: 8, weightage: 20 },
+      { module: "Module 3", title: "Manufacturing Processes & Machine Tools", hours: 8, weightage: 20 },
+      { module: "Module 4", title: "Engineering Materials & Heat Treatment", hours: 8, weightage: 20 },
+      { module: "Module 5", title: "Robotics, Automation & Mechatronics", hours: 8, weightage: 20 }
     ],
-    pyqs: [
-      { year: "2023 Exam", exam: "College Examination Question PapersPaper", solved: true, format: "Reference Format" }
+    notes: [],
+    pyqs: [],
+    labs: []
+  },
+  {
+    id: "res-c105",
+    year: 1,
+    yearLabel: "1st Year AIML",
+    divisionId: "c-cycle",
+    cycleOrSem: "C Cycle",
+    semester: 1,
+    subjectName: "Python Programming",
+    subjectCode: "BCDLC152",
+    credits: 3,
+    category: "Programming Core (PLC)",
+    status: "Verified",
+    description: "Python syntax, control flow, functions, OOP, data structures, and foundational computing libraries.",
+    syllabus: [
+      { module: "Module 1", title: "Python Basics, Variables & Operators", hours: 8, weightage: 20 },
+      { module: "Module 2", title: "Control Flow, Loops & Branching", hours: 8, weightage: 20 },
+      { module: "Module 3", title: "Functions, Scope & Recursion", hours: 8, weightage: 20 },
+      { module: "Module 4", title: "Strings, Lists, Tuples, Dictionaries & Sets", hours: 8, weightage: 20 },
+      { module: "Module 5", title: "Object-Oriented Programming & File Operations", hours: 8, weightage: 20 }
     ],
-    labs: [
-      { title: "Applied Physics Experimental Guidelines & Plots", format: "Autonomous Lab Outline", status: "Autonomous Syllabus" }
-    ]
+    notes: [],
+    pyqs: [],
+    labs: []
+  },
+  {
+    id: "res-c106",
+    year: 1,
+    yearLabel: "1st Year AIML",
+    divisionId: "c-cycle",
+    cycleOrSem: "C Cycle",
+    semester: 1,
+    subjectName: "Communication Skills",
+    subjectCode: "BSHAE106",
+    credits: 1,
+    category: "Ability Enhancement (AEC)",
+    status: "Verified",
+    description: "Technical writing, professional presentation, verbal expression, and workplace communication.",
+    syllabus: [],
+    notes: [],
+    pyqs: [],
+    labs: []
+  },
+  {
+    id: "res-c107",
+    year: 1,
+    yearLabel: "1st Year AIML",
+    divisionId: "c-cycle",
+    cycleOrSem: "C Cycle",
+    semester: 1,
+    subjectName: "Indian Constitution & Engineering Ethics",
+    subjectCode: "BSHAE107",
+    credits: 1,
+    category: "Humanities & Ethics",
+    status: "Verified",
+    description: "Preamble, fundamental rights, constitutional machinery, cyber ethics, and professional responsibility.",
+    syllabus: [],
+    notes: [],
+    pyqs: [],
+    labs: []
+  },
+  {
+    id: "res-c108",
+    year: 1,
+    yearLabel: "1st Year AIML",
+    divisionId: "c-cycle",
+    cycleOrSem: "C Cycle",
+    semester: 1,
+    subjectName: "Innovation and Design Thinking Lab",
+    subjectCode: "BSHSL108",
+    credits: 1.5,
+    category: "Skill Development (SDC)",
+    status: "Verified",
+    description: "Empathy mapping, prototyping, user-centered ideation, and collaborative engineering design methodology.",
+    syllabus: [],
+    notes: [],
+    pyqs: [],
+    labs: []
   },
 
-  // 2ND YEAR AIML
+  // ── 1ST YEAR – P CYCLE ───────────────────────────────────────────────────
   {
-    id: "res-201",
-    year: 2,
-    yearLabel: "2nd Year AIML",
-    semester: 3,
-    subjectName: "Data Structures and Applications",
-    subjectCode: "21CS32",
+    id: "res-p201",
+    year: 1,
+    yearLabel: "1st Year AIML",
+    divisionId: "p-cycle",
+    cycleOrSem: "P Cycle",
+    semester: 2,
+    subjectName: "Numerical Methods: CSE Stream",
+    subjectCode: "1BMCAS201",
     credits: 4,
-    category: "Core Theory",
-    description: "Linear and non-linear data structures: Stacks, Queues, Linked Lists, Binary Trees, AVL Trees, Graphs, and Hash Tables under Autonomous Scheme.",
-    syllabus: [
-      { module: "Module 1", title: "Arrays, Structures, Dynamic Memory & Stacks", hours: 10, weightage: 20 },
-      { module: "Module 2", title: "Queues: Circular, Priority & Double-Ended", hours: 8, weightage: 20 },
-      { module: "Module 3", title: "Linked Lists: Singly, Doubly & Circular Lists", hours: 10, weightage: 20 },
-      { module: "Module 4", title: "Trees: Binary Trees, BST, AVL Trees & Heaps", hours: 10, weightage: 20 },
-      { module: "Module 5", title: "Graphs, Hashing & File Organization", hours: 10, weightage: 20 }
-    ],
-    notes: [
-      { id: "n6", title: "Modules 1-5 DSA Concepts Reference", source: "Canara Engineering College Autonomous Course Guide", pages: 98, type: "Curriculum Reference" },
-      { id: "n7", title: "Tree & Graph Traversals Summary", source: "Canara Engineering College Autonomous Course Guide", pages: 30, type: "Curriculum Reference" }
-    ],
-    pyqs: [
-      { year: "2024 Exam", exam: "College Examination Question Papers", solved: true, format: "Reference Format" },
-      { year: "2023 Exam", exam: "College Examination Question Papers", solved: true, format: "Reference Format" }
-    ],
-    labs: [
-      { title: "Data Structures Autonomous Laboratory Problem Specifications", format: "12 Prescribed Programs", status: "Autonomous Syllabus" }
-    ]
+    category: "Basic Science Course (BSC)",
+    status: "Verified",
+    description: "Root-finding, numerical integration, differential solutions, and numerical linear algebra for computing.",
+    syllabus: [],
+    notes: [],
+    pyqs: [],
+    labs: []
   },
   {
-    id: "res-202",
+    id: "res-p202",
+    year: 1,
+    yearLabel: "1st Year AIML",
+    divisionId: "p-cycle",
+    cycleOrSem: "P Cycle",
+    semester: 2,
+    subjectName: "Quantum Physics and Applications: CSE Stream",
+    subjectCode: "1BPCAS202",
+    credits: 4,
+    category: "Basic Science Course (BSC)",
+    status: "Verified",
+    description: "Wave mechanics, quantum superposition, quantum gates, lasers, optical fibers, and semiconductor physics.",
+    syllabus: [],
+    notes: [],
+    pyqs: [],
+    labs: []
+  },
+  {
+    id: "res-p203",
+    year: 1,
+    yearLabel: "1st Year AIML",
+    divisionId: "p-cycle",
+    cycleOrSem: "P Cycle",
+    semester: 2,
+    subjectName: "CAED for CSE Stream",
+    subjectCode: "1BDCES203",
+    credits: 3,
+    category: "Engineering Science Course (ESC)",
+    status: "Verified",
+    description: "Computer Aided Engineering Drawing, orthographic projections, isometric visualization, and 3D modeling tools.",
+    syllabus: [],
+    notes: [],
+    pyqs: [],
+    labs: []
+  },
+  {
+    id: "res-p204",
+    year: 1,
+    yearLabel: "1st Year AIML",
+    divisionId: "p-cycle",
+    cycleOrSem: "P Cycle",
+    semester: 2,
+    subjectName: "Building Sciences and Mechanics",
+    subjectCode: "1BCVES241",
+    credits: 3,
+    category: "Engineering Science Course (ESC)",
+    status: "Verified",
+    description: "Statics, structural equilibrium, material properties, green building concepts, and infrastructure engineering.",
+    syllabus: [],
+    notes: [],
+    pyqs: [],
+    labs: []
+  },
+  {
+    id: "res-p205",
+    year: 1,
+    yearLabel: "1st Year AIML",
+    divisionId: "p-cycle",
+    cycleOrSem: "P Cycle",
+    semester: 2,
+    subjectName: "Programming in C",
+    subjectCode: "1BCSPS253",
+    credits: 3,
+    category: "Programming Core (PLC)",
+    status: "Verified",
+    description: "Structured programming, pointers, memory allocation, arrays, strings, structures, and file I/O in C.",
+    syllabus: [],
+    notes: [],
+    pyqs: [],
+    labs: []
+  },
+  {
+    id: "res-p206",
+    year: 1,
+    yearLabel: "1st Year AIML",
+    divisionId: "p-cycle",
+    cycleOrSem: "P Cycle",
+    semester: 2,
+    subjectName: "Soft Skill",
+    subjectCode: "1BSHNC206",
+    credits: 1,
+    category: "Ability Enhancement (AEC)",
+    status: "Verified",
+    description: "Interpersonal skills, team dynamics, critical thinking, emotional intelligence, and interview preparation.",
+    syllabus: [],
+    notes: [],
+    pyqs: [],
+    labs: []
+  },
+  {
+    id: "res-p207",
+    year: 1,
+    yearLabel: "1st Year AIML",
+    divisionId: "p-cycle",
+    cycleOrSem: "P Cycle",
+    semester: 2,
+    subjectName: "C Programming Lab",
+    subjectCode: "1BPBCS273",
+    credits: 1.5,
+    category: "Laboratory Course",
+    status: "Verified",
+    description: "Hands-on laboratory implementation of algorithmic problem solving in standard C programming language.",
+    syllabus: [],
+    notes: [],
+    pyqs: [],
+    labs: []
+  },
+  {
+    id: "res-p208",
+    year: 1,
+    yearLabel: "1st Year AIML",
+    divisionId: "p-cycle",
+    cycleOrSem: "P Cycle",
+    semester: 2,
+    subjectName: "Interdisciplinary Project Based Learning",
+    subjectCode: "1BSHPJ208",
+    credits: 2,
+    category: "Project Work",
+    status: "Verified",
+    description: "Collaborative interdisciplinary design project combining multiple engineering streams to solve real problems.",
+    syllabus: [],
+    notes: [],
+    pyqs: [],
+    labs: []
+  },
+  {
+    id: "res-p209",
+    year: 1,
+    yearLabel: "1st Year AIML",
+    divisionId: "p-cycle",
+    cycleOrSem: "P Cycle",
+    semester: 2,
+    subjectName: "Sanskritika Kannada / Balake Kannada",
+    subjectCode: "1BSHHM291/292",
+    credits: 1,
+    category: "Humanities & Culture",
+    status: "Verified",
+    description: "Regional language and cultural heritage studies prescribed by the Autonomous Academic Council.",
+    syllabus: [],
+    notes: [],
+    pyqs: [],
+    labs: []
+  },
+
+  // ── 2ND YEAR – SEMESTER 3 ────────────────────────────────────────────────
+  {
+    id: "res-s301",
     year: 2,
     yearLabel: "2nd Year AIML",
+    divisionId: "sem-3",
+    cycleOrSem: "Semester 3",
+    semester: 3,
+    subjectName: "Probability Distribution and Statistics",
+    subjectCode: "1BMCAS301",
+    credits: 4,
+    category: "Basic Science Course (BSC)",
+    status: "Verified",
+    description: "Probability density, random variables, hypothesis testing, ANOVA, covariance, and statistical inference for AI.",
+    syllabus: [],
+    notes: [],
+    pyqs: [],
+    labs: []
+  },
+  {
+    id: "res-s302",
+    year: 2,
+    yearLabel: "2nd Year AIML",
+    divisionId: "sem-3",
+    cycleOrSem: "Semester 3",
     semester: 3,
     subjectName: "Object Oriented Programming with Java",
-    subjectCode: "21CS35",
+    subjectCode: "1BCSIP302",
     credits: 3,
-    category: "Core Theory",
-    description: "Object-oriented design, classes, inheritance, polymorphism, interfaces, exception handling, multithreading, and Java Collections.",
-    syllabus: [
-      { module: "Module 1", title: "Java Fundamentals & Class Design", hours: 8, weightage: 20 },
-      { module: "Module 2", title: "Inheritance, Polymorphism & Interfaces", hours: 8, weightage: 20 },
-      { module: "Module 3", title: "Packages & Exception Handling", hours: 8, weightage: 20 },
-      { module: "Module 4", title: "Multithreaded Programming & Synchronization", hours: 8, weightage: 20 },
-      { module: "Module 5", title: "Generics, Java Collections & Lambda Expressions", hours: 8, weightage: 20 }
-    ],
-    notes: [
-      { id: "n8", title: "Java OOP Curriculum Reference Notes", source: "Autonomous Scheme Outline", pages: 74, type: "Curriculum Reference" }
-    ],
-    pyqs: [
-      { year: "2024 Exam", exam: "College Examination Question Papers", solved: true, format: "Reference Format" }
-    ],
-    labs: [
-      { title: "Java OOP Practical Exercises & Problem Statements", format: "Autonomous Lab Outline", status: "Autonomous Syllabus" }
-    ]
+    category: "Professional Core (PCC)",
+    status: "Verified",
+    description: "Classes, inheritance, polymorphism, abstract classes, interfaces, exception handling, multithreading, and Java Collections.",
+    syllabus: [],
+    notes: [],
+    pyqs: [],
+    labs: []
   },
   {
-    id: "res-203",
+    id: "res-s303",
     year: 2,
     yearLabel: "2nd Year AIML",
-    semester: 4,
-    subjectName: "Design & Analysis of Algorithms",
-    subjectCode: "21CS42",
+    divisionId: "sem-3",
+    cycleOrSem: "Semester 3",
+    semester: 3,
+    subjectName: "Digital Design and Computer Organization",
+    subjectCode: "1BCSPC303",
+    credits: 3,
+    category: "Professional Core (PCC)",
+    status: "Verified",
+    description: "Combinational and sequential logic, ALU design, processor architecture, memory hierarchy, and cache mapping.",
+    syllabus: [],
+    notes: [],
+    pyqs: [],
+    labs: []
+  },
+  {
+    id: "res-s304",
+    year: 2,
+    yearLabel: "2nd Year AIML",
+    divisionId: "sem-3",
+    cycleOrSem: "Semester 3",
+    semester: 3,
+    subjectName: "Operating System",
+    subjectCode: "1BCSPC304",
+    credits: 3,
+    category: "Professional Core (PCC)",
+    status: "Verified",
+    description: "Process management, thread scheduling, synchronization, deadlocks, virtual memory paging, and file management.",
+    syllabus: [],
+    notes: [],
+    pyqs: [],
+    labs: []
+  },
+  {
+    id: "res-s305",
+    year: 2,
+    yearLabel: "2nd Year AIML",
+    divisionId: "sem-3",
+    cycleOrSem: "Semester 3",
+    semester: 3,
+    subjectName: "Data Structure and Application",
+    subjectCode: "1BCSBC305",
     credits: 4,
-    category: "Core Theory",
-    description: "Asymptotic notation, divide and conquer, greedy techniques, dynamic programming, decrease and conquer, backtracking, branch & bound, and NP-completeness.",
-    syllabus: [
-      { module: "Module 1", title: "Time Complexity & Divide-and-Conquer", hours: 10, weightage: 20 },
-      { module: "Module 2", title: "Greedy Technique & Minimum Spanning Trees", hours: 10, weightage: 20 },
-      { module: "Module 3", title: "Dynamic Programming (Knapsack, LCS, Warshall)", hours: 10, weightage: 20 },
-      { module: "Module 4", title: "Decrease-and-Conquer & Backtracking (N-Queens)", hours: 8, weightage: 20 },
-      { module: "Module 5", title: "Branch & Bound & Introduction to NP-Completeness", hours: 8, weightage: 20 }
-    ],
-    notes: [
-      { id: "n9", title: "DAA Complete Algorithm Design Reference", source: "Autonomous Syllabus Guide", pages: 110, type: "Curriculum Reference" }
-    ],
-    pyqs: [
-      { year: "2024 Exam", exam: "College Examination Question Papers", solved: true, format: "Reference Format" }
-    ],
-    labs: [
-      { title: "DAA Autonomous Lab Exercises & Algorithms Specification", format: "Autonomous Lab Guidelines", status: "Autonomous Syllabus" }
-    ]
+    category: "Professional Core (PCC)",
+    status: "Verified",
+    description: "Stacks, queues, linked lists, binary trees, AVL trees, graphs, sorting algorithms, and hash tables.",
+    syllabus: [],
+    notes: [],
+    pyqs: [],
+    labs: []
   },
   {
-    id: "res-204",
+    id: "res-s306",
     year: 2,
     yearLabel: "2nd Year AIML",
-    semester: 4,
-    subjectName: "Operating Systems",
-    subjectCode: "21CS43",
-    credits: 3,
-    category: "Core Theory",
-    description: "Process management, CPU scheduling, thread synchronization, deadlocks, virtual memory management, and file system architecture.",
-    syllabus: [
-      { module: "Module 1", title: "OS Structures & Process Concept", hours: 8, weightage: 20 },
-      { module: "Module 2", title: "CPU Scheduling & Synchronization", hours: 8, weightage: 20 },
-      { module: "Module 3", title: "Deadlocks: Prevention & Avoidance (Banker's)", hours: 8, weightage: 20 },
-      { module: "Module 4", title: "Main Memory & Virtual Memory Paging", hours: 8, weightage: 20 },
-      { module: "Module 5", title: "Secondary Storage & File System Implementation", hours: 8, weightage: 20 }
-    ],
-    notes: [
-      { id: "n10", title: "Operating Systems Core Concepts Reference", source: "Autonomous Syllabus Guide", pages: 85, type: "Curriculum Reference" }
-    ],
-    pyqs: [
-      { year: "2024 Exam", exam: "College Examination Question Papers", solved: true, format: "Reference Format" }
-    ],
-    labs: [
-      { title: "POSIX Threads & Process Scheduling Exercises", format: "Autonomous Lab Outline", status: "Autonomous Syllabus" }
-    ]
+    divisionId: "sem-3",
+    cycleOrSem: "Semester 3",
+    semester: 3,
+    subjectName: "Data Structures and Application Laboratory",
+    subjectCode: "1BCSPL306",
+    credits: 1.5,
+    category: "Laboratory Course",
+    status: "Verified",
+    description: "Hands-on practical implementation of fundamental and non-linear data structures in C/C++.",
+    syllabus: [],
+    notes: [],
+    pyqs: [],
+    labs: []
+  },
+  {
+    id: "res-s307",
+    year: 2,
+    yearLabel: "2nd Year AIML",
+    divisionId: "sem-3",
+    cycleOrSem: "Semester 3",
+    semester: 3,
+    subjectName: "Project Management",
+    subjectCode: "1BCSAL307",
+    credits: 2,
+    category: "Management & Ethics",
+    status: "Verified",
+    description: "Project planning, agile methodologies, risk estimation, Gantt charts, budgeting, and quality governance.",
+    syllabus: [],
+    notes: [],
+    pyqs: [],
+    labs: []
   },
 
-  // 3RD YEAR AIML
+  // ── 2ND YEAR – SEMESTER 4 (2022 Scheme, Effective 2023-24) ──────────────
   {
-    id: "res-301",
+    id: "res-s401",
+    year: 2,
+    yearLabel: "2nd Year AIML",
+    divisionId: "sem-4",
+    cycleOrSem: "Semester 4",
+    semester: 4,
+    subjectName: "Analysis & Design of Algorithms",
+    subjectCode: "BCS401",
+    credits: 3,
+    category: "Professional Core (PCC/BSC)",
+    status: "Verified",
+    description: "Asymptotic analysis, brute force, divide & conquer, transform & conquer, dynamic programming, greedy algorithms, P/NP, backtracking, and branch & bound.",
+    syllabus: [
+      { module: "Module 1", title: "Introduction, Analysis of Algorithm Efficiency & Brute Force", hours: 8, weightage: 20 },
+      { module: "Module 2", title: "Exhaustive Search, Decrease-and-Conquer & Divide-and-Conquer", hours: 8, weightage: 20 },
+      { module: "Module 3", title: "Transform-and-Conquer (AVL, Heaps) & Space-Time Tradeoffs", hours: 8, weightage: 20 },
+      { module: "Module 4", title: "Dynamic Programming & The Greedy Method", hours: 8, weightage: 20 },
+      { module: "Module 5", title: "Limitations of Algorithmic Power (P, NP, Backtracking, Branch & Bound)", hours: 8, weightage: 20 }
+    ],
+    notes: [],
+    pyqs: [],
+    labs: []
+  },
+  {
+    id: "res-s402",
+    year: 2,
+    yearLabel: "2nd Year AIML",
+    divisionId: "sem-4",
+    cycleOrSem: "Semester 4",
+    semester: 4,
+    subjectName: "Artificial Intelligence",
+    subjectCode: "BAD402",
+    credits: 4,
+    category: "Integrated Professional Core (IPCC)",
+    status: "Verified",
+    description: "Intelligent agents, uninformed & informed search (A*), logical agents, first-order logic & inference, probabilistic reasoning, Bayes’ rule, and expert systems.",
+    syllabus: [
+      { module: "Module 1", title: "Introduction to AI & Intelligent Agents", hours: 8, weightage: 20 },
+      { module: "Module 2", title: "Problem-Solving & Uninformed Search Strategies", hours: 8, weightage: 20 },
+      { module: "Module 3", title: "Informed Search (A*) & Logical Agents (Propositional Logic)", hours: 8, weightage: 20 },
+      { module: "Module 4", title: "First Order Logic & Inference (Unification, Chaining, Resolution)", hours: 8, weightage: 20 },
+      { module: "Module 5", title: "Uncertain Knowledge, Bayes' Rule & Expert Systems", hours: 8, weightage: 20 }
+    ],
+    notes: [],
+    pyqs: [],
+    labs: []
+  },
+  {
+    id: "res-s403",
+    year: 2,
+    yearLabel: "2nd Year AIML",
+    divisionId: "sem-4",
+    cycleOrSem: "Semester 4",
+    semester: 4,
+    subjectName: "Database Management Systems",
+    subjectCode: "BCS403",
+    credits: 4,
+    category: "Integrated Professional Core (IPCC)",
+    status: "Verified",
+    description: "ER modeling, relational model & algebra, normalization, SQL, transaction processing, concurrency control, and NoSQL databases (MongoDB, Neo4j).",
+    syllabus: [
+      { module: "Module 1", title: "Databases, Architectures & Conceptual Data Modeling (ER)", hours: 8, weightage: 20 },
+      { module: "Module 2", title: "Relational Model, Relational Algebra & ER-to-Relational Mapping", hours: 8, weightage: 20 },
+      { module: "Module 3", title: "Normalization (1NF–5NF) & SQL Data Definition/Queries", hours: 8, weightage: 20 },
+      { module: "Module 4", title: "Advanced SQL (Triggers, Views) & Transaction Processing", hours: 8, weightage: 20 },
+      { module: "Module 5", title: "Concurrency Control & NoSQL Databases (MongoDB, Neo4j)", hours: 8, weightage: 20 }
+    ],
+    notes: [],
+    pyqs: [],
+    labs: []
+  },
+  {
+    id: "res-s404",
+    year: 2,
+    yearLabel: "2nd Year AIML",
+    divisionId: "sem-4",
+    cycleOrSem: "Semester 4",
+    semester: 4,
+    subjectName: "Analysis & Design of Algorithms Lab",
+    subjectCode: "BCSL404",
+    credits: 1,
+    category: "Professional Core Lab (PCCL)",
+    status: "Verified",
+    description: "C/C++ implementation of Kruskal, Prim, Floyd-Warshall, Dijkstra, Topological Sort, Knapsack, Subset Sum, Sorting complexity, and N-Queen backtracking.",
+    syllabus: [],
+    notes: [],
+    pyqs: [],
+    labs: []
+  },
+  {
+    id: "res-s405",
+    year: 2,
+    yearLabel: "2nd Year AIML",
+    divisionId: "sem-4",
+    cycleOrSem: "Semester 4",
+    semester: 4,
+    subjectName: "ESC/ETC/PLC (Discrete Math / Metric Spaces / Optimization / Game Theory)",
+    subjectCode: "BCS405A / BAI405B / BCS405C / BAI405D",
+    credits: 3,
+    category: "Engineering Science Course (ESC)",
+    status: "Verified",
+    description: "Elective stream: BCS405A Discrete Mathematical Structures, BAI405B Metric Spaces, BCS405C Optimization Technique, or BAI405D Algorithmic Game Theory.",
+    syllabus: [],
+    notes: [],
+    pyqs: [],
+    labs: []
+  },
+  {
+    id: "res-s456",
+    year: 2,
+    yearLabel: "2nd Year AIML",
+    divisionId: "sem-4",
+    cycleOrSem: "Semester 4",
+    semester: 4,
+    subjectName: "AEC / SEC IV (Scala / MongoDB / MERN / Julia)",
+    subjectCode: "BDSL456A / BDSL456B / BDSL456C / BDSL456D",
+    credits: 1,
+    category: "Ability / Skill Enhancement Course (AEC/SEC)",
+    status: "Verified",
+    description: "Skill enhancement lab: BDSL456A Scala, BDSL456B MongoDB, BDSL456C MERN Stack, or BDSL456D Julia.",
+    syllabus: [],
+    notes: [],
+    pyqs: [],
+    labs: []
+  },
+  {
+    id: "res-s407",
+    year: 2,
+    yearLabel: "2nd Year AIML",
+    divisionId: "sem-4",
+    cycleOrSem: "Semester 4",
+    semester: 4,
+    subjectName: "Biology For Engineers",
+    subjectCode: "BBOK407",
+    credits: 2,
+    category: "Basic Science Course (BSC)",
+    status: "Verified",
+    description: "Biological foundations, biomolecules, bio-inspired engineering, biosensors, and computational biology interfaces.",
+    syllabus: [],
+    notes: [],
+    pyqs: [],
+    labs: []
+  },
+  {
+    id: "res-s408",
+    year: 2,
+    yearLabel: "2nd Year AIML",
+    divisionId: "sem-4",
+    cycleOrSem: "Semester 4",
+    semester: 4,
+    subjectName: "Universal Human Values Course",
+    subjectCode: "BUHK408",
+    credits: 1,
+    category: "Universal Human Values (UHV)",
+    status: "Verified",
+    description: "Value education, harmony in human relationships, society, nature, and holistic professional ethics.",
+    syllabus: [],
+    notes: [],
+    pyqs: [],
+    labs: []
+  },
+
+  // ── 3RD YEAR – SEMESTER 5 (2022 Scheme, Effective 2023-24) ──────────────
+  {
+    id: "res-s501",
     year: 3,
     yearLabel: "3rd Year AIML",
+    divisionId: "sem-5",
+    cycleOrSem: "Semester 5",
     semester: 5,
     subjectName: "Software Engineering & Project Management",
     subjectCode: "BCS501",
     credits: 3,
-    category: "Core Theory",
-    description: "Software engineering processes, prescriptive process models, requirements engineering, use case modeling, agile development with Extreme Programming (XP), and software quality testing.",
+    category: "Professional Core (PCC)",
+    status: "Verified (Notes Available)",
+    description: "Software processes, agile methods, Extreme Programming (XP), requirements engineering, project evaluation, and software quality estimation.",
     syllabus: [
-      { module: "Module 1", title: "Software & Software Engineering, Generic & Prescriptive Process Models", hours: 8, weightage: 20 },
-      { module: "Module 2", title: "Understanding Requirements, Requirements Modeling & Analysis Classes", hours: 8, weightage: 20 },
-      { module: "Module 3", title: "Agile Development, Agility Principles, Extreme Programming (XP)", hours: 8, weightage: 20 },
-      { module: "Module 4", title: "Project Management, Estimation, Scheduling & Risk Analysis", hours: 8, weightage: 20 },
-      { module: "Module 5", title: "Software Quality, Verification, System Testing & Debugging", hours: 8, weightage: 20 }
+      { module: "Module 1", title: "Software & Software Engineering, Process Models", hours: 10, weightage: 20 },
+      { module: "Module 2", title: "Understanding Requirements & Requirements Modeling", hours: 12, weightage: 20 },
+      { module: "Module 3", title: "Agile Development & Extreme Programming (XP)", hours: 10, weightage: 20 },
+      { module: "Module 4", title: "Introduction to Project Management & Project Evaluation", hours: 10, weightage: 20 },
+      { module: "Module 5", title: "Software Quality & Software Project Estimation", hours: 10, weightage: 20 }
     ],
     notes: [
-      { id: "n-sepm1", title: "Software Engineering & Project Management Course Reference", source: "Canara Engineering College Autonomous Course Guide", pages: 65, type: "Curriculum Reference" }
+      { id: "n-sepm1", title: "Module 1 Notes - SEPM(BCS501)", source: "Canara Engineering College Autonomous Course Guide", pages: 35, type: "Curriculum Reference" }
     ],
-    pyqs: [
-      { year: "2024 Exam", exam: "College Examination Question Papers", solved: true, format: "Reference Format" }
-    ],
-    labs: [
-      { title: "UML Design & Project Management Case Studies", format: "Software Specification", status: "Autonomous Syllabus" }
-    ]
+    pyqs: [],
+    labs: []
   },
   {
-    id: "res-302",
+    id: "res-s502",
     year: 3,
     yearLabel: "3rd Year AIML",
+    divisionId: "sem-5",
+    cycleOrSem: "Semester 5",
     semester: 5,
     subjectName: "Computer Networks",
     subjectCode: "BCS502",
     credits: 4,
-    category: "Core Theory",
-    description: "Data communications fundamentals, networks, TCP/IP protocol suite, OSI reference model, transmission media, data link layer, block coding, error detection, and network layer datagram routing.",
+    category: "Integrated Professional Core (IPCC)",
+    status: "Verified (Notes Available)",
+    description: "Data communications, TCP/IP & OSI models, data link layer, IPv4/IPv6 network layer routing, transport layer (UDP/TCP), application layer, and NS2/NS3/Java labs.",
     syllabus: [
-      { module: "Module 1", title: "Introduction to Data Communications, TCP/IP Suite, OSI Model & Physical Media", hours: 10, weightage: 20 },
-      { module: "Module 2", title: "Data Link Layer, Block Coding, Error Detection & Correction, Hamming Distance", hours: 10, weightage: 20 },
-      { module: "Module 3", title: "Network Layer: Delivery, Forwarding, IP Addressing & Routing Protocols", hours: 10, weightage: 20 },
-      { module: "Module 4", title: "Transport Layer: UDP, TCP, Congestion Control & Flow Management", hours: 8, weightage: 20 },
-      { module: "Module 5", title: "Application Layer Protocols (DNS, HTTP) & Network Security Basics", hours: 8, weightage: 20 }
+      { module: "Module 1", title: "Introduction to Data Communications, TCP/IP, OSI & Physical Layer", hours: 10, weightage: 20 },
+      { module: "Module 2", title: "Data Link Layer: Error Detection, Block Coding, DLC & MAC", hours: 10, weightage: 20 },
+      { module: "Module 3", title: "Network Layer: IPv4/IPv6, Routing Algorithms (DVR, LSR, RIP, OSPF, BGP)", hours: 10, weightage: 20 },
+      { module: "Module 4", title: "Introduction to Transport Layer: UDP & TCP Congestion Control", hours: 10, weightage: 20 },
+      { module: "Module 5", title: "Application Layer: HTTP, FTP, Email, DNS, TELNET & SSH", hours: 10, weightage: 20 }
     ],
-    notes: [
-      { id: "n-cn1", title: "Computer Networks Protocol Layering & Network Architecture Guide", source: "Canara Engineering College Autonomous Course Guide", pages: 84, type: "Curriculum Reference" }
-    ],
-    pyqs: [
-      { year: "2024 Exam", exam: "College Examination Question Papers", solved: true, format: "Reference Format" }
-    ],
-    labs: [
-      { title: "Socket Programming & Wireshark Packet Analysis Guidelines", format: "Network Lab Guidelines", status: "Autonomous Syllabus" }
-    ]
+    notes: [],
+    pyqs: [],
+    labs: []
   },
   {
-    id: "res-303",
+    id: "res-s502-toc",
     year: 3,
     yearLabel: "3rd Year AIML",
+    divisionId: "sem-5",
+    cycleOrSem: "Semester 5",
     semester: 5,
-    subjectName: "Exploratory Data Analysis",
+    subjectName: "Theory of Computation",
+    subjectCode: "BCS503",
+    credits: 4,
+    category: "Professional Core (PCC)",
+    status: "Verified",
+    description: "Finite automata (DFA, NFA, epsilon-NFA), regular expressions, context-free grammars, pushdown automata, pumping lemma, Turing machines, and decidability.",
+    syllabus: [
+      { module: "Module 1", title: "Finite Automata (DFA, NFA, Epsilon-NFA) & Complexity", hours: 10, weightage: 20 },
+      { module: "Module 2", title: "Regular Expressions, Pumping Lemma & DFA Minimization", hours: 10, weightage: 20 },
+      { module: "Module 3", title: "Context-Free Grammars (CFG) & Pushdown Automata (PDA)", hours: 10, weightage: 20 },
+      { module: "Module 4", title: "Normal Forms for CFG & Pumping Lemma for CFL", hours: 10, weightage: 20 },
+      { module: "Module 5", title: "Turing Machines & Undecidability", hours: 10, weightage: 20 }
+    ],
+    notes: [],
+    pyqs: [],
+    labs: []
+  },
+  {
+    id: "res-s504",
+    year: 3,
+    yearLabel: "3rd Year AIML",
+    divisionId: "sem-5",
+    cycleOrSem: "Semester 5",
+    semester: 5,
+    subjectName: "Data Visualization Lab",
+    subjectCode: "BAIL504",
+    credits: 1,
+    category: "Professional Core Lab (PCCL)",
+    status: "Verified",
+    description: "Interactive visual analytics and dashboard storytelling using Tableau and Power BI across sales, GDP, HR, and media datasets.",
+    syllabus: [],
+    notes: [],
+    pyqs: [],
+    labs: []
+  },
+  {
+    id: "res-s515e",
+    year: 3,
+    yearLabel: "3rd Year AIML",
+    divisionId: "sem-5",
+    cycleOrSem: "Semester 5",
+    semester: 5,
+    subjectName: "Exploratory Data Analysis (PEC – BXX515x)",
     subjectCode: "BAI515E",
     credits: 3,
-    category: "Professional Elective",
-    description: "Numpy array manipulations, indexing, slicing, Pandas data wrangling, missing data treatment, Matplotlib & Seaborn visualizations, univariate/bivariate data distributions, and predictive feature engineering.",
+    category: "Professional Elective (PEC)",
+    status: "Verified (Notes Available)",
+    description: "Python, NumPy, Pandas data wrangling, Matplotlib & Seaborn visualization, and Scikit-Learn modeling (other PEC options: BAI515A Computer Vision, BAI515B Information Retrieval, BCS515C Unix System Programming, BCS515D Distributed Systems).",
     syllabus: [
-      { module: "Module 1", title: "Numpy Computation, Array Slicing, Reshaping, Concatenation & Splitting", hours: 8, weightage: 20 },
-      { module: "Module 2", title: "Data Wrangling with Pandas: Series, DataFrame, Missing Data & Hierarchical Indexing", hours: 8, weightage: 20 },
-      { module: "Module 3", title: "Data Visualization with Matplotlib & Seaborn: Univariate, Bivariate & Outlier Analysis", hours: 8, weightage: 20 },
-      { module: "Module 4", title: "Statistical Distributions, Correlation, Covariance & Hypothesis Testing", hours: 8, weightage: 20 },
-      { module: "Module 5", title: "Predictive Exploratory Modeling, Feature Transformation Pipelines & Diagnostics", hours: 8, weightage: 20 }
+      { module: "Module 1", title: "Introduction to Python, IPython, Jupyter & NumPy Arrays", hours: 8, weightage: 20 },
+      { module: "Module 2", title: "Data Manipulation with Pandas - I (Missing Data, Pivot Tables)", hours: 8, weightage: 20 },
+      { module: "Module 3", title: "Data Manipulation with Pandas - II (Strings, Time Series)", hours: 8, weightage: 20 },
+      { module: "Module 4", title: "Data Visualization with Matplotlib & Seaborn", hours: 8, weightage: 20 },
+      { module: "Module 5", title: "Introduction to Machine Learning with Scikit-Learn", hours: 8, weightage: 20 }
     ],
-    notes: [
-      { id: "n-eda1", title: "Python Data Science Handbook Course Reference (Essential Tools for Data)", source: "Canara Engineering College Autonomous Course Guide", pages: 591, type: "Curriculum Reference" }
-    ],
-    pyqs: [
-      { year: "2024 Exam", exam: "College Examination Question Papers", solved: true, format: "Reference Format" }
-    ],
-    labs: [
-      { title: "Jupyter Notebooks Exploratory Data Analysis & Visualization Exercises", format: "Python Problem Statements", status: "Autonomous Syllabus" }
-    ]
+    notes: [],
+    pyqs: [],
+    labs: []
   },
   {
-    id: "res-304",
+    id: "res-s586",
     year: 3,
     yearLabel: "3rd Year AIML",
+    divisionId: "sem-5",
+    cycleOrSem: "Semester 5",
     semester: 5,
-    subjectName: "Research Methodology and Intellectual Property Rights",
+    subjectName: "Mini Project",
+    subjectCode: "BAI586",
+    credits: 2,
+    category: "Project Work (PROJ)",
+    status: "Verified",
+    description: "Laboratory-oriented hands-on department mini project applying AI/ML techniques to solve real-world domain problems.",
+    syllabus: [],
+    notes: [],
+    pyqs: [],
+    labs: []
+  },
+  {
+    id: "res-s557",
+    year: 3,
+    yearLabel: "3rd Year AIML",
+    divisionId: "sem-5",
+    cycleOrSem: "Semester 5",
+    semester: 5,
+    subjectName: "Research Methodology and IPR",
     subjectCode: "BRMK557",
     credits: 3,
-    category: "Core Theory",
-    description: "Engineering research principles, research ethics, authorship standards, research problem formulation, literature survey, intellectual property rights, patent prosecution, copyrights, and GI protection.",
+    category: "Ability Enhancement Course (AEC)",
+    status: "Verified (Notes Available)",
+    description: "Engineering research principles, research ethics, authorship standards, patent prosecution, copyrights, and GI protection.",
     syllabus: [
-      { module: "Module 1", title: "Introduction to Engineering Research: Objectives, Motivation, Ethics & Authorship", hours: 8, weightage: 20 },
-      { module: "Module 2", title: "Research Problem Formulation, Hypothesis Design & Literature Review", hours: 8, weightage: 20 },
-      { module: "Module 3", title: "Technical Writing, Citation Metrics (h-index, Impact Factor) & Publication Integrity", hours: 8, weightage: 20 },
-      { module: "Module 4", title: "Intellectual Property Rights: Patents, Claims Drafting, Copyrights & Trademarks", hours: 8, weightage: 20 },
-      { module: "Module 5", title: "Geographical Indications, Famous Case Laws (Turmeric/Neem) & DPIIT Ecosystem", hours: 8, weightage: 20 }
+      { module: "Module 1", title: "Introduction to Engineering Research & Ethics", hours: 8, weightage: 20 }
     ],
-    notes: [
-      { id: "n-rm1", title: "Research Methodology & Intellectual Property Rights Syllabus Notes", source: "Canara Engineering College Autonomous Course Guide", pages: 55, type: "Curriculum Reference" }
-    ],
-    pyqs: [
-      { year: "2024 Exam", exam: "College Examination Question Papers", solved: true, format: "Reference Format" }
-    ],
-    labs: [
-      { title: "Patent Search & Prior Art Analysis Practical Exercises", format: "Research Guidelines", status: "Autonomous Syllabus" }
-    ]
+    notes: [],
+    pyqs: [],
+    labs: []
   },
   {
-    id: "res-305",
+    id: "res-s508",
     year: 3,
     yearLabel: "3rd Year AIML",
-    semester: 6,
-    subjectName: "Deep Learning & Neural Networks",
-    subjectCode: "21AI62",
-    credits: 4,
-    category: "Core Theory",
-    description: "Deep feedforward networks, optimization (SGD, Adam), Convolutional Neural Networks (CNN), Recurrent Neural Networks (RNN/LSTM), and autoencoders.",
+    divisionId: "sem-5",
+    cycleOrSem: "Semester 5",
+    semester: 5,
+    subjectName: "Environmental Studies and E-Waste Management",
+    subjectCode: "BCS508",
+    credits: 2,
+    category: "HSMS",
+    status: "Verified",
+    description: "Ecosystem & sustainability, natural resources, environmental pollution, solid/biomedical waste legislation, and E-Waste Management Rules.",
     syllabus: [
-      { module: "Module 1", title: "Deep Forward Networks, Loss Functions & Regularization", hours: 10, weightage: 20 },
-      { module: "Module 2", title: "Optimization for Training Deep Models (SGD, Adam)", hours: 10, weightage: 20 },
-      { module: "Module 3", title: "Convolutional Neural Networks: Convolutions & Pooling", hours: 10, weightage: 20 },
-      { module: "Module 4", title: "Sequence Modeling: RNN, LSTM, GRU & Attention", hours: 10, weightage: 20 },
-      { module: "Module 5", title: "Autoencoders & Deep Generative Models Introduction", hours: 10, weightage: 20 }
+      { module: "Module 1", title: "Ecosystem and Sustainability (17 SDGs)", hours: 5, weightage: 20 },
+      { module: "Module 2", title: "Natural Resources and Energy", hours: 5, weightage: 20 },
+      { module: "Module 3", title: "Environmental Pollution & Public Health", hours: 5, weightage: 20 },
+      { module: "Module 4", title: "Solid & Biomedical Waste Management Legislation", hours: 5, weightage: 20 },
+      { module: "Module 5", title: "E-Waste Management & Rules (2011, 2022)", hours: 5, weightage: 20 }
     ],
-    notes: [
-      { id: "n16", title: "Deep Learning Foundations & Architectures Reference", source: "Canara Engineering College Autonomous Course Guide", pages: 125, type: "Curriculum Reference" }
-    ],
-    pyqs: [
-      { year: "2024 Exam", exam: "College Examination Question Papers", solved: true, format: "Reference Format" }
-    ],
-    labs: [
-      { title: "Deep Learning Experiments (CNN, RNN Implementations)", format: "PyTorch/TensorFlow Guidelines", status: "Autonomous Syllabus" }
-    ]
-  },
-  {
-    id: "res-306",
-    year: 3,
-    yearLabel: "3rd Year AIML",
-    semester: 6,
-    subjectName: "Natural Language Processing",
-    subjectCode: "21AI63",
-    credits: 3,
-    category: "Professional Elective",
-    description: "Tokenization, n-grams, POS tagging, word embeddings (Word2Vec, GloVe), Transformer models, and sequence-to-sequence translation.",
-    syllabus: [
-      { module: "Module 1", title: "Text Preprocessing, Tokenization & Morphology", hours: 8, weightage: 20 },
-      { module: "Module 2", title: "Language Models & N-gram Probabilistic Estimations", hours: 8, weightage: 20 },
-      { module: "Module 3", title: "Part-of-Speech Tagging & Syntactic Parsing", hours: 8, weightage: 20 },
-      { module: "Module 4", title: "Distributed Representations & Word Embeddings", hours: 8, weightage: 20 },
-      { module: "Module 5", title: "Transformers, BERT Architecture & Sentiment Analysis", hours: 8, weightage: 20 }
-    ],
-    notes: [
-      { id: "n18", title: "NLP Module 1-5 Curriculum Topics Guide", source: "Canara Engineering College Autonomous Course Guide", pages: 84, type: "Curriculum Reference" }
-    ],
-    pyqs: [
-      { year: "2024 Exam", exam: "College Examination Question Papers", solved: true, format: "Reference Format" }
-    ],
-    labs: [
-      { title: "NLP Text Classification & Tokenization Lab Guidelines", format: "NLTK/Transformers Problem List", status: "Autonomous Syllabus" }
-    ]
+    notes: [],
+    pyqs: [],
+    labs: []
   },
 
-  // 4TH YEAR AIML
+  // ── 3RD YEAR – SEMESTER 6 (2022 Scheme, Effective 2023-24) ──────────────
   {
-    id: "res-401",
-    year: 4,
-    yearLabel: "4th Year AIML",
-    semester: 7,
-    subjectName: "Computer Vision & Robotics",
-    subjectCode: "21AI71",
+    id: "res-s601",
+    year: 3,
+    yearLabel: "3rd Year AIML",
+    divisionId: "sem-6",
+    cycleOrSem: "Semester 6",
+    semester: 6,
+    subjectName: "Natural Language Processing",
+    subjectCode: "BAI601",
     credits: 4,
-    category: "Core Theory",
-    description: "Image formation, feature extraction (SIFT, ORB), object detection (YOLO, SSD), semantic segmentation, and robotic vision fundamentals.",
+    category: "Integrated Professional Core (IPCC)",
+    status: "Verified",
+    description: "Language modeling, word-level & syntactic analysis, Naive Bayes text classification, information retrieval, WordNet, machine translation, and Python NLP labs.",
     syllabus: [
-      { module: "Module 1", title: "Image Formation, Filtering & Edge Detection", hours: 10, weightage: 20 },
-      { module: "Module 2", title: "Feature Detection, Description & Matching (SIFT)", hours: 10, weightage: 20 },
-      { module: "Module 3", title: "Modern Object Detection Architectures (YOLO)", hours: 10, weightage: 20 },
-      { module: "Module 4", title: "Image Segmentation & 3D Stereo Reconstruction", hours: 10, weightage: 20 },
-      { module: "Module 5", title: "Robotic Vision, Visual Odometry & SLAM Intro", hours: 10, weightage: 20 }
+      { module: "Module 1", title: "Introduction to NLP & Statistical Language Modeling", hours: 8, weightage: 20 },
+      { module: "Module 2", title: "Word Level Analysis (FST, POS Tagging) & Syntactic Parsing (CYK)", hours: 8, weightage: 20 },
+      { module: "Module 3", title: "Naive Bayes, Text Classification & Sentiment Analysis", hours: 8, weightage: 20 },
+      { module: "Module 4", title: "Information Retrieval & Lexical Resources (WordNet, FrameNet)", hours: 8, weightage: 20 },
+      { module: "Module 5", title: "Machine Translation (Encoder-Decoder, Low-Resource & Ethics)", hours: 8, weightage: 20 }
     ],
-    notes: [
-      { id: "n19", title: "Computer Vision Curriculum Summary Guide", source: "Canara Engineering College Autonomous Course Guide", pages: 118, type: "Curriculum Reference" }
-    ],
-    pyqs: [
-      { year: "2024 Exam", exam: "College Examination Question Papers", solved: true, format: "Reference Format" }
-    ],
-    labs: [
-      { title: "OpenCV Computer Vision Problem Statements", format: "Python Vision Exercises", status: "Autonomous Syllabus" }
-    ]
+    notes: [],
+    pyqs: [],
+    labs: []
   },
   {
-    id: "res-402",
+    id: "res-s602",
+    year: 3,
+    yearLabel: "3rd Year AIML",
+    divisionId: "sem-6",
+    cycleOrSem: "Semester 6",
+    semester: 6,
+    subjectName: "Machine Learning - I",
+    subjectCode: "BAI602",
+    credits: 4,
+    category: "Professional Core (PCC)",
+    status: "Verified",
+    description: "ML fundamentals, multivariate data & PCA, k-NN & regression analysis, decision trees, Bayesian learning, artificial neural networks, and clustering algorithms.",
+    syllabus: [
+      { module: "Module 1", title: "Introduction to ML & Understanding Data - 1", hours: 10, weightage: 20 },
+      { module: "Module 2", title: "Understanding Data - 2 & Testing ML Algorithms (ROC, Confusion Matrix)", hours: 10, weightage: 20 },
+      { module: "Module 3", title: "Similarity-based Learning (k-NN, LWR) & Regression Analysis", hours: 10, weightage: 20 },
+      { module: "Module 4", title: "Decision Tree Learning & Bayesian Learning", hours: 10, weightage: 20 },
+      { module: "Module 5", title: "Artificial Neural Networks & Clustering Algorithms", hours: 10, weightage: 20 }
+    ],
+    notes: [],
+    pyqs: [],
+    labs: []
+  },
+  {
+    id: "res-s613",
+    year: 3,
+    yearLabel: "3rd Year AIML",
+    divisionId: "sem-6",
+    cycleOrSem: "Semester 6",
+    semester: 6,
+    subjectName: "Professional Elective Course (BXX613x)",
+    subjectCode: "BAI613A / BCS613A / BIS613D / BAI613D",
+    credits: 3,
+    category: "Professional Elective (PEC)",
+    status: "Verified",
+    description: "Elective tracks: BAI613A Human-Centred AI, BCS613A Blockchain Technology, BIS613D Cloud Computing & Security, or BAI613D Time Series Analysis.",
+    syllabus: [],
+    notes: [],
+    pyqs: [],
+    labs: []
+  },
+  {
+    id: "res-s654",
+    year: 3,
+    yearLabel: "3rd Year AIML",
+    divisionId: "sem-6",
+    cycleOrSem: "Semester 6",
+    semester: 6,
+    subjectName: "Open Elective Course (BXX654x)",
+    subjectCode: "BCS654A / BCS654B / BIS654C / BAI654D",
+    credits: 3,
+    category: "Open Elective (OEC)",
+    status: "Verified",
+    description: "Open elective options: BCS654A Introduction to Data Structures, BCS654B Fundamentals of Operating Systems, BIS654C Mobile Application Development, or BAI654D Introduction to Artificial Intelligence.",
+    syllabus: [],
+    notes: [],
+    pyqs: [],
+    labs: []
+  },
+  {
+    id: "res-s685",
+    year: 3,
+    yearLabel: "3rd Year AIML",
+    divisionId: "sem-6",
+    cycleOrSem: "Semester 6",
+    semester: 6,
+    subjectName: "Project Phase I",
+    subjectCode: "BAI685",
+    credits: 2,
+    category: "Project Work (PROJ)",
+    status: "Verified",
+    description: "Literature survey, problem statement definition, and initial project phase report guided by department faculty mentor.",
+    syllabus: [],
+    notes: [],
+    pyqs: [],
+    labs: []
+  },
+  {
+    id: "res-s606",
+    year: 3,
+    yearLabel: "3rd Year AIML",
+    divisionId: "sem-6",
+    cycleOrSem: "Semester 6",
+    semester: 6,
+    subjectName: "Machine Learning Lab",
+    subjectCode: "BAIL606",
+    credits: 1,
+    category: "Professional Core Lab (PCCL)",
+    status: "Verified",
+    description: "Hands-on ML experiments: descriptive stats, correlation heatmaps, PCA, k-NN, Locally Weighted Regression, linear/polynomial regression, decision trees, Naive Bayes, and k-means.",
+    syllabus: [],
+    notes: [],
+    pyqs: [],
+    labs: []
+  },
+  {
+    id: "res-s657",
+    year: 3,
+    yearLabel: "3rd Year AIML",
+    divisionId: "sem-6",
+    cycleOrSem: "Semester 6",
+    semester: 6,
+    subjectName: "AEC / Skill Development Course V (BXX657x)",
+    subjectCode: "BCGL657A / BADL657B / BAIL657C / BCSL657D",
+    credits: 1,
+    category: "Ability / Skill Enhancement Course (AEC/SDC)",
+    status: "Verified",
+    description: "Skill lab options: BCGL657A Mobile App Development with Flutter, BADL657B UI/UX (Figma), BAIL657C Generative AI, or BCSL657D DevOps.",
+    syllabus: [],
+    notes: [],
+    pyqs: [],
+    labs: []
+  },
+  {
+    id: "res-s609",
+    year: 3,
+    yearLabel: "3rd Year AIML",
+    divisionId: "sem-6",
+    cycleOrSem: "Semester 6",
+    semester: 6,
+    subjectName: "Indian Knowledge System",
+    subjectCode: "BIKS609",
+    credits: 0,
+    category: "Mandatory Course (MC)",
+    status: "Verified",
+    description: "Non-credit mandatory course introducing Indian knowledge traditions, scientific heritage, and philosophical frameworks.",
+    syllabus: [],
+    notes: [],
+    pyqs: [],
+    labs: []
+  },
+
+  // ── 4TH YEAR – SEMESTER 7 (Swappable VII & VIII, 2022 Scheme) ───────────
+  {
+    id: "res-s701",
     year: 4,
     yearLabel: "4th Year AIML",
+    divisionId: "sem-7",
+    cycleOrSem: "Semester 7",
     semester: 7,
-    subjectName: "Big Data Analytics & Cloud MLOps",
-    subjectCode: "21AI72",
-    credits: 3,
-    category: "Core Theory",
-    description: "Hadoop ecosystem, Apache Spark, distributed ML with MLlib, model deployment, containerization with Docker, and MLflow monitoring.",
+    subjectName: "Deep Learning & Reinforcement Learning",
+    subjectCode: "BAI701",
+    credits: 4,
+    category: "Integrated Professional Core (IPCC)",
+    status: "Verified",
+    description: "Deep feedforward networks, CNNs (LeNet-5, AlexNet), RNNs/LSTMs, autoencoders, and Deep Reinforcement Learning (Multi-Armed Bandits) with Python labs.",
     syllabus: [
-      { module: "Module 1", title: "Big Data Architecture & Hadoop HDFS/MapReduce", hours: 8, weightage: 20 },
-      { module: "Module 2", title: "Apache Spark RDDs & DataFrames for AI Analytics", hours: 8, weightage: 20 },
-      { module: "Module 3", title: "Distributed Machine Learning using Spark MLlib", hours: 8, weightage: 20 },
-      { module: "Module 4", title: "Containerization with Docker & Kubernetes for ML", hours: 8, weightage: 20 },
-      { module: "Module 5", title: "MLOps: CI/CD Pipelines & Model Serving", hours: 8, weightage: 20 }
+      { module: "Module 1", title: "Introduction to Deep Learning & Neural Optimization", hours: 8, weightage: 20 },
+      { module: "Module 2", title: "Basics of Supervised Deep Learning & CNN Architecture", hours: 8, weightage: 20 },
+      { module: "Module 3", title: "Training Supervised Deep Learning Networks (LeNet-5, AlexNet)", hours: 8, weightage: 20 },
+      { module: "Module 4", title: "Recurrent & Recursive Neural Networks (RNN, Bi-RNN, LSTM, GRU)", hours: 8, weightage: 20 },
+      { module: "Module 5", title: "Deep Reinforcement Learning & Multi-Armed Bandits", hours: 8, weightage: 20 }
     ],
-    notes: [
-      { id: "n20", title: "Spark & MLOps Architecture Reference", source: "Canara Engineering College Autonomous Course Guide", pages: 76, type: "Curriculum Reference" }
-    ],
-    pyqs: [
-      { year: "2024 Exam", exam: "College Examination Question Papers", solved: true, format: "Reference Format" }
-    ],
-    labs: [
-      { title: "PySpark & Containerization Lab Problem Statements", format: "Distributed Systems Exercises", status: "Autonomous Syllabus" }
-    ]
+    notes: [],
+    pyqs: [],
+    labs: []
   },
   {
-    id: "res-403",
+    id: "res-s702",
     year: 4,
     yearLabel: "4th Year AIML",
-    semester: 8,
-    subjectName: "Generative AI & Large Language Models",
-    subjectCode: "21AI742",
-    credits: 3,
-    category: "Professional Elective",
-    description: "Diffusion models, Generative Adversarial Networks (GANs), Transformer decoder architectures (GPT), Prompt Engineering, Fine-Tuning, and RAG.",
+    divisionId: "sem-7",
+    cycleOrSem: "Semester 7",
+    semester: 7,
+    subjectName: "Machine Learning - II",
+    subjectCode: "BAI702",
+    credits: 4,
+    category: "Integrated Professional Core (IPCC)",
+    status: "Verified",
+    description: "Concept learning (Find-S, Candidate-Elimination), FOIL, ensemble learning (AdaBoost, Bagging, Random Forests), SOM, MCMC, Bayesian Networks, and HMMs.",
     syllabus: [
-      { module: "Module 1", title: "Foundations of Generative Modeling & VAEs", hours: 8, weightage: 20 },
-      { module: "Module 2", title: "Diffusion Models & Latent Diffusion Architecture", hours: 8, weightage: 20 },
-      { module: "Module 3", title: "Large Language Models & Self-Attention Mechanics", hours: 8, weightage: 20 },
-      { module: "Module 4", title: "Parameter-Efficient Fine-Tuning: LoRA & QLoRA", hours: 8, weightage: 20 },
-      { module: "Module 5", title: "Retrieval Augmented Generation (RAG) & Vector DBs", hours: 8, weightage: 20 }
+      { module: "Module 1", title: "Introduction, Concept Learning (Find-S, Candidate-Elimination)", hours: 8, weightage: 20 },
+      { module: "Module 2", title: "Learning Sets of Rules (FOIL) & Analytical Learning (EBL)", hours: 8, weightage: 20 },
+      { module: "Module 3", title: "Ensemble Learning (AdaBoost, Bagging, RF) & K-Means", hours: 8, weightage: 20 },
+      { module: "Module 4", title: "Self-Organising Maps (SOM) & Markov Chain Monte Carlo (MCMC)", hours: 8, weightage: 20 },
+      { module: "Module 5", title: "Graphical Models (Bayesian Networks, HMM, Kalman & Particle Filters)", hours: 8, weightage: 20 }
     ],
-    notes: [
-      { id: "n21", title: "Generative AI & LLM Curriculum Guide", source: "Autonomous Emerging Tech Reference", pages: 104, type: "Curriculum Reference" }
+    notes: [],
+    pyqs: [],
+    labs: []
+  },
+  {
+    id: "res-s703",
+    year: 4,
+    yearLabel: "4th Year AIML",
+    divisionId: "sem-7",
+    cycleOrSem: "Semester 7",
+    semester: 7,
+    subjectName: "Data Security & Privacy",
+    subjectCode: "BAD703",
+    credits: 4,
+    category: "Professional Core (PCC)",
+    status: "Verified",
+    description: "Classical ciphers, DES, PRNG, RSA, Diffie-Hellman, ECC, key management & PKI, TLS/IPsec, and data hiding in text and images.",
+    syllabus: [
+      { module: "Module 1", title: "Network Security, Classical Encryption & DES", hours: 10, weightage: 20 },
+      { module: "Module 2", title: "PRNG, RSA, Diffie-Hellman & Elliptic Curve Cryptography", hours: 10, weightage: 20 },
+      { module: "Module 3", title: "Key Management Fundamentals & Public-Key Infrastructure", hours: 10, weightage: 20 },
+      { module: "Module 4", title: "Web Security, TLS & IP Security (IPsec)", hours: 10, weightage: 20 },
+      { module: "Module 5", title: "Data Security: Watermarking & Steganography in Text & Images", hours: 10, weightage: 20 }
     ],
-    pyqs: [
-      { year: "2024 Exam", exam: "College Examination Question Papers", solved: true, format: "Reference Format" }
-    ],
-    labs: [
-      { title: "Building RAG Pipeline Hands-on Exercise Specifications", format: "Python/Vector DB Outline", status: "Autonomous Syllabus" }
-    ]
+    notes: [],
+    pyqs: [],
+    labs: []
+  },
+  {
+    id: "res-s714",
+    year: 4,
+    yearLabel: "4th Year AIML",
+    divisionId: "sem-7",
+    cycleOrSem: "Semester 7",
+    semester: 7,
+    subjectName: "Professional Elective Course (BAI714x)",
+    subjectCode: "BAD714D / BAD714B / BAD714C / BCS714D",
+    credits: 3,
+    category: "Professional Elective (PEC)",
+    status: "Verified",
+    description: "Electives: BAD714D Social Network Analysis, BAD714B Business Analytics, BAD714C Data Engineering & MLOps (4 credits in syllabus), or BCS714D Big Data Analytics.",
+    syllabus: [],
+    notes: [],
+    pyqs: [],
+    labs: []
+  },
+  {
+    id: "res-s755",
+    year: 4,
+    yearLabel: "4th Year AIML",
+    divisionId: "sem-7",
+    cycleOrSem: "Semester 7",
+    semester: 7,
+    subjectName: "Open Elective Course (BAI755x)",
+    subjectCode: "BCS755A / BCS755B / BCS755C",
+    credits: 3,
+    category: "Open Elective (OEC)",
+    status: "Verified",
+    description: "Open electives: BCS755A Introduction to DBMS, BCS755B Introduction to Algorithms, or BCS755C Software Engineering.",
+    syllabus: [],
+    notes: [],
+    pyqs: [],
+    labs: []
+  },
+  {
+    id: "res-s786",
+    year: 4,
+    yearLabel: "4th Year AIML",
+    divisionId: "sem-7",
+    cycleOrSem: "Semester 7",
+    semester: 7,
+    subjectName: "Major Project Phase-II",
+    subjectCode: "BAI786",
+    credits: 6,
+    category: "Project Work (PROJ)",
+    status: "Verified",
+    description: "Final year capstone project implementation, evaluation, technical report, and university SEE viva-voce.",
+    syllabus: [],
+    notes: [],
+    pyqs: [],
+    labs: []
+  },
+
+  // ── 4TH YEAR – SEMESTER 8 (Swappable VII & VIII, 2022 Scheme) ───────────
+  {
+    id: "res-s801",
+    year: 4,
+    yearLabel: "4th Year AIML",
+    divisionId: "sem-8",
+    cycleOrSem: "Semester 8",
+    semester: 8,
+    subjectName: "Professional Elective (Online Courses – NPTEL)",
+    subjectCode: "BAI801x (BAI801A–D)",
+    credits: 3,
+    category: "Professional Elective (PEC)",
+    status: "Verified (NPTEL List Published by BOS)",
+    description: "Online NPTEL Professional Elective course (BAI801A–BAI801D); specific course titles published by BOS per semester availability.",
+    syllabus: [],
+    notes: [],
+    pyqs: [],
+    labs: []
+  },
+  {
+    id: "res-s802",
+    year: 4,
+    yearLabel: "4th Year AIML",
+    divisionId: "sem-8",
+    cycleOrSem: "Semester 8",
+    semester: 8,
+    subjectName: "Open Elective (Online Courses – NPTEL)",
+    subjectCode: "BAI802x (BAI802A–D)",
+    credits: 3,
+    category: "Open Elective (OEC)",
+    status: "Verified (NPTEL List Published by BOS)",
+    description: "Online NPTEL Open Elective course (BAI802A–BAI802D); specific course titles published by BOS per semester availability.",
+    syllabus: [],
+    notes: [],
+    pyqs: [],
+    labs: []
+  },
+  {
+    id: "res-s803",
+    year: 4,
+    yearLabel: "4th Year AIML",
+    divisionId: "sem-8",
+    cycleOrSem: "Semester 8",
+    semester: 8,
+    subjectName: "Internship (Industry / Research / Rural) (14–20 weeks)",
+    subjectCode: "BAI803",
+    credits: 10,
+    category: "Internship (INT)",
+    status: "Verified",
+    description: "Mandatory 14–20 week Industry, Research, or Rural Internship evaluated via CIE (100 marks) and SEE (100 marks).",
+    syllabus: [],
+    notes: [],
+    pyqs: [],
+    labs: []
   }
 ];
 
 // Presets for the SGPA calculator (Autonomous Curriculum Credit Breakdown)
 export const vtuSemesterPresets = {
-  "3rd Sem AIML": [
-    { id: 1, name: "Transform Calculus, Fourier Series & Numerical Tech (21MATCS31)", credits: 3, grade: "A+" },
-    { id: 2, name: "Data Structures and Applications (21CS32)", credits: 4, grade: "A+" },
-    { id: 3, name: "Analog and Digital Electronics (21CS33)", credits: 3, grade: "A" },
-    { id: 4, name: "Computer Organization and Architecture (21CS34)", credits: 3, grade: "A" },
-    { id: 5, name: "Object Oriented Programming with Java (21CS35)", credits: 3, grade: "O" },
-    { id: 6, name: "Data Structures Laboratory (21CSL36)", credits: 1.5, grade: "O" },
-    { id: 7, name: "Analog and Digital Electronics Lab (21CSL37)", credits: 1.5, grade: "A+" },
-    { id: 8, name: "Constitution of India & Prof Ethics (21CIP39)", credits: 1, grade: "O" }
+  "1st Year C Cycle AIML": [
+    { id: 1, name: "Calculus & Linear Algebra (BMCAS101)", credits: 4, grade: "A+" },
+    { id: 2, name: "Applied Chemistry for Smart System (BCCAS102)", credits: 4, grade: "A+" },
+    { id: 3, name: "Introduction to AI & Applications (BAIET103)", credits: 3, grade: "O" },
+    { id: 4, name: "Introduction to Mechanical Engineering (BMEES144)", credits: 3, grade: "A" },
+    { id: 5, name: "Python Programming (BCDLC152)", credits: 3, grade: "O" },
+    { id: 6, name: "Communication Skills (BSHAE106)", credits: 1, grade: "A+" },
+    { id: 7, name: "Indian Constitution & Engineering Ethics (BSHAE107)", credits: 1, grade: "O" },
+    { id: 8, name: "Innovation and Design Thinking Lab (BSHSL108)", credits: 1.5, grade: "O" }
   ],
-  "4th Sem AIML": [
-    { id: 1, name: "Mathematical Foundations for Computing (21MATCS41)", credits: 3, grade: "A+" },
-    { id: 2, name: "Design and Analysis of Algorithms (21CS42)", credits: 4, grade: "O" },
-    { id: 3, name: "Operating Systems (21CS43)", credits: 3, grade: "A+" },
-    { id: 4, name: "Python for Data Science (21AI44)", credits: 3, grade: "O" },
-    { id: 5, name: "Design & Analysis of Algorithms Lab (21CSL46)", credits: 1.5, grade: "O" },
-    { id: 6, name: "Python for Data Science Lab (21AIL47)", credits: 1.5, grade: "O" },
-    { id: 7, name: "Universal Human Values (21UHV49)", credits: 1, grade: "A+" }
+  "1st Year P Cycle AIML": [
+    { id: 1, name: "Numerical Methods: CSE Stream (1BMCAS201)", credits: 4, grade: "A+" },
+    { id: 2, name: "Quantum Physics & Applications (1BPCAS202)", credits: 4, grade: "A+" },
+    { id: 3, name: "CAED for CSE Stream (1BDCES203)", credits: 3, grade: "A" },
+    { id: 4, name: "Building Sciences & Mechanics (1BCVES241)", credits: 3, grade: "A" },
+    { id: 5, name: "Programming in C (1BCSPS253)", credits: 3, grade: "O" },
+    { id: 6, name: "Soft Skill (1BSHNC206)", credits: 1, grade: "A+" },
+    { id: 7, name: "C Programming Lab (1BPBCS273)", credits: 1.5, grade: "O" },
+    { id: 8, name: "Interdisciplinary Project (1BSHPJ208)", credits: 2, grade: "O" },
+    { id: 9, name: "Sanskritika / Balake Kannada (1BSHHM291)", credits: 1, grade: "O" }
+  ],
+  "3rd Sem AIML": [
+    { id: 1, name: "Probability Distribution & Statistics (1BMCAS301)", credits: 4, grade: "A+" },
+    { id: 2, name: "Object Oriented Programming with Java (1BCSIP302)", credits: 3, grade: "O" },
+    { id: 3, name: "Digital Design & Computer Org (1BCSPC303)", credits: 3, grade: "A+" },
+    { id: 4, name: "Operating System (1BCSPC304)", credits: 3, grade: "A" },
+    { id: 5, name: "Data Structure and Application (1BCSBC305)", credits: 4, grade: "O" },
+    { id: 6, name: "Data Structures Laboratory (1BCSPL306)", credits: 1.5, grade: "O" },
+    { id: 7, name: "Project Management (1BCSAL307)", credits: 2, grade: "A+" }
   ],
   "5th Sem AIML": [
     { id: 1, name: "Software Engineering & Project Management (BCS501)", credits: 3, grade: "A+" },
     { id: 2, name: "Computer Networks (BCS502)", credits: 4, grade: "A+" },
     { id: 3, name: "Exploratory Data Analysis (BAI515E)", credits: 3, grade: "A" },
-    { id: 4, name: "Research Methodology and Intellectual Property Rights (BRMK557)", credits: 3, grade: "O" },
-    { id: 5, name: "Computer Networks Laboratory (BCSL503)", credits: 1.5, grade: "O" },
-    { id: 6, name: "Exploratory Data Analysis Lab (BAIL504)", credits: 1.5, grade: "O" },
-    { id: 7, name: "Environmental Studies & Professional Ethics (BES508)", credits: 1, grade: "A+" }
-  ],
-  "6th Sem AIML": [
-    { id: 1, name: "Automata Theory & Compiler Design (21AI61)", credits: 3, grade: "A+" },
-    { id: 2, name: "Deep Learning & Neural Networks (21AI62)", credits: 4, grade: "O" },
-    { id: 3, name: "Natural Language Processing (21AI63)", credits: 3, grade: "A+" },
-    { id: 4, name: "Software Engineering & Project Management (21AI64)", credits: 3, grade: "A" },
-    { id: 5, name: "Professional Elective - Cloud Computing (21CS65)", credits: 3, grade: "A+" },
-    { id: 6, name: "Deep Learning Lab (21AIL66)", credits: 1.5, grade: "O" },
-    { id: 7, name: "Mini Project in AI (21AIM67)", credits: 2, grade: "O" },
-    { id: 8, name: "Innovation & Design Thinking (21IDT68)", credits: 1, grade: "O" }
+    { id: 4, name: "Research Methodology & IPR (BRMK557 / BRM557)", credits: 3, grade: "O" },
+    { id: 5, name: "Data Visualization Lab (BAIL504)", credits: 1.5, grade: "O" },
+    { id: 6, name: "Mini Project (BAI586)", credits: 2, grade: "O" },
+    { id: 7, name: "Environmental Studies & E-Waste (BCS508)", credits: 1, grade: "A+" }
   ]
 };
 

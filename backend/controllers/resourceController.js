@@ -41,6 +41,8 @@ export const uploadResource = async (req, res) => {
       subjectName,
       subjectCode,
       category,
+      cycle = '',
+      moduleNumber = '',
     } = req.body;
 
     // 2. Validate required metadata
@@ -71,6 +73,8 @@ export const uploadResource = async (req, res) => {
       subjectName: subjectName.trim(),
       subjectCode: subjectCode.trim().toUpperCase(),
       category: category.trim().toLowerCase(),
+      cycle: cycle ? cycle.trim() : '',
+      moduleNumber: moduleNumber ? moduleNumber.trim() : '',
       storedFilename: req.file.filename,
       originalFilename: req.file.originalname,
       fileSize: req.file.size,
@@ -378,6 +382,8 @@ export const updateResource = async (req, res) => {
       subjectName,
       subjectCode,
       category,
+      cycle,
+      moduleNumber,
       isPublished,
     } = req.body;
 
@@ -389,6 +395,8 @@ export const updateResource = async (req, res) => {
     if (subjectName !== undefined) resource.subjectName = subjectName.trim();
     if (subjectCode !== undefined) resource.subjectCode = subjectCode.trim().toUpperCase();
     if (category !== undefined) resource.category = category.trim().toLowerCase();
+    if (cycle !== undefined) resource.cycle = cycle.trim();
+    if (moduleNumber !== undefined) resource.moduleNumber = moduleNumber.trim();
     if (isPublished !== undefined) resource.isPublished = Boolean(isPublished);
 
     // If new file attached, delete previous disk file and update metadata

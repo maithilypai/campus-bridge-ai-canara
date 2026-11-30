@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import {
+  FolderOpen,
   BookOpen,
   FileText,
   HelpCircle,
@@ -10,10 +11,9 @@ import {
   Plus,
   Eye,
   Download,
-  CheckCircle2,
   Sparkles,
-  ChevronDown,
-  ChevronUp
+  AlertTriangle,
+  ExternalLink
 } from 'lucide-react';
 import { getResourceViewUrl, getResourceDownloadUrl } from '../../services/api';
 
@@ -21,23 +21,53 @@ export default function SubjectCard({
   resource,
   uploadedResources = [],
   isAdmin = false,
-  onUploadForSubject
+  onUploadForSubject,
+  onOpenFolder,
+  driveLink
 }) {
   const { bookmarks, toggleBookmark, setPreviewResource, showToast } = useApp();
-  const [activeTab, setActiveTab] = useState('notes'); // 'notes' | 'pyqs' | 'all'
+  const [activeTab, setActiveTab] = useState('notes'); // 'notes' | 'pyqs'
 
   const isBookmarked = bookmarks.includes(resource.id);
 
-  // Filter backend uploaded files for this specific subject
-  const subjectFiles = (uploadedResources || []).filter(
-    (r) => r.subjectCode?.toUpperCase() === resource.subjectCode?.toUpperCase()
-  );
+  // Filter backend uploaded files for this specific subject (matches clean subject code)
+  const subjectFiles = (uploadedResources || []).filter((r) => {
+    const fileCode = (r.subjectCode || '').toUpperCase().trim();
+    if (!fileCode) return false;
+
+    // Strict subject isolation for Semester 5
+    if (resource.id === 's5-toc' || resource.id === 'res-s502-toc') {
+      return (r.subjectName || '').toLowerCase().includes('theory of computation');
+    }
+    if (
+      resource.id === 's5-cn' ||
+      resource.id === 's5-502-cn' ||
+      resource.id === 'res-s502' ||
+      resource.id === 's5-502'
+    ) {
+      return fileCode === 'BCS502' || fileCode.includes('BCS 3 302') || fileCode.includes('BCS3302');
+    }
+    if (
+      resource.id === 's5-557' ||
+      resource.id === 's5-rm' ||
+      resource.id === 's5-brmk557' ||
+      resource.id === 'res-s557'
+    ) {
+      return fileCode.includes('BRMK557') || fileCode.includes('BRM557');
+    }
+
+    const targetCode = resource.subjectCode ? resource.subjectCode.toUpperCase() : '';
+    const cleanCodes = targetCode
+      .replace(/\(PENDING.*?\)/gi, '')
+      .split(/[\/\–\-]/)
+      .map((c) => c.trim())
+      .filter((c) => c.length >= 3 && !['PENDING', 'VERIFICATION', 'CODE', 'CONFLICT'].includes(c));
+
+    return cleanCodes.some((code) => fileCode.includes(code) || code.includes(fileCode));
+  });
 
   const notesFiles = subjectFiles.filter((r) => r.category === 'notes');
   const qbFiles = subjectFiles.filter((r) => r.category === 'question-papers');
-  const syllabusFiles = subjectFiles.filter((r) => r.category === 'syllabus');
-  const labFiles = subjectFiles.filter((r) => r.category === 'lab-manuals');
-
   const totalFiles = subjectFiles.length;
 
   const handleOpenPdf = (e, fileId, title) => {
@@ -52,22 +82,28 @@ export default function SubjectCard({
     showToast('Downloading PDF', `Downloading ${title}`, 'purple');
   };
 
-  const openCurriculumModal = (e) => {
-    e.stopPropagation();
-    setPreviewResource(resource);
+  const handleCardClick = () => {
+    if (onOpenFolder) {
+      onOpenFolder(resource);
+    } else {
+      setPreviewResource(resource);
+    }
   };
 
   return (
-    <div className="rounded-3xl bg-white p-6 shadow-soft hover:shadow-soft-hover border border-purple-100/90 transition-all duration-300 flex flex-col justify-between group">
-      <div className="space-y-4">
+    <div
+      onClick={handleCardClick}
+      className="rounded-3xl bg-white p-5 sm:p-6 shadow-soft hover:shadow-soft-hover border border-purple-100 hover:border-purple-300 transition-all duration-300 flex flex-col justify-between group cursor-pointer"
+    >
+      <div className="space-y-3.5">
         {/* Top Header: Subject Code, Category & Bookmark Button */}
         <div className="flex items-start justify-between">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-mono text-xs font-extrabold px-2.5 py-1 rounded-xl bg-purple-600 text-white shadow-sm shadow-purple-600/20">
+            <span className="font-mono text-xs font-extrabold px-2.5 py-1 rounded-xl bg-purple-700 text-white shadow-sm shadow-purple-900/20">
               {resource.subjectCode}
             </span>
             <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-purple-50 text-purple-700 border border-purple-200">
-              {resource.category}
+              {resource.category || 'Core'}
             </span>
             <span className="text-[11px] font-semibold text-slate-500">
               {resource.credits} Credits
@@ -75,7 +111,10 @@ export default function SubjectCard({
           </div>
 
           <button
-            onClick={() => toggleBookmark(resource.id)}
+            onClick={(e) => {
+              e.stopPropagation();
+              toggleBookmark(resource.id);
+            }}
             className={`p-2 rounded-xl transition-colors ${
               isBookmarked
                 ? 'text-purple-600 bg-purple-50 hover:bg-purple-100'
@@ -97,6 +136,14 @@ export default function SubjectCard({
           </p>
         </div>
 
+        {/* Conflict Note Indicator */}
+        {resource.conflictNote && (
+          <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-200/80 flex items-start space-x-2 text-[11px] text-amber-800">
+            <AlertTriangle className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" />
+            <span className="line-clamp-2">{resource.conflictNote}</span>
+          </div>
+        )}
+
         {/* Uploaded Materials Status Pill */}
         {totalFiles > 0 ? (
           <div className="flex items-center justify-between px-3 py-1.5 rounded-xl bg-purple-50/80 border border-purple-100 text-xs">
@@ -110,161 +157,78 @@ export default function SubjectCard({
               {qbFiles.length > 0 && <span>{qbFiles.length} QB</span>}
             </div>
           </div>
+        ) : driveLink ? (
+          <div className="flex items-center justify-between px-3 py-1.5 rounded-xl bg-blue-50/80 border border-blue-200 text-xs text-blue-900">
+            <span className="flex items-center space-x-1.5 font-bold">
+              <FolderOpen className="w-3.5 h-3.5 text-blue-600" />
+              <span>Drive Resources</span>
+            </span>
+            <a
+              href={driveLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="text-[11px] font-bold text-blue-700 hover:text-blue-900 flex items-center space-x-1 hover:underline"
+            >
+              <span>Shared Drive</span>
+              <ExternalLink className="w-3 h-3" />
+            </a>
+          </div>
         ) : (
           <div className="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-500 flex items-center justify-between">
-            <span>Syllabus modules available</span>
-            <span className="text-[10px] text-slate-400">PDFs pending faculty upload</span>
+            <span className="flex items-center space-x-1.5">
+              <FolderOpen className="w-3.5 h-3.5 text-slate-400" />
+              <span>14 Subject Folders Ready</span>
+            </span>
+            <span className="text-[10px] text-purple-600 font-medium">Ready for upload</span>
           </div>
         )}
 
-        {/* Subject Materials Tab Selector (Notes vs Question Bank) */}
+        {/* Material PDF Quick List if available */}
         {totalFiles > 0 && (
-          <div className="flex rounded-xl bg-purple-50/60 p-1 border border-purple-100 text-xs font-bold">
-            <button
-              onClick={() => setActiveTab('notes')}
-              className={`flex-1 py-1.5 rounded-lg transition-all flex items-center justify-center space-x-1.5 ${
-                activeTab === 'notes'
-                  ? 'bg-white text-purple-900 shadow-xs'
-                  : 'text-slate-500 hover:text-purple-700'
-              }`}
-            >
-              <BookOpen className="w-3.5 h-3.5 text-purple-600" />
-              <span>Notes ({notesFiles.length})</span>
-            </button>
-            <button
-              onClick={() => setActiveTab('pyqs')}
-              className={`flex-1 py-1.5 rounded-lg transition-all flex items-center justify-center space-x-1.5 ${
-                activeTab === 'pyqs'
-                  ? 'bg-white text-purple-900 shadow-xs'
-                  : 'text-slate-500 hover:text-purple-700'
-              }`}
-            >
-              <HelpCircle className="w-3.5 h-3.5 text-fuchsia-600" />
-              <span>Question Bank ({qbFiles.length})</span>
-            </button>
+          <div className="space-y-1.5">
+            {subjectFiles.slice(0, 2).map((pdf) => (
+              <div
+                key={pdf._id}
+                onClick={(e) => e.stopPropagation()}
+                className="p-2.5 rounded-xl bg-purple-50/40 hover:bg-purple-50/80 border border-purple-100/80 transition-all flex items-center justify-between gap-2"
+              >
+                <div className="flex items-center space-x-2 min-w-0">
+                  <div className="w-6 h-6 rounded-md bg-purple-100 text-purple-700 flex items-center justify-center font-bold text-[9px] flex-shrink-0">
+                    PDF
+                  </div>
+                  <p className="text-xs font-bold text-slate-800 truncate" title={pdf.title}>
+                    {pdf.title}
+                  </p>
+                </div>
+
+                <div className="flex items-center space-x-1 flex-shrink-0">
+                  <button
+                    onClick={(e) => handleOpenPdf(e, pdf._id, pdf.title)}
+                    className="px-2 py-0.5 rounded-md bg-purple-100 hover:bg-purple-200 text-purple-800 font-bold text-[10px] flex items-center space-x-1"
+                    title="View PDF online"
+                  >
+                    <Eye className="w-3 h-3" />
+                    <span>View</span>
+                  </button>
+                  <button
+                    onClick={(e) => handleDownloadPdf(e, pdf._id, pdf.title)}
+                    className="p-1 rounded-md bg-purple-600 hover:bg-purple-700 text-white font-bold text-[10px]"
+                    title="Download PDF"
+                  >
+                    <Download className="w-3 h-3" />
+                  </button>
+                </div>
+              </div>
+            ))}
           </div>
         )}
-
-        {/* Material PDF List Container */}
-        <div className="space-y-2">
-          {activeTab === 'notes' && notesFiles.length > 0 && (
-            <div className="space-y-2">
-              {notesFiles.map((pdf) => (
-                <div
-                  key={pdf._id}
-                  className="p-3 rounded-2xl bg-purple-50/40 hover:bg-purple-50/80 border border-purple-100/80 transition-all flex items-center justify-between gap-2"
-                >
-                  <div className="flex items-center space-x-2.5 min-w-0">
-                    <div className="w-7 h-7 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center font-bold text-[10px] flex-shrink-0">
-                      PDF
-                    </div>
-                    <div className="min-w-0">
-                      <p className="text-xs font-bold text-slate-800 truncate" title={pdf.title}>
-                        {pdf.title}
-                      </p>
-                      <span className="text-[10px] text-slate-400">
-                        {(pdf.fileSize / 1024 / 1024).toFixed(2)} MB • Notes
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center space-x-1.5 flex-shrink-0">
-                    <button
-                      onClick={(e) => handleOpenPdf(e, pdf._id, pdf.title)}
-                      className="px-2.5 py-1 rounded-lg bg-purple-100 hover:bg-purple-200 text-purple-800 font-bold text-[11px] flex items-center space-x-1 transition-colors"
-                      title="View PDF online"
-                    >
-                      <Eye className="w-3 h-3" />
-                      <span>View</span>
-                    </button>
-                    <button
-                      onClick={(e) => handleDownloadPdf(e, pdf._id, pdf.title)}
-                      className="p-1 rounded-lg bg-purple-600 hover:bg-purple-700 text-white font-bold text-[11px] transition-colors shadow-xs"
-                      title="Download PDF"
-                    >
-                      <Download className="w-3 h-3" />
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {activeTab === 'pyqs' && qbFiles.length > 0 && (
-            <div className="space-y-2">
-              {qbFiles.map((pdf) => (
-                <div
-                  key={pdf._id}
-                  className="p-3 rounded-2xl bg-fuchsia-50/40 hover:bg-fuchsia-50/80 border border-fuchsia-100/80 transition-all flex items-center justify-between gap-2"
-                >
-                  <div className="flex items-center space-x-2.5 min-w-0">
-                    <div className="w-7 h-7 rounded-lg bg-fuchsia-100 text-fuchsia-700 flex items-center justify-center font-bold text-[10px] flex-shrink-0">
-                      QB
-                    </div>
-                    <div className="min-w-0">
-                      <p className="text-xs font-bold text-slate-800 truncate" title={pdf.title}>
-                        {pdf.title}
-                      </p>
-                      <span className="text-[10px] text-slate-400">
-                        {(pdf.fileSize / 1024 / 1024).toFixed(2)} MB • Question Bank
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center space-x-1.5 flex-shrink-0">
-                    <button
-                      onClick={(e) => handleOpenPdf(e, pdf._id, pdf.title)}
-                      className="px-2.5 py-1 rounded-lg bg-fuchsia-100 hover:bg-fuchsia-200 text-fuchsia-800 font-bold text-[11px] flex items-center space-x-1 transition-colors"
-                      title="View PDF online"
-                    >
-                      <Eye className="w-3 h-3" />
-                      <span>View</span>
-                    </button>
-                    <button
-                      onClick={(e) => handleDownloadPdf(e, pdf._id, pdf.title)}
-                      className="p-1 rounded-lg bg-fuchsia-600 hover:bg-fuchsia-700 text-white font-bold text-[11px] transition-colors shadow-xs"
-                      title="Download PDF"
-                    >
-                      <Download className="w-3 h-3" />
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {totalFiles === 0 && (
-            <div className="grid grid-cols-2 gap-2 pt-1">
-              <button
-                onClick={openCurriculumModal}
-                className="p-2.5 rounded-xl bg-purple-50/50 hover:bg-purple-100/70 border border-purple-100 text-left transition-colors flex items-center space-x-2"
-              >
-                <BookOpen className="w-4 h-4 text-purple-600 flex-shrink-0" />
-                <div className="truncate">
-                  <span className="text-[11px] font-bold text-slate-800 block truncate">Syllabus</span>
-                  <span className="text-[10px] text-purple-700 font-semibold truncate block">5 Modules</span>
-                </div>
-              </button>
-
-              <button
-                onClick={openCurriculumModal}
-                className="p-2.5 rounded-xl bg-indigo-50/50 hover:bg-indigo-100/70 border border-indigo-100 text-left transition-colors flex items-center space-x-2"
-              >
-                <HelpCircle className="w-4 h-4 text-indigo-600 flex-shrink-0" />
-                <div className="truncate">
-                  <span className="text-[11px] font-bold text-slate-800 block truncate">Exam Papers</span>
-                  <span className="text-[10px] text-indigo-700 font-semibold truncate block">Outline</span>
-                </div>
-              </button>
-            </div>
-          )}
-        </div>
       </div>
 
-      {/* Card Footer: Metadata & Action Buttons */}
-      <div className="mt-5 pt-3 border-t border-purple-50 flex items-center justify-between">
+      {/* Card Footer: Folder Action Button */}
+      <div className="mt-4 pt-3 border-t border-purple-50 flex items-center justify-between">
         <span className="text-[11px] font-medium text-slate-400">
-          Semester {resource.semester} • Autonomous
+          {resource.cycleOrSem || `Semester ${resource.semester}`}
         </span>
 
         <div className="flex items-center space-x-2">
@@ -275,18 +239,22 @@ export default function SubjectCard({
                 onUploadForSubject?.(resource);
               }}
               className="px-2.5 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 font-bold text-xs flex items-center space-x-1 transition-colors"
-              title="Upload official autonomous PDF for this subject"
+              title="Upload PDF for this subject"
             >
               <Plus className="w-3.5 h-3.5" />
-              <span>Upload PDF</span>
+              <span>Upload</span>
             </button>
           )}
 
           <button
-            onClick={openCurriculumModal}
-            className="px-3.5 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs flex items-center space-x-1.5 transition-colors shadow-sm"
+            onClick={(e) => {
+              e.stopPropagation();
+              handleCardClick();
+            }}
+            className="px-3.5 py-1.5 rounded-xl bg-purple-700 hover:bg-purple-800 text-white font-bold text-xs flex items-center space-x-1.5 shadow-sm transition-all"
           >
-            <span>All Modules</span>
+            <FolderOpen className="w-3.5 h-3.5" />
+            <span>Open Folder</span>
             <ChevronRight className="w-3.5 h-3.5" />
           </button>
         </div>

@@ -69,6 +69,18 @@ const resourceSchema = new mongoose.Schema(
       },
     },
 
+    cycle: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+
+    moduleNumber: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+
     // ── File storage metadata (PDF stored outside MongoDB) ─────────────────
     storedFilename: {
       type: String,

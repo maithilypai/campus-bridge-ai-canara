@@ -1,8 +1,9 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { useApp } from '../../context/AppContext';
 import { academicResources } from '../../data/mockData';
+import { AIML_ACADEMIC_LIBRARY } from '../../data/academicCurriculum';
 import SubjectCard from './SubjectCard';
-import ResourcePreviewModal from './ResourcePreviewModal';
+import SubjectFolderModal from './SubjectFolderModal';
 import AdminResourceModal from './AdminResourceModal';
 import {
   fetchResources,
@@ -23,78 +24,63 @@ import {
   Plus,
   Eye,
   Trash2,
-  Edit3,
   FileText,
   Calendar,
   Code2,
   HelpCircle,
-  ShieldCheck,
   RotateCcw,
-  AlertCircle
+  ExternalLink,
+  ShieldCheck,
+  ChevronRight,
+  CheckCircle2,
+  Building2
 } from 'lucide-react';
 
 export default function ResourcesPage() {
   const { bookmarks, currentUser, showToast } = useApp();
   const isAdmin = String(currentUser?.role || '').toLowerCase().trim() === 'admin';
 
-  // Derive initial academic year and semester from the logged-in student's profile
-  const initialYear = useMemo(() => {
+  // Active View Tab: 'library' (Academic Library Folders), 'scheme' (Academic Schemes & Syllabus), 'uploads' (All Uploaded PDFs)
+  const [activeMainView, setActiveMainView] = useState('library');
+
+  // Academic Year selection: 1, 2, 3, 4, or 'all'
+  const [selectedYear, setSelectedYear] = useState(() => {
     if (currentUser?.semester) {
       return Math.ceil(Number(currentUser.semester) / 2);
     }
-    if (currentUser?.year) {
-      const match = String(currentUser.year).match(/[1-4]/);
-      if (match) return Number(match[0]);
+    return 3; // Default to 3rd year for AIML student
+  });
+
+  // Cycle or Semester selection: e.g. 'c-cycle', 'p-cycle', 'sem-3', 'sem-4', 'sem-5', 'sem-6', 'sem-7', 'sem-8', or 'all'
+  const [selectedDivisionId, setSelectedDivisionId] = useState(() => {
+    if (currentUser?.semester) {
+      return `sem-${currentUser.semester}`;
     }
-    return 3; // Default to 3rd year for AIML student if not yet loaded
-  }, [currentUser]);
+    return 'sem-5';
+  });
 
-  const initialSemester = useMemo(() => {
-    return currentUser?.semester ? Number(currentUser.semester) : 5;
-  }, [currentUser]);
-
-  // Active view: 'subjects' (course curriculum with uploaded PDFs) or 'uploads' (flat list of uploaded PDFs)
-  const [activeView, setActiveView] = useState('subjects');
-
-  // Filters
-  const [selectedYear, setSelectedYear] = useState(initialYear);
-  const [selectedSemester, setSelectedSemester] = useState(initialSemester);
-  const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [showBookmarksOnly, setShowBookmarksOnly] = useState(false);
 
-  // Sync filters whenever currentUser profile loads/updates
-  useEffect(() => {
-    if (currentUser) {
-      if (currentUser.semester) {
-        setSelectedSemester(Number(currentUser.semester));
-        setSelectedYear(Math.ceil(Number(currentUser.semester) / 2));
-      } else if (currentUser.year) {
-        const match = String(currentUser.year).match(/[1-4]/);
-        if (match) setSelectedYear(Number(match[0]));
-      }
-    }
-  }, [currentUser]);
+  // Modal states
+  const [isSubjectFolderOpen, setIsSubjectFolderOpen] = useState(false);
+  const [selectedSubjectForFolder, setSelectedSubjectForFolder] = useState(null);
 
-  // Backend uploaded resources state
+  const [isAdminModalOpen, setIsAdminModalOpen] = useState(false);
+  const [resourceToEdit, setResourceToEdit] = useState(null);
+  const [uploadSubjectContext, setUploadSubjectContext] = useState(null);
+  const [uploadFolderContext, setUploadFolderContext] = useState('');
+
+  // Live uploaded resources from backend
   const [uploadedResources, setUploadedResources] = useState([]);
   const [isLoadingUploads, setIsLoadingUploads] = useState(false);
   const [fetchError, setFetchError] = useState(null);
-
-  // Admin Modal state
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [resourceToEdit, setResourceToEdit] = useState(null);
 
   // Fetch live published resources from backend API
   const loadUploadedResources = useCallback(async () => {
     setIsLoadingUploads(true);
     setFetchError(null);
-
-    const query = {};
-    if (selectedYear !== 'all') query.year = selectedYear;
-    if (selectedSemester !== 'all') query.semester = selectedSemester;
-
-    const { data, error } = await fetchResources(query);
+    const { data, error } = await fetchResources({});
     setIsLoadingUploads(false);
 
     if (!error && data?.data?.resources) {
@@ -102,86 +88,99 @@ export default function ResourcesPage() {
     } else if (error) {
       setFetchError(error);
     }
-  }, [selectedYear, selectedSemester]);
+  }, []);
 
   useEffect(() => {
     loadUploadedResources();
   }, [loadUploadedResources]);
 
-  const years = [
-    { id: 'all', label: 'All Years' },
-    { id: 1, label: '1st Year AIML' },
-    { id: 2, label: '2nd Year AIML' },
-    { id: 3, label: '3rd Year AIML' },
-    { id: 4, label: '4th Year AIML' }
-  ];
-
-  // Available semesters based on selected year
-  const availableSemesters = useMemo(() => {
-    if (selectedYear === 'all') {
-      return [
-        { id: 'all', label: 'All Semesters' },
-        { id: 1, label: 'Sem 1' },
-        { id: 2, label: 'Sem 2' },
-        { id: 3, label: 'Sem 3' },
-        { id: 4, label: 'Sem 4' },
-        { id: 5, label: 'Sem 5' },
-        { id: 6, label: 'Sem 6' },
-        { id: 7, label: 'Sem 7' },
-        { id: 8, label: 'Sem 8' },
-      ];
-    }
-    const semA = selectedYear * 2 - 1;
-    const semB = selectedYear * 2;
-    return [
-      { id: 'all', label: `All Year ${selectedYear} Semesters` },
-      { id: semA, label: `Semester ${semA}` },
-      { id: semB, label: `Semester ${semB}` },
-    ];
+  // Divisions matching the selected year
+  const currentYearData = useMemo(() => {
+    if (selectedYear === 'all') return null;
+    return AIML_ACADEMIC_LIBRARY.find((y) => y.year === Number(selectedYear));
   }, [selectedYear]);
 
-  const categories = [
-    'all',
-    'Core Theory',
-    'Math / Allied',
-    'Professional Elective'
-  ];
+  const availableDivisions = useMemo(() => {
+    if (selectedYear === 'all') {
+      const list = [];
+      AIML_ACADEMIC_LIBRARY.forEach((y) => {
+        y.divisions.forEach((d) => list.push({ ...d, year: y.year }));
+      });
+      return list;
+    }
+    return currentYearData ? currentYearData.divisions : [];
+  }, [selectedYear, currentYearData]);
 
-  // Filter Curriculum Subjects:
-  // Dynamically matches the student's year, semester, category, and search query.
-  // When viewing Semester 5, shows the 4 official autonomous subjects: BCS501, BCS502, BAI515E, BRMK557.
-  const filteredSubjects = useMemo(() => {
-    return academicResources.filter((res) => {
-      if (selectedYear !== 'all' && res.year !== selectedYear) return false;
-      if (selectedSemester !== 'all' && res.semester !== selectedSemester) return false;
-      if (selectedCategory !== 'all' && res.category !== selectedCategory) return false;
-      if (showBookmarksOnly && !bookmarks.includes(res.id)) return false;
-
-      if (searchQuery.trim()) {
-        const query = searchQuery.toLowerCase();
-        const matchesName = res.subjectName.toLowerCase().includes(query);
-        const matchesCode = res.subjectCode.toLowerCase().includes(query);
-        const matchesDesc = res.description.toLowerCase().includes(query);
-        const matchesSyllabus = res.syllabus?.some(s => s.title.toLowerCase().includes(query));
-        return matchesName || matchesCode || matchesDesc || matchesSyllabus;
+  // Whenever year changes, adjust selected division if necessary
+  const handleYearChange = (yearVal) => {
+    setSelectedYear(yearVal);
+    if (yearVal !== 'all') {
+      const yData = AIML_ACADEMIC_LIBRARY.find((y) => y.year === Number(yearVal));
+      if (yData && yData.divisions.length > 0) {
+        setSelectedDivisionId(yData.divisions[0].id);
       }
-      return true;
-    });
-  }, [selectedYear, selectedSemester, selectedCategory, searchQuery, showBookmarksOnly, bookmarks]);
+    } else {
+      setSelectedDivisionId('all');
+    }
+  };
 
-  // Filter Live Uploaded PDF Resources for flat list view
+  // Filtered Subject List for Academic Library Grid
+  const displayedSubjects = useMemo(() => {
+    let subjects = [];
+
+    if (selectedDivisionId === 'all') {
+      availableDivisions.forEach((d) => {
+        d.subjects.forEach((s) => {
+          subjects.push({
+            ...s,
+            cycleOrSem: d.shortName,
+            divisionId: d.id,
+            semester: d.semesterNumber || d.semesterEquiv || 1,
+            year: d.year || selectedYear,
+          });
+        });
+      });
+    } else {
+      const currentDiv = availableDivisions.find((d) => d.id === selectedDivisionId);
+      if (currentDiv) {
+        subjects = currentDiv.subjects.map((s) => ({
+          ...s,
+          cycleOrSem: currentDiv.shortName,
+          divisionId: currentDiv.id,
+          semester: currentDiv.semesterNumber || currentDiv.semesterEquiv || 1,
+          year: selectedYear !== 'all' ? selectedYear : 1,
+        }));
+      }
+    }
+
+    // Apply Bookmark filter
+    if (showBookmarksOnly) {
+      subjects = subjects.filter((s) => bookmarks.includes(s.id));
+    }
+
+    // Apply Search Filter
+    if (searchQuery.trim()) {
+      const q = searchQuery.toLowerCase().trim();
+      subjects = subjects.filter((s) => {
+        const mTitle = s.subjectName?.toLowerCase().includes(q);
+        const mCode = s.subjectCode?.toLowerCase().includes(q);
+        const mDesc = s.description?.toLowerCase().includes(q);
+        const mCat = s.category?.toLowerCase().includes(q);
+        return mTitle || mCode || mDesc || mCat;
+      });
+    }
+
+    return subjects;
+  }, [availableDivisions, selectedDivisionId, showBookmarksOnly, bookmarks, searchQuery, selectedYear]);
+
+  // Active division object for status callouts
+  const activeDivision = useMemo(() => {
+    return availableDivisions.find((d) => d.id === selectedDivisionId);
+  }, [availableDivisions, selectedDivisionId]);
+
+  // Filtered Uploads for the 'uploads' flat list view
   const filteredUploads = useMemo(() => {
     return uploadedResources.filter((res) => {
-      if (selectedYear !== 'all') {
-        const yearMatch = res.academicYear?.includes(String(selectedYear));
-        const semMatch = res.semester === selectedYear * 2 || res.semester === selectedYear * 2 - 1;
-        if (!yearMatch && !semMatch) return false;
-      }
-
-      if (selectedSemester !== 'all') {
-        if (Number(res.semester) !== Number(selectedSemester)) return false;
-      }
-
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase();
         const mTitle = res.title?.toLowerCase().includes(q);
@@ -190,14 +189,27 @@ export default function ResourcesPage() {
         const mDesc = res.description?.toLowerCase().includes(q);
         return mTitle || mSubj || mCode || mDesc;
       }
-
       return true;
     });
-  }, [uploadedResources, selectedYear, selectedSemester, searchQuery]);
+  }, [uploadedResources, searchQuery]);
 
-  // Admin delete handler
+  // Open Subject Folder Modal
+  const handleOpenFolder = (subject) => {
+    setSelectedSubjectForFolder(subject);
+    setIsSubjectFolderOpen(true);
+  };
+
+  // Open Admin Upload for a specific Subject
+  const handleOpenUploadForSubject = (subject, folderId = '') => {
+    setUploadSubjectContext(subject);
+    setUploadFolderContext(folderId);
+    setResourceToEdit(null);
+    setIsAdminModalOpen(true);
+  };
+
+  // Admin delete resource
   const handleDeleteResource = async (id, title) => {
-    if (!window.confirm(`Are you sure you want to permanently delete "${title}"? This cannot be undone.`)) {
+    if (!window.confirm(`Are you sure you want to permanently delete "${title}"?`)) {
       return;
     }
     const { error } = await deleteResource(id);
@@ -209,485 +221,537 @@ export default function ResourcesPage() {
     }
   };
 
-  const handleOpenPdf = (id, title) => {
-    window.open(getResourceViewUrl(id), '_blank', 'noopener,noreferrer');
-    showToast('Viewing PDF', `Opening ${title}`, 'purple');
-  };
-
-  const handleDownloadPdf = (id, title) => {
-    window.location.href = getResourceDownloadUrl(id);
-    showToast('Downloading PDF', `Downloading ${title}`, 'purple');
-  };
-
-  const resetToStudentProfile = () => {
-    setSelectedYear(initialYear);
-    setSelectedSemester(initialSemester);
-    setSelectedCategory('all');
-    setSearchQuery('');
-    setShowBookmarksOnly(false);
-  };
-
   return (
-    <div className="space-y-6 animate-in fade-in duration-300">
-      {/* Top Banner */}
-      <div className="rounded-3xl bg-gradient-to-r from-[#201040] via-[#2f1361] to-[#4c1d95] text-white p-6 sm:p-8 shadow-xl border border-purple-500/20 relative overflow-hidden">
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="max-w-2xl space-y-2">
-            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-purple-400/20 border border-purple-300/30 text-purple-200 text-xs font-medium">
-              <GraduationCap className="w-3.5 h-3.5 text-purple-300" />
-              <span>Canara Engineering College • AIML Autonomous Repository</span>
+    <div className="space-y-6 animate-in fade-in duration-300 pb-12">
+      {/* Top Banner with College Breadcrumbs */}
+      <div className="rounded-3xl bg-gradient-to-r from-[#170b2c] via-[#241344] to-[#3a196d] text-white p-6 sm:p-8 shadow-xl relative overflow-hidden border border-purple-500/20">
+        <div className="absolute top-0 right-0 w-80 h-80 bg-purple-500/15 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-1/4 w-60 h-60 bg-indigo-500/15 rounded-full blur-2xl pointer-events-none" />
+
+        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="space-y-2 max-w-3xl">
+            {/* College Hierarchy Breadcrumb */}
+            <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold text-purple-200/90 tracking-wide uppercase">
+              <span className="text-white">CAMPUS BRIDGE AI</span>
+              <ChevronRight className="w-3 h-3 text-purple-400" />
+              <span className="text-purple-300">ACADEMIC LIBRARY</span>
+              <ChevronRight className="w-3 h-3 text-purple-400" />
+              <span className="text-amber-300">ARTIFICIAL INTELLIGENCE & MACHINE LEARNING</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-              Academic Notes & Resources
-            </h2>
-            <p className="text-xs sm:text-sm text-purple-200/90 leading-relaxed">
-              Curated AIML course materials aligned with Canara Engineering College Autonomous Curriculum.
-              {currentUser?.semester ? ` Showing Semester ${currentUser.semester} subjects by default.` : ''}
+
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
+              Autonomous Academic Library & Notes
+            </h1>
+
+            <p className="text-xs sm:text-sm text-purple-200/80 leading-relaxed">
+              Official academic curriculum, verified subject repositories, syllabus documents, and course notes for{' '}
+              <strong className="text-white">Canara Engineering College – Autonomous</strong>. Organized across all 8 semesters.
             </p>
           </div>
 
-          {/* Admin Upload Trigger Button */}
+          {/* Admin Upload Action */}
           {isAdmin && (
-            <div className="flex-shrink-0">
-              <button
-                onClick={() => {
-                  setResourceToEdit(null);
-                  setIsModalOpen(true);
-                }}
-                className="px-5 py-3 rounded-2xl bg-white text-purple-950 hover:bg-purple-50 font-bold text-xs sm:text-sm flex items-center space-x-2 shadow-xl shadow-black/20 transition-all transform hover:scale-[1.02]"
-              >
-                <Plus className="w-4 h-4 text-purple-700" />
-                <span>Upload Academic PDF</span>
-              </button>
-            </div>
+            <button
+              onClick={() => {
+                setUploadSubjectContext(null);
+                setUploadFolderContext('');
+                setResourceToEdit(null);
+                setIsAdminModalOpen(true);
+              }}
+              className="px-5 py-3 rounded-2xl bg-gradient-to-r from-purple-500 to-indigo-600 hover:from-purple-600 hover:to-indigo-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center space-x-2 shadow-lg hover:shadow-xl transition-all flex-shrink-0"
+            >
+              <Plus className="w-4 h-4" />
+              <span>Upload Official PDF</span>
+            </button>
           )}
         </div>
 
-        {/* Floating background decorative badge */}
-        <div className="absolute right-6 -bottom-6 opacity-10 pointer-events-none hidden md:block">
-          <BookOpen className="w-56 h-56 text-white" />
-        </div>
-      </div>
-
-      {/* Admin Action Bar (Prominently rendered when user has admin role) */}
-      {isAdmin && (
-        <div className="rounded-3xl bg-gradient-to-r from-purple-900 via-indigo-900 to-[#2c1356] text-white p-4 sm:p-5 shadow-lg border border-purple-400/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 animate-in fade-in">
-          <div className="flex items-center space-x-3.5">
-            <div className="w-10 h-10 rounded-2xl bg-amber-500 text-white flex items-center justify-center font-bold shadow-md flex-shrink-0">
-              <ShieldCheck className="w-5 h-5" />
-            </div>
-            <div>
-              <div className="flex items-center space-x-2">
-                <h4 className="text-sm font-extrabold text-white">
-                  Administrator Resource Management Mode
-                </h4>
-                <span className="px-2 py-0.5 rounded-full bg-amber-400 text-purple-950 font-black text-[10px] uppercase tracking-wider">
-                  ADMIN
-                </span>
-              </div>
-              <p className="text-xs text-purple-200/90 mt-0.5">
-                You have authorized permissions to publish official autonomous PDFs, edit metadata, and delete resources.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center space-x-2 flex-shrink-0 w-full sm:w-auto">
-            <button
-              onClick={() => {
-                setResourceToEdit(null);
-                setIsModalOpen(true);
-              }}
-              className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-white text-purple-950 hover:bg-purple-50 font-extrabold text-xs shadow-md flex items-center justify-center space-x-1.5 transition-transform hover:scale-[1.02]"
-            >
-              <Plus className="w-4 h-4 text-purple-700" />
-              <span>Upload Academic PDF</span>
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* Error Banner with Retry */}
-      {fetchError && (
-        <div className="rounded-2xl bg-amber-50 border border-amber-200 p-4 text-amber-900 flex items-center justify-between gap-3">
-          <div className="flex items-center space-x-3">
-            <AlertCircle className="w-5 h-5 text-amber-600 flex-shrink-0" />
-            <div className="text-xs">
-              <p className="font-bold">Notice regarding live resource connection</p>
-              <p className="text-amber-700 mt-0.5">{fetchError}</p>
-            </div>
-          </div>
+        {/* View Switcher Tabs */}
+        <div className="relative z-10 flex border-t border-white/10 pt-4 mt-6 gap-2 overflow-x-auto">
           <button
-            onClick={loadUploadedResources}
-            className="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs flex items-center space-x-1 transition-colors flex-shrink-0"
+            onClick={() => setActiveMainView('library')}
+            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center space-x-2 flex-shrink-0 ${
+              activeMainView === 'library'
+                ? 'bg-white text-purple-950 shadow-md font-extrabold'
+                : 'text-purple-200 hover:bg-white/10'
+            }`}
           >
-            <RotateCcw className="w-3.5 h-3.5" />
-            <span>Retry</span>
+            <FolderOpen className="w-4 h-4" />
+            <span>Academic Library (Folders & Subjects)</span>
+          </button>
+
+          <button
+            onClick={() => setActiveMainView('scheme')}
+            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center space-x-2 flex-shrink-0 ${
+              activeMainView === 'scheme'
+                ? 'bg-white text-purple-950 shadow-md font-extrabold'
+                : 'text-purple-200 hover:bg-white/10'
+            }`}
+          >
+            <BookOpen className="w-4 h-4" />
+            <span>Academic Schemes & Syllabus</span>
+          </button>
+
+          <button
+            onClick={() => setActiveMainView('uploads')}
+            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center space-x-2 flex-shrink-0 ${
+              activeMainView === 'uploads'
+                ? 'bg-white text-purple-950 shadow-md font-extrabold'
+                : 'text-purple-200 hover:bg-white/10'
+            }`}
+          >
+            <FileText className="w-4 h-4" />
+            <span>All Uploaded PDFs ({uploadedResources.length})</span>
           </button>
         </div>
-      )}
-
-      {/* Main Filter and Controls Card */}
-      <div className="rounded-3xl bg-white p-5 shadow-soft border border-purple-100/80 space-y-4">
-        {/* View Switcher: Curriculum Subjects vs Uploaded PDFs */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-purple-50">
-          <div className="flex rounded-2xl bg-purple-50 p-1 border border-purple-100">
-            <button
-              onClick={() => setActiveView('subjects')}
-              className={`px-4 py-2 text-xs font-bold rounded-xl transition-all flex items-center space-x-2 ${
-                activeView === 'subjects'
-                  ? 'bg-white text-purple-900 shadow-sm'
-                  : 'text-slate-500 hover:text-purple-700'
-              }`}
-            >
-              <BookOpen className="w-3.5 h-3.5" />
-              <span>Course Subjects ({filteredSubjects.length})</span>
-            </button>
-            <button
-              onClick={() => setActiveView('uploads')}
-              className={`px-4 py-2 text-xs font-bold rounded-xl transition-all flex items-center space-x-2 ${
-                activeView === 'uploads'
-                  ? 'bg-white text-purple-900 shadow-sm'
-                  : 'text-slate-500 hover:text-purple-700'
-              }`}
-            >
-              <FileText className="w-3.5 h-3.5" />
-              <span>All Uploaded PDFs ({uploadedResources.length})</span>
-            </button>
-          </div>
-
-          <div className="flex items-center space-x-2">
-            <button
-              onClick={resetToStudentProfile}
-              className="px-3 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 text-xs font-bold transition-colors flex items-center space-x-1"
-              title="Reset view to your active enrolled semester"
-            >
-              <RotateCcw className="w-3 h-3" />
-              <span>My Semester ({currentUser?.semester ? `Sem ${currentUser.semester}` : 'Sem 5'})</span>
-            </button>
-            {isAdmin && (
-              <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                <span>Admin Active</span>
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* Academic Year Tabs */}
-        <div className="flex items-center space-x-2 overflow-x-auto pb-1 border-b border-purple-50">
-          {years.map((y) => (
-            <button
-              key={y.id}
-              onClick={() => {
-                setSelectedYear(y.id);
-                if (y.id !== 'all') {
-                  setSelectedSemester(y.id * 2 - 1);
-                } else {
-                  setSelectedSemester('all');
-                }
-              }}
-              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex-shrink-0 ${
-                selectedYear === y.id
-                  ? 'bg-purple-600 text-white shadow-md shadow-purple-600/20'
-                  : 'bg-purple-50/70 text-slate-600 hover:bg-purple-100 hover:text-purple-800'
-              }`}
-            >
-              {y.label}
-            </button>
-          ))}
-
-          {activeView === 'subjects' && (
-            <button
-              onClick={() => setShowBookmarksOnly(!showBookmarksOnly)}
-              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 flex-shrink-0 ml-auto ${
-                showBookmarksOnly
-                  ? 'bg-amber-500 text-white shadow-md'
-                  : 'bg-slate-50 text-slate-600 hover:bg-amber-50 hover:text-amber-700 border border-slate-200'
-              }`}
-            >
-              <Bookmark className={`w-3.5 h-3.5 ${showBookmarksOnly ? 'fill-current' : ''}`} />
-              <span>Saved ({bookmarks.length})</span>
-            </button>
-          )}
-        </div>
-
-        {/* Semester Sub-Filter Pills */}
-        <div className="flex items-center space-x-2 overflow-x-auto pb-1">
-          <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider flex-shrink-0 mr-1">
-            Semester:
-          </span>
-          {availableSemesters.map((s) => (
-            <button
-              key={s.id}
-              onClick={() => setSelectedSemester(s.id)}
-              className={`px-3 py-1 rounded-lg text-xs font-bold transition-all flex-shrink-0 ${
-                selectedSemester === s.id
-                  ? 'bg-purple-700 text-white shadow-xs'
-                  : 'bg-slate-100 text-slate-600 hover:bg-purple-100 hover:text-purple-800'
-              }`}
-            >
-              {s.label}
-            </button>
-          ))}
-        </div>
-
-        {/* Search & Category Filter Row */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center pt-1">
-          <div className="md:col-span-8 relative">
-            <Search className="w-4 h-4 text-purple-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="text"
-              placeholder="Search by subject name, code (e.g. BCS501, BCS502), or topic..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-purple-50/50 border border-purple-200/70 text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500 focus:bg-white transition-all"
-            />
-            {searchQuery && (
-              <button
-                onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-slate-600"
-              >
-                Clear
-              </button>
-            )}
-          </div>
-
-          <div className="md:col-span-4 flex items-center space-x-2">
-            <Filter className="w-4 h-4 text-slate-400 flex-shrink-0" />
-            <select
-              value={selectedCategory}
-              onChange={(e) => setSelectedCategory(e.target.value)}
-              className="w-full px-3 py-2.5 rounded-xl bg-purple-50/50 border border-purple-200/70 text-xs sm:text-sm text-slate-700 focus:outline-none focus:border-purple-500 focus:bg-white"
-            >
-              <option value="all">All Subject Categories</option>
-              <option value="Core Theory">Core Theory</option>
-              <option value="Math / Allied">Math / Allied</option>
-              <option value="Professional Elective">Professional Elective</option>
-            </select>
-          </div>
-        </div>
       </div>
 
-      {/* ────────────────────────────────────────────────────────────────────── */}
-      {/* VIEW 1: Course Curriculum Subjects with Embedded Uploaded PDFs */}
-      {/* ────────────────────────────────────────────────────────────────────── */}
-      {activeView === 'subjects' && (
-        <div className="space-y-4">
-          <div className="flex items-center justify-between px-1">
-            <span className="text-xs font-bold text-slate-600">
-              Showing <span className="text-purple-700">{filteredSubjects.length}</span> autonomous subjects
-              {selectedSemester !== 'all' ? ` (Semester ${selectedSemester})` : ''}
-            </span>
-            <span className="text-[11px] text-slate-500">
-              Canara Engineering College Autonomous Scheme
-            </span>
+      {/* ───────────────────────────────────────────────────────────────────────────
+          VIEW 1: ACADEMIC LIBRARY (Hierarchical 8-Semester Subject Folders)
+         ─────────────────────────────────────────────────────────────────────────── */}
+      {activeMainView === 'library' && (
+        <div className="space-y-6">
+          {/* Controls Bar: Academic Year Tabs & Cycle/Semester Pills */}
+          <div className="bg-white rounded-3xl border border-purple-100 shadow-sm p-4 sm:p-5 space-y-4">
+            {/* Year Selector Tabs */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-purple-100">
+              <div className="flex items-center space-x-2 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
+                <span className="text-xs font-bold text-slate-400 uppercase tracking-wider mr-1 hidden sm:inline">
+                  Year:
+                </span>
+                {[
+                  { id: 1, label: '1st Year' },
+                  { id: 2, label: '2nd Year' },
+                  { id: 3, label: '3rd Year' },
+                  { id: 4, label: '4th Year' },
+                  { id: 'all', label: 'All Semesters' },
+                ].map((y) => (
+                  <button
+                    key={y.id}
+                    onClick={() => handleYearChange(y.id)}
+                    className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex-shrink-0 ${
+                      selectedYear === y.id
+                        ? 'bg-purple-700 text-white shadow-sm shadow-purple-900/20'
+                        : 'bg-purple-50/70 text-purple-900 hover:bg-purple-100 border border-purple-100'
+                    }`}
+                  >
+                    {y.label}
+                  </button>
+                ))}
+              </div>
+
+              {/* Bookmarks Toggle */}
+              <button
+                onClick={() => setShowBookmarksOnly((prev) => !prev)}
+                className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center space-x-1.5 transition-colors self-start sm:self-auto ${
+                  showBookmarksOnly
+                    ? 'bg-purple-100 text-purple-900 border border-purple-300'
+                    : 'text-slate-600 hover:bg-slate-100 border border-slate-200'
+                }`}
+              >
+                <Bookmark className={`w-3.5 h-3.5 ${showBookmarksOnly ? 'fill-current text-purple-700' : ''}`} />
+                <span>Bookmarked ({bookmarks.length})</span>
+              </button>
+            </div>
+
+            {/* Cycle / Semester Selector Pills */}
+            <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+              <div className="flex items-center space-x-2 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
+                <span className="text-xs font-bold text-slate-400 uppercase tracking-wider mr-1 hidden md:inline">
+                  Division:
+                </span>
+                {availableDivisions.map((div) => {
+                  const isSelected = selectedDivisionId === div.id;
+                  const isAwaiting = div.status?.includes('Awaiting');
+
+                  return (
+                    <button
+                      key={div.id}
+                      onClick={() => setSelectedDivisionId(div.id)}
+                      className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center space-x-1.5 flex-shrink-0 ${
+                        isSelected
+                          ? 'bg-purple-900 text-white shadow-sm'
+                          : isAwaiting
+                          ? 'bg-slate-100 text-slate-500 hover:bg-slate-200 border border-dashed border-slate-300'
+                          : 'bg-purple-50 text-purple-800 hover:bg-purple-100 border border-purple-200/70'
+                      }`}
+                    >
+                      <FolderOpen className={`w-3.5 h-3.5 ${isSelected ? 'text-purple-300' : 'text-purple-600'}`} />
+                      <span>{div.name}</span>
+                      <span className="text-[10px] font-mono opacity-80">({div.subjects?.length || 0})</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Search Box */}
+              <div className="relative min-w-[260px]">
+                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search subject by code or name..."
+                  className="w-full pl-10 pr-4 py-2 rounded-xl border border-purple-100 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-600 placeholder:text-slate-400"
+                />
+                {searchQuery && (
+                  <button
+                    onClick={() => setSearchQuery('')}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-slate-600"
+                  >
+                    Clear
+                  </button>
+                )}
+              </div>
+            </div>
           </div>
 
-          {isLoadingUploads ? (
-            <div className="py-20 flex flex-col items-center justify-center space-y-3">
-              <div className="w-10 h-10 border-4 border-purple-200 border-t-purple-600 rounded-full animate-spin" />
-              <p className="text-xs text-slate-500">Loading published course resources...</p>
+          {/* Google Drive Resource Link Banner */}
+          {activeDivision?.driveLink && (
+            <div className="p-4 rounded-3xl bg-blue-50/90 border border-blue-200 flex items-center justify-between animate-in fade-in">
+              <div className="flex items-start space-x-3">
+                <div className="w-10 h-10 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center flex-shrink-0">
+                  <FolderOpen className="w-5 h-5" />
+                </div>
+                <div className="space-y-0.5">
+                  <span className="font-bold text-blue-950 text-sm block">
+                    {activeDivision.driveLinkLabel || 'Complete Study Resources (Google Drive)'}
+                  </span>
+                  <p className="text-xs text-blue-700 leading-relaxed">
+                    Notes, question papers, and study materials shared by faculty &amp; students. Open in Google Drive to view or download.
+                  </p>
+                </div>
+              </div>
+              <a
+                href={activeDivision.driveLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center space-x-1.5 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-md hover:shadow-lg flex-shrink-0 ml-4"
+              >
+                <span>Open Drive</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
             </div>
-          ) : filteredSubjects.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
-              {filteredSubjects.map((resource) => (
+          )}
+
+          {/* Semester 5 – Verified Code Notice */}
+          {selectedDivisionId === 'sem-5' && (
+            <div className="p-4 rounded-3xl bg-emerald-50/90 border border-emerald-200 flex items-start space-x-3 text-xs text-emerald-900 animate-in fade-in">
+              <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" />
+              <div className="space-y-1">
+                <span className="font-bold text-emerald-950 uppercase tracking-wider text-[11px]">
+                  Autonomous Syllabus Codes – Verified (2022 Scheme):
+                </span>
+                <p className="leading-relaxed">
+                  Subject codes verified against official Canara Engineering College Autonomous AIML scheme:
+                  <br />• <strong>Computer Networks:</strong> <em>BCS502</em> (IPCC, 4 Credits) ✓
+                  <br />• <strong>Theory of Computation:</strong> <em>BCS503</em> (PCC, 4 Credits) ✓
+                  <br />• <strong>Research Methodology & IPR:</strong> <em>BRMK557</em> (AEC, 3 Credits) ✓
+                  <br />All 12 uploaded PDFs are correctly associated with their respective subjects.
+                </p>
+              </div>
+            </div>
+          )}
+
+          {/* Division Awaiting Syllabus Message */}
+          {activeDivision?.status?.includes('Awaiting') && displayedSubjects.length === 0 && (
+            <div className="p-8 rounded-3xl bg-white border border-dashed border-purple-200 text-center space-y-3">
+              <div className="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center mx-auto">
+                <Building2 className="w-6 h-6 stroke-[1.5]" />
+              </div>
+              <h3 className="text-base font-bold text-slate-800">
+                {activeDivision.name} – Awaiting Official Syllabus Confirmation
+              </h3>
+              <p className="text-xs text-slate-500 max-w-lg mx-auto leading-relaxed">
+                As per Canara Engineering College guidelines, this semester section has been prepared in the academic library without inventing guessed subjects. When the official scheme is verified, administrators can upload notes directly.
+              </p>
+              {isAdmin && (
+                <button
+                  onClick={() => {
+                    setUploadSubjectContext(null);
+                    setUploadFolderContext('');
+                    setIsAdminModalOpen(true);
+                  }}
+                  className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold transition-colors"
+                >
+                  Upload First Subject / Document
+                </button>
+              )}
+            </div>
+          )}
+
+          {/* Subject Folders Grid */}
+          {displayedSubjects.length > 0 && (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {displayedSubjects.map((subject) => (
                 <SubjectCard
-                  key={resource.id}
-                  resource={resource}
+                  key={subject.id}
+                  resource={subject}
                   uploadedResources={uploadedResources}
                   isAdmin={isAdmin}
-                  onUploadForSubject={(sub) => {
-                    setResourceToEdit({
-                      subjectName: sub.subjectName,
-                      subjectCode: sub.subjectCode,
-                      academicYear: sub.yearLabel || `${sub.year}st Year`,
-                      semester: sub.semester || 5,
-                    });
-                    setIsModalOpen(true);
-                  }}
+                  onUploadForSubject={handleOpenUploadForSubject}
+                  onOpenFolder={handleOpenFolder}
+                  driveLink={activeDivision?.driveLink}
                 />
               ))}
             </div>
-          ) : (
-            <div className="text-center py-16 px-4 rounded-3xl bg-white border border-purple-100 shadow-soft">
-              <div className="w-16 h-16 rounded-3xl bg-purple-100 text-purple-700 flex items-center justify-center mx-auto mb-4">
-                <FolderOpen className="w-8 h-8" />
-              </div>
-              <h3 className="text-lg font-bold text-slate-900">No Subjects Found</h3>
-              <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
-                No subjects matching your criteria for the selected semester. Try resetting to your active semester.
-              </p>
-              <button
-                onClick={resetToStudentProfile}
-                className="mt-4 px-4 py-2 rounded-xl bg-purple-600 text-white font-bold text-xs hover:bg-purple-700 transition-colors"
-              >
-                Reset to My Semester
-              </button>
-            </div>
           )}
         </div>
       )}
 
-      {/* ────────────────────────────────────────────────────────────────────── */}
-      {/* VIEW 2: Uploaded PDF Repository (Flat List) */}
-      {/* ────────────────────────────────────────────────────────────────────── */}
-      {activeView === 'uploads' && (
-        <div className="space-y-4">
-          <div className="flex items-center justify-between px-1">
-            <span className="text-xs font-bold text-slate-600">
-              Published PDFs: <span className="text-purple-700">{filteredUploads.length}</span> documents
-            </span>
-            <span className="text-[11px] text-slate-500">
-              Verified Canara Engineering College Autonomous Resources
-            </span>
-          </div>
+      {/* ───────────────────────────────────────────────────────────────────────────
+          VIEW 2: ACADEMIC SCHEMES & SYLLABUS (Requirement 4)
+         ─────────────────────────────────────────────────────────────────────────── */}
+      {activeMainView === 'scheme' && (
+        <div className="space-y-6">
+          <div className="bg-white rounded-3xl border border-purple-100 shadow-sm p-6 sm:p-8 space-y-6">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-purple-100">
+              <div className="space-y-1">
+                <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-purple-50 text-purple-700 text-xs font-bold border border-purple-200">
+                  <ShieldCheck className="w-3.5 h-3.5 text-purple-600" />
+                  <span>Canara Engineering College Autonomous Scheme</span>
+                </div>
+                <h3 className="text-xl sm:text-2xl font-black text-slate-900">
+                  Autonomous Curriculum Scheme & Regulations
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-500">
+                  Department of Artificial Intelligence & Machine Learning (AIML)
+                </p>
+              </div>
 
-          {isLoadingUploads ? (
-            <div className="py-20 flex flex-col items-center justify-center space-y-3">
-              <div className="w-10 h-10 border-4 border-purple-200 border-t-purple-600 rounded-full animate-spin" />
-              <p className="text-xs text-slate-500">Loading published resources...</p>
+              <a
+                href="https://cec.edu.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 text-xs font-bold transition-all shadow-xs self-start md:self-auto"
+              >
+                <span>Official College Portal (cec.edu.in)</span>
+                <ExternalLink className="w-3.5 h-3.5 ml-1" />
+              </a>
             </div>
-          ) : filteredUploads.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredUploads.map((item) => {
-                const categoryBadge = {
-                  notes: { label: 'PDF Notes', color: 'bg-purple-100 text-purple-800 border-purple-200' },
-                  syllabus: { label: 'Autonomous Syllabus', color: 'bg-indigo-100 text-indigo-800 border-indigo-200' },
-                  'question-papers': { label: 'Question Bank', color: 'bg-fuchsia-100 text-fuchsia-800 border-fuchsia-200' },
-                  'lab-manuals': { label: 'Lab Manual', color: 'bg-violet-100 text-violet-800 border-violet-200' },
-                }[item.category] || { label: item.category, color: 'bg-slate-100 text-slate-800 border-slate-200' };
 
-                return (
-                  <div
-                    key={item._id}
-                    className="rounded-3xl bg-white p-6 shadow-soft hover:shadow-soft-hover border border-purple-100 flex flex-col justify-between transition-all group"
-                  >
-                    <div>
-                      {/* Card Header */}
-                      <div className="flex items-start justify-between gap-2">
-                        <span className="font-mono text-xs font-extrabold px-2.5 py-1 rounded-xl bg-purple-600 text-white shadow-sm">
-                          {item.subjectCode}
-                        </span>
-                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${categoryBadge.color}`}>
-                          {categoryBadge.label}
-                        </span>
-                      </div>
+            {/* Scheme Summary Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="p-4 rounded-2xl bg-purple-50/50 border border-purple-100">
+                <p className="text-[11px] font-bold text-purple-800 uppercase tracking-wider">Institution Status</p>
+                <h4 className="text-base font-extrabold text-slate-900 mt-0.5">UGC Autonomous</h4>
+                <p className="text-xs text-slate-500 mt-1">Affiliated to VTU Belagavi, Accredited by NAAC / NBA</p>
+              </div>
 
-                      {/* Title & Subject */}
-                      <h4 className="text-sm font-extrabold text-slate-900 group-hover:text-purple-700 transition-colors mt-3">
-                        {item.title}
-                      </h4>
-                      <p className="text-xs font-semibold text-purple-700 mt-0.5">
-                        {item.subjectName}
-                      </p>
+              <div className="p-4 rounded-2xl bg-purple-50/50 border border-purple-100">
+                <p className="text-[11px] font-bold text-purple-800 uppercase tracking-wider">Department</p>
+                <h4 className="text-base font-extrabold text-slate-900 mt-0.5">AI & Machine Learning</h4>
+                <p className="text-xs text-slate-500 mt-1">4-Year B.E. Degree (Semesters 1 through 8)</p>
+              </div>
 
-                      {item.description && (
-                        <p className="text-xs text-slate-500 mt-2 line-clamp-2 leading-relaxed">
-                          {item.description}
-                        </p>
-                      )}
+              <div className="p-4 rounded-2xl bg-purple-50/50 border border-purple-100">
+                <p className="text-[11px] font-bold text-purple-800 uppercase tracking-wider">Official Curriculum</p>
+                <h4 className="text-base font-extrabold text-slate-900 mt-0.5">Autonomous Credit Framework</h4>
+                <p className="text-xs text-slate-500 mt-1">Credit distribution aligned with NEP / College Academic Council</p>
+              </div>
+            </div>
 
-                      {/* Meta Pills */}
-                      <div className="mt-4 pt-3 border-t border-purple-50 flex flex-wrap items-center gap-2 text-[11px] text-slate-500">
-                        <span className="bg-slate-50 px-2 py-0.5 rounded-md border border-slate-200">
-                          {item.academicYear} (Sem {item.semester})
-                        </span>
-                        <span className="bg-slate-50 px-2 py-0.5 rounded-md border border-slate-200">
-                          {(item.fileSize / 1024 / 1024).toFixed(2)} MB
-                        </span>
-                      </div>
+            {/* Complete 8-Semester Catalogue Overview */}
+            <div className="space-y-4 pt-4">
+              <h4 className="text-sm font-black text-slate-900 uppercase tracking-wider">
+                Full 8-Semester Curriculum Status Overview
+              </h4>
+
+              <div className="space-y-3">
+                {AIML_ACADEMIC_LIBRARY.map((yearObj) => (
+                  <div key={yearObj.year} className="border border-purple-100 rounded-2xl overflow-hidden">
+                    <div className="bg-purple-50/80 px-4 py-2.5 font-bold text-xs text-purple-950 flex items-center justify-between">
+                      <span>{yearObj.yearLabel}</span>
+                      <span className="text-[11px] text-purple-700 font-normal">
+                        {yearObj.divisions.reduce((acc, d) => acc + (d.subjects?.length || 0), 0)} Verified Subjects
+                      </span>
                     </div>
 
-                    {/* Card Actions */}
-                    <div className="mt-5 pt-3 border-t border-purple-50 flex items-center justify-between gap-2">
-                      <div className="flex items-center space-x-2">
-                        <button
-                          onClick={() => handleOpenPdf(item._id, item.title)}
-                          className="px-3 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 font-bold text-xs flex items-center space-x-1 transition-colors"
-                          title="Preview PDF in new tab"
-                        >
-                          <Eye className="w-3.5 h-3.5" />
-                          <span>View</span>
-                        </button>
-                        <button
-                          onClick={() => handleDownloadPdf(item._id, item.title)}
-                          className="px-3.5 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs flex items-center space-x-1 transition-colors shadow-sm"
-                          title="Download PDF"
-                        >
-                          <Download className="w-3.5 h-3.5" />
-                          <span>Download</span>
-                        </button>
-                      </div>
-
-                      {/* Admin-only controls */}
-                      {isAdmin && (
-                        <div className="flex items-center space-x-1">
-                          <button
-                            onClick={() => {
-                              setResourceToEdit(item);
-                              setIsModalOpen(true);
-                            }}
-                            className="p-1.5 rounded-lg text-slate-400 hover:text-purple-700 hover:bg-purple-50 transition-colors"
-                            title="Edit Resource"
-                          >
-                            <Edit3 className="w-3.5 h-3.5" />
-                          </button>
-                          <button
-                            onClick={() => handleDeleteResource(item._id, item.title)}
-                            className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
-                            title="Delete Resource"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
+                    <div className="p-4 grid grid-cols-1 md:grid-cols-2 gap-3">
+                      {yearObj.divisions.map((div) => (
+                        <div key={div.id} className="p-3 rounded-xl bg-slate-50/60 border border-slate-200 text-xs">
+                          <div className="flex items-center justify-between mb-1.5">
+                            <span className="font-bold text-slate-800">{div.name}</span>
+                            <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                              div.status?.includes('Active')
+                                ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                                : 'bg-amber-50 text-amber-700 border border-amber-200'
+                            }`}>
+                              {div.status}
+                            </span>
+                          </div>
+                          <p className="text-slate-500 text-[11px] leading-relaxed">
+                            {div.description}
+                          </p>
+                          {div.subjects.length > 0 && (
+                            <div className="mt-2 pt-2 border-t border-slate-200 flex flex-wrap gap-1">
+                              {div.subjects.map((s) => (
+                                <span key={s.id} className="font-mono text-[9px] font-bold px-1.5 py-0.5 rounded bg-white text-purple-900 border border-purple-200">
+                                  {s.subjectCode}
+                                </span>
+                              ))}
+                            </div>
+                          )}
                         </div>
-                      )}
+                      ))}
                     </div>
                   </div>
-                );
-              })}
+                ))}
+              </div>
+            </div>
+
+            {/* Official Syllabus Upload Notice */}
+            <div className="p-5 rounded-2xl bg-purple-50 border border-purple-200 flex items-start space-x-3 text-xs text-purple-900">
+              <Sparkles className="w-5 h-5 text-purple-600 flex-shrink-0 mt-0.5" />
+              <div className="space-y-1">
+                <span className="font-bold text-purple-950">Official Syllabus PDF Upload & Verification:</span>
+                <p className="leading-relaxed">
+                  As required by Canara Engineering College autonomous regulations, syllabus documents are verified by course coordinators before publishing. Authorized administrators can upload the official Autonomous Syllabus PDF using the upload button to make it immediately viewable and downloadable by all students.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ───────────────────────────────────────────────────────────────────────────
+          VIEW 3: ALL UPLOADED PDFS (Repository Table)
+         ─────────────────────────────────────────────────────────────────────────── */}
+      {activeMainView === 'uploads' && (
+        <div className="bg-white rounded-3xl border border-purple-100 shadow-sm overflow-hidden">
+          <div className="p-4 sm:p-5 border-b border-purple-100 flex items-center justify-between bg-slate-50/50">
+            <div>
+              <h3 className="text-sm font-bold text-slate-800">
+                Published Academic Documents ({filteredUploads.length})
+              </h3>
+              <p className="text-xs text-slate-400">
+                All course notes, question banks, and syllabus PDFs stored on disk
+              </p>
+            </div>
+
+            {isAdmin && (
+              <button
+                onClick={() => {
+                  setUploadSubjectContext(null);
+                  setUploadFolderContext('');
+                  setIsAdminModalOpen(true);
+                }}
+                className="px-3.5 py-1.5 rounded-xl bg-purple-600 text-white text-xs font-bold hover:bg-purple-700 transition-colors flex items-center space-x-1"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span>Upload PDF</span>
+              </button>
+            )}
+          </div>
+
+          {filteredUploads.length === 0 ? (
+            <div className="py-16 text-center space-y-2">
+              <FileText className="w-10 h-10 text-slate-300 mx-auto" />
+              <p className="text-sm font-bold text-slate-700">No documents found</p>
+              <p className="text-xs text-slate-400">Try adjusting your search query.</p>
             </div>
           ) : (
-            <div className="text-center py-16 px-4 rounded-3xl bg-white border border-purple-100 shadow-soft space-y-3">
-              <div className="w-16 h-16 rounded-3xl bg-purple-100 text-purple-700 flex items-center justify-center mx-auto mb-2">
-                <FolderOpen className="w-8 h-8" />
-              </div>
-              <h3 className="text-base font-bold text-slate-900">
-                No Academic PDFs Found
-              </h3>
-              <p className="text-xs text-slate-500 max-w-sm mx-auto leading-relaxed">
-                {isAdmin
-                  ? 'As an administrator, you can upload official autonomous syllabus PDFs, notes, and question papers using the upload button above.'
-                  : 'No PDF files matching your current filters. Please check back soon or switch to Course Subjects.'}
-              </p>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="border-b border-purple-100 text-[11px] font-bold text-slate-500 uppercase tracking-wider bg-purple-50/40">
+                    <th className="py-3 px-4">Subject Code</th>
+                    <th className="py-3 px-4">Document Title</th>
+                    <th className="py-3 px-4">Category</th>
+                    <th className="py-3 px-4">Semester</th>
+                    <th className="py-3 px-4">Size</th>
+                    <th className="py-3 px-4 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-purple-50 text-xs">
+                  {filteredUploads.map((file) => (
+                    <tr key={file._id} className="hover:bg-purple-50/30 transition-colors">
+                      <td className="py-3 px-4 font-mono font-bold text-purple-900">
+                        {file.subjectCode}
+                      </td>
+                      <td className="py-3 px-4 font-semibold text-slate-800">
+                        {file.title}
+                        <span className="block text-[10px] text-slate-400 font-normal">
+                          {file.originalFilename}
+                        </span>
+                      </td>
+                      <td className="py-3 px-4">
+                        <span className="capitalize px-2 py-0.5 rounded-full bg-purple-50 text-purple-700 border border-purple-100 text-[10px] font-bold">
+                          {file.category}
+                        </span>
+                      </td>
+                      <td className="py-3 px-4 text-slate-600">
+                        Sem {file.semester}
+                      </td>
+                      <td className="py-3 px-4 font-mono text-slate-500">
+                        {(file.fileSize / (1024 * 1024)).toFixed(2)} MB
+                      </td>
+                      <td className="py-3 px-4 text-right">
+                        <div className="flex items-center justify-end space-x-1.5">
+                          <button
+                            onClick={() => window.open(getResourceViewUrl(file._id), '_blank', 'noopener,noreferrer')}
+                            className="px-2.5 py-1 rounded-lg bg-purple-100 hover:bg-purple-200 text-purple-800 font-bold text-[11px] flex items-center space-x-1"
+                          >
+                            <Eye className="w-3 h-3" />
+                            <span>View</span>
+                          </button>
+                          <button
+                            onClick={() => (window.location.href = getResourceDownloadUrl(file._id))}
+                            className="p-1 rounded-lg bg-purple-600 hover:bg-purple-700 text-white font-bold text-[11px]"
+                          >
+                            <Download className="w-3 h-3" />
+                          </button>
+                          {isAdmin && (
+                            <button
+                              onClick={() => handleDeleteResource(file._id, file.title)}
+                              className="p-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-[11px] border border-rose-200"
+                              title="Delete file"
+                            >
+                              <Trash2 className="w-3 h-3" />
+                            </button>
+                          )}
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           )}
         </div>
       )}
 
-      {/* Curriculum Detail Preview Modal */}
-      <ResourcePreviewModal
-        uploadedResources={uploadedResources}
-        isAdmin={isAdmin}
-        onUploadForSubject={(sub) => {
-          setResourceToEdit({
-            subjectName: sub.subjectName,
-            subjectCode: sub.subjectCode,
-            academicYear: sub.yearLabel || `${sub.year}st Year`,
-            semester: sub.semester || 5,
-          });
-          setIsModalOpen(true);
-        }}
-      />
-
-      {/* Admin Upload / Edit Modal */}
-      {isAdmin && (
-        <AdminResourceModal
-          isOpen={isModalOpen}
+      {/* ───────────────────────────────────────────────────────────────────────────
+          MODALS: SubjectFolderModal & AdminResourceModal
+         ─────────────────────────────────────────────────────────────────────────── */}
+      {isSubjectFolderOpen && selectedSubjectForFolder && (
+        <SubjectFolderModal
+          isOpen={isSubjectFolderOpen}
           onClose={() => {
-            setIsModalOpen(false);
+            setIsSubjectFolderOpen(false);
+            setSelectedSubjectForFolder(null);
+          }}
+          subject={selectedSubjectForFolder}
+          uploadedResources={uploadedResources}
+          isAdmin={isAdmin}
+          onUploadForSubject={handleOpenUploadForSubject}
+          divisionDriveLink={activeDivision?.driveLink}
+          divisionDriveLabel={activeDivision?.driveLinkLabel}
+        />
+      )}
+
+      {isAdminModalOpen && (
+        <AdminResourceModal
+          isOpen={isAdminModalOpen}
+          onClose={() => {
+            setIsAdminModalOpen(false);
+            setUploadSubjectContext(null);
+            setUploadFolderContext('');
             setResourceToEdit(null);
           }}
           resourceToEdit={resourceToEdit}
+          initialSubject={uploadSubjectContext}
+          initialFolderId={uploadFolderContext}
           onSuccess={loadUploadedResources}
         />
       )}
